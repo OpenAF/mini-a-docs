@@ -98,7 +98,7 @@ mini-a goal="generate summaries for 50 documents" \
 
 ### Automatic strategy selection
 
-`modelstrategy=auto` resolves before prompt construction. The first matching rule wins: resumed runs retain their recorded strategy; contract options select supervised; no LC or `modellock=main|lc` selects default; complex goals with verification words (test/validate/verify/ensure) or `outfile` select supervised when compatible; other complex goals select advisor; medium low-risk goals with positive `lcbudget` select delegate; remaining goals select default. Medium complexity can be refined by a configured decision model. Contract intent still requires a valid supervised configuration.
+`modelstrategy=auto` resolves before prompt construction. The first matching rule wins: resumed runs retain their recorded strategy; contract options select supervised; no LC or `modellock=main|lc` selects default; complex goals with verification words (test/validate/verify/ensure) or `outfile` select supervised when compatible; other complex goals select advisor; medium low-risk goals with positive `lcbudget` select delegate; remaining goals select default. Medium complexity can be refined by a configured decision model. Contract intent still requires a valid supervised configuration. Under `orchestrationcontext` (default `auto`), console and web sessions count as interactive and never auto-select supervised; batch runs need a complex execution goal, a deliverable and a verification signal. An explicit supervised strategy, a contract or a resumed supervised run still wins.
 
 `orchestration=auto` uses this resolver when `modelstrategy` is not explicit. Child tasks of an auto run resolve for their own goals. The choice is logged as `Model strategy auto -> X` and traced as `model_strategy_decision`; explicit strategies remain authoritative. The default remains `default`.
 
@@ -115,6 +115,23 @@ Validated identical gate answers are cached only within the run. Uncached gates 
 With explicit `useutils=true usedecide=true`, the bounded `decide` utility accepts `state` and `questions` (choice, boolean or ordinal score). It respects `utilsallow`/`utilsdeny`, permits at most 32 consultation attempts per run and 32 questions/48 KiB per request, returns `{response, stats}`, and accepts no provider/model overrides or file/image paths. Provider failures return sanitized errors without retries, fallback calls or tool-result caching.
 
 `getMetrics().decisions` reports calls, failures, fallbacks/reasons, duration and reported token usage; `usage_reports` distinguishes absent usage from reported zero. `llm_calls.total` includes main, LC, validation, advisor and decision calls. Use `debugdecch` for decision traffic, keeping full debug output private. See [standalone decision MCP]({{ '/mcp-catalog#mcp-decide' | relative_url }}).
+
+### Direct decisions with `/decide`
+
+`/decide` sends a question straight to the configured decision model. It works in the console and in the Advanced web **Decisions** screen, before any goal has run and without `useutils=true`. The main and LC models are never called.
+
+| Form | What happens |
+|------|--------------|
+| `/decide` | Guided composer: shared scope, evidence and named questions, then a review step before submission |
+| `/decide interactive` | Asks for each input one at a time, including choice keys and ordered score levels; the web uses input dialogs |
+| `/decide <JSON/SLON>` | Submits a complete `{state, questions}` request |
+| `/decide help` | Shows syntax and an example without calling a provider |
+
+```text
+/decide {"state":{"scope":"Assess only the supplied incident facts.","evidence":"One customer was charged twice; other payments work."},"questions":{"urgent":{"type":"boolean","instructions":"Does this require immediate attention?"},"team":{"type":"choice","instructions":"Choose the responsible team.","criteria":{"billing":"Payments and refunds","technical":"Software failures"}}}}
+```
+
+Questions are `boolean`, `choice` or ordinal `score` (levels start at zero). A request can hold at most 32 questions and 48 KiB, and must carry its own evidence: files, images, provider options and model overrides are rejected. Type `/cancel` at a prompt to abort, or `"""` to begin and end multiline input. The session `modeldec` overrides `OAF_DECIDE_MODEL`, and an explicit `usedecide=false` blocks the command. Each call uses a fresh client with no retries, honors session `rpm`/`tpm`, attaches `debugdecch` and appears once in `/stats`. `/last` and the agent conversation are unchanged.
 
 ### Low-Cost Tool Calling (`usetoolslc`)
 
@@ -215,15 +232,21 @@ mini-a mcpdynamic=true
 
 When enabled, mini-a inspects the available MCP registry and loads servers that match the tools needed for the current goal. This avoids loading unnecessary servers upfront.
 
-### Lazy Loading
+### Session preparation and lazy loading
 
-By default, all specified MCP servers are connected at startup. Enable lazy loading to defer connections until a tool from that server is actually needed:
+Console and web sessions now prepare resources in the background while you type your first prompt (`sessionprewarm=true`, the default). Read-only wikis, mounts and skill wikis are opened ahead of time, and up to two configured external stdio/HTTP MCP transports negotiate their connection early. On submission, Mini-A checks that configuration, file-access boundaries and published artifacts are unchanged before adopting the prepared resources. Tool catalogs are always fetched at submission.
+
+Some setup still happens in the foreground: writable wikis, local `type: ojob` and dummy MCPs, plugin-discovered connections, and interactive OAuth flows.
 
 ```bash
-mini-a mcplazy=true
+# Keep all setup at submission time
+mini-a sessionprewarm=false
+./mini-a-web.sh onport=8888 sessionprewarm=false
 ```
 
-This reduces startup time and memory usage, especially when specifying many MCP servers but only using a few per session.
+`mcplazy=true` is kept for compatibility only. Direct MCP connections still initialize and list tools before the first model request, so use session preparation to move connection work ahead of submission.
+
+For embedded agents, call `agent.prepareSession(options)` before the user submits, then `agent.start(runOptions)` on the same agent. `agent.getStartupTimings()` (also `getMetrics().startup`) reports the time from submission to the first provider call and to the first main-model call, plus per-phase timings for memory, wiki, MCP, prompt build, tool selection and skills.
 
 ### Republishing MCPs with mcp-pass (gateway pattern)
 
@@ -462,6 +485,28 @@ mini-a useshell=true shellban='rm,sudo,shutdown,reboot'
 ```
 
 Allowlists and ban lists give you layered control over shell safety.
+
+### Decision-based shell guard
+
+When a decision model is configured (`modeldec` or `OAF_DECIDE_MODEL`), every built-in shell command is risk-assessed before it runs (`shellguard=auto`, the default):
+
+| Assessed risk | Default action |
+|---------------|----------------|
+| `low` (inspection) | Runs |
+| `medium` (scoped, reversible changes) | Asks for one-time approval (`shellguardask=medium`) |
+| `high` (destructive, privileged or external effects) | Asks for approval |
+| `critical` (broad irreversible damage, credential disclosure) | Denied (`shellguarddeny=critical`) |
+
+```bash
+mini-a useshell=true readwrite=true shellguard=auto shellguardask=medium shellguarddeny=critical
+```
+
+- `shellguard=off` opts out locally. `shellguard=decide` requires an enabled decision model. `usedecide=false` also disables the guard.
+- Unknown effects, oversized input, invalid answers and provider failures need approval. Headless or `shellbatch=true` runs block them. `shellguardtimeout` (default `5000` ms) bounds the call.
+- Approvals apply once and are never cached. `readwrite=true` skips the built-in token and pipe checks. Neither `readwrite=true` nor legacy "Always" approvals bypass `checkall`, policy-required approval or guard-required approval.
+- **Compatibility:** with a decision model configured, commands and their execution context are now sent to that provider automatically. Local children inherit the guard. Remote workers use their own decision credentials and block approvals they cannot ask for.
+
+The guard supplements deterministic restrictions and sandboxing; a model answer is not a safety guarantee. Audit events `shell_guard` and `shell_guard_approval` record risk, action, reason and timing.
 
 ### Docker Isolation
 
@@ -780,6 +825,26 @@ Workers can also register themselves dynamically with the parent agent, enabling
 
 A forked sub-agent inherits a snapshot of the parent's context instead of starting with a clean slate. This avoids re-doing research or re-establishing facts the parent has already gathered.
 
+#### Automatic inheritance (`forkpolicy`)
+
+Outgoing delegation now defaults to `forkpolicy=auto`. For each task, Mini-A picks how much parent context the child gets: `clean` (none), `memory` (working/session memory), `context` (recent history or a bounded virtualization view) or `full` (both, within budgets). Facts already present in the goal aren't duplicated. A configured decision model may settle ambiguous cases with one bounded choice question (8 KiB input, 2-second timeout, eight per run); otherwise a deterministic rule decides.
+
+```bash
+mini-a usedelegation=true goal="Coordinate subtasks"                      # auto (default)
+mini-a usedelegation=true forkdecide=false goal="..."                     # auto, no classifier
+mini-a usedelegation=true forkpolicy=legacy goal="..."                    # previous behavior
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `forkpolicy` | `auto` | `auto`, `legacy`, `clean`, `memory`, `context` or `full` |
+| `forkdecide` | `true` | Allow decision-model help for ambiguous automatic inheritance |
+| `forkstatemaxbytes` | `65536` | UTF-8 limit on automatic state plus projected context |
+
+`forkpolicy` doesn't enable delegation, tools, shell or memory; those flags work as before. Explicit task values win: `fork=false` suppresses automatic inheritance (outside `legacy`), and a per-task `forkpolicy` overrides the run default for that task only. A forced `memory|context|full` fails if it can't fit. Explicit child `state` or `conversation` turns automatic inheritance off. `clean` isn't a security sandbox, since configured knowledge and shared memory or wiki access still apply. Metrics appear under `getMetrics().fork_policy`.
+
+#### Explicit forks
+
 Use `fork=true` on the `delegate-subtask` tool call, or `/delegate fork <goal>` in the console:
 
 ```bash
@@ -837,7 +902,7 @@ mini-a usedelegation=true usetools=true \
 | `autodelegationmaxperstep` | `2` | Cap on auto-delegations per agent step |
 | `noisytools` | `""` | Comma-separated tool names always delegated regardless of size |
 
-The summarization sub-agent is automatically forked (inherits working memory) when `usememory=true` and working memory is non-empty; otherwise it runs with a clean slate. Auto-delegation cannot cascade — child agents never trigger it.
+Under the default `forkpolicy=auto`, the summarization sub-agent runs `clean` because the tool output is already in its goal. With `forkpolicy=legacy`, it is forked (inherits working memory) when `usememory=true` and working memory is non-empty. Auto-delegation cannot cascade — child agents never trigger it.
 
 ### Pre-specified Startup Scouts
 
@@ -880,8 +945,11 @@ mini-a usedelegation=true usetools=true \
 When delegation is enabled, these commands are available in the interactive console:
 
 ```bash
-/delegate <goal>          # Delegate a sub-goal (fresh context)
+/delegate <goal>          # Delegate a sub-goal using the session forkpolicy
 /delegate fork <goal>     # Delegate a forked sub-goal (inherits parent memory + history)
+/delegate clean <goal>    # No automatic parent context for this task
+/delegate auto <goal>     # Use automatic inheritance for this task
+/delegate -- clean up X   # Literal goal that starts with a modifier word
 /subtasks                 # List all subtasks (forked subtasks show a [fork] badge)
 /subtask <id>             # Show subtask details
 /subtask result <id>      # Show subtask result
@@ -1089,13 +1157,61 @@ An `approval` result reuses the existing shell confirmation surface and is fail-
 
 ## Adaptive Orchestration
 
-`orchestration=manual` is the default and preserves current behavior. `orchestration=auto` applies deterministic goal-complexity and risk heuristics to the existing planning, advisor/model-strategy, and evidence-gate controls, without an extra LLM routing call.
+`orchestration=manual` is the default and preserves current behavior. `orchestration=auto` applies goal-complexity and risk heuristics to the existing planning, advisor/model-strategy, and evidence-gate controls. A configured decision model may refine ambiguous complexity and assist bounded execution decisions.
 
 ```bash
 mini-a goal="Migrate the billing service and update its tests" orchestration=auto
 ```
 
 Explicit flags such as `useplanning=false`, `modelstrategy=default`, and `evidencegate=false` always win. Each automatic decision is emitted through the trace sink as an `orchestration_decision` record (visible in [durable run traces](#durable-runs-and-traces)).
+
+`orchestrationcontext=auto` treats console and web sessions as `interactive`, and direct jobs and workers as `batch`; set it explicitly to override. Automatic selection never picks supervised mode for interactive sessions. In batch it does so only for a complex goal with a deliverable and a verification signal.
+
+### Progress guard and recovery
+
+In automatic mode, progress is measured by new relevant tool evidence and accepted task results. Repeating a successful call with unchanged output doesn't count. After four active steps without progress, Mini-A asks for a changed approach, and two failed recoveries leave the goal blocked. Time spent waiting for children doesn't count, but delegation timeouts still apply.
+
+With `usedecide=true` and a decision model, automatic execution can also recommend a recovery, skip a low-value summary delegation, or accept eligible read-only evidence without a generative review. These optional calls are capped at eight per run, five seconds each and fifteen seconds in total, and two consecutive failures disable them.
+
+### Task contracts and dependencies
+
+`delegate-subtask` accepts an optional `task` contract with dependencies, resource scopes and acceptance criteria:
+
+```json
+{
+  "goal": "Read the revenue data and return the total",
+  "task": {
+    "id": "revenue",
+    "dependencies": [],
+    "resources": { "reads": ["reports/revenue.json"], "writes": [] },
+    "criteria": [
+      { "id": "total", "requirement": "Return the requested total", "method": "semantic" }
+    ]
+  }
+}
+```
+
+- A dependent task starts only after its predecessors are **accepted**. `execution-task` with `action=status` shows the graph, and `action=revise` registers or revises a contract.
+- Overlapping writes serialize. An omitted scope defaults to exclusive `writes:["*"]`, so declare independent scopes to get parallel work.
+- Criterion methods: `answer` (assertions on the response), `artifact` (a file `path`, optional `format=json|yaml`), `schema`, and `semantic` (model review, preferring `modelval`).
+- A completed task reports `outcome` (success, partial, blocked, failed, cancelled, uncertain) and `acceptance` (`pending`, `accepted`, `rejected`) separately.
+- `subtask-status` with `waitSeconds=10` waits without repeated model polling.
+
+When delegation is already on, automatic mode can propose two to five task contracts for a multi-step goal that has no plan yet. It first asks the decision model whether splitting is worthwhile, then validates and checkpoints the graph. There is at most one attempt per goal, and children don't decompose recursively. Remote automatic decomposition requires workers that advertise `compute-only-v1`, `prepared-context-v1` and `task-outcome-v1`; file-scoped tasks also need `scoped-files-v1`.
+
+### Run budgets and acceptance
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `runmaxtokens` | `0` (unlimited) | Aggregate token admission across the agent tree; 15% is reserved for review and integration |
+| `runmaxtimems` | `0` (unlimited) | Aggregate elapsed-time admission; doesn't interrupt calls already admitted |
+| `acceptancereview` | `false` | Opt-in final-answer review; streamed answers stay provisional until accepted |
+| `acceptanceoptimization` | `true` | Skip semantic review when a required deterministic check has already failed |
+| `proxyargrepair` | `true` | Repair a missing proxy `action` from an exact `operation: status\|list\|search` |
+
+Budgets require automatic orchestration and are admission limits, not exact billing limits. With `durable=true`, checkpoints hold task revisions, acceptance, reservations and remote submission IDs. On resume, existing remote work is reconciled before anything new runs, and only read-only or `idempotent:true` tasks are retried.
+
+Embedding applications can register an exact answer contract with `agent.setAcceptanceContract({ goal, bindings }, evidenceProvider)`. Run `ojob tests/execution.yaml` for deterministic coverage, and `evals/orchestration.yaml` for live comparisons.
 
 ---
 
@@ -1229,6 +1345,8 @@ Auto is on-demand and local-directory-only; mounted/remote wikis and remote grap
 
 It diagnoses authoritative Markdown, resumes valid existing ingestion journals, repairs deterministic lint/navigation issues and rebuilds damaged retrieval artifacts. `dreamwikillm=true` allows tool-free model proposals for remaining issues, validated by the coordinator. Healthy pages receive no speculative reorganization. It runs at most three repair/verification cycles, stops on no progress and caps total model requests at `dreammaxsteps=40`. A missing model leaves semantic issues unresolved after deterministic work.
 
+When `modeldec` or `OAF_DECIDE_MODEL` is configured, auto first asks the decision model to choose among existing targets for ambiguous links and existing headings for invalid anchors. Only the remaining issues go to main-model proposals. Decision calls share `dreammaxsteps` and keep one step in reserve for fallback; `usedecide=false` turns this off. Reports add `decision` counts (`calls`, `selected`, `fallbacks`), and each selected repair is verified with fresh lint and retrieval checks.
+
 Provenance/ingestion-owned pages are protected from generic edits. Conflicting/corrupt ingestion journals remain in place; pending absorption blocks auto and directs you to `/absorb status` and `/absorb resume <plan-id>`. Unsupported schemas, unavailable pages and unresolved ownership require review.
 
 Local mutations share `.mini-a-wiki-ingest/writer.lock`. Auto must persist original page/state contents and hashes in `.mini-a-wiki-maintenance/<run-id>/backup.json` and `journal.json` before repair; backup failure blocks writes. Stop requests cancellation, possibly after an in-flight non-streaming model call returns. Interrupted runs retain a pending marker and backups; the next pass reconciles known journal boundaries. External hash conflicts are preserved for manual review rather than overwritten. Completed work is not automatically rolled back.
@@ -1328,6 +1446,8 @@ mini-a dream=true \
   dreamreport=/var/log/mini-a/dream-wiki-reorg.json \
   model='(type: anthropic, model: claude-sonnet-4-6)'
 ```
+
+For a local wiki, `mini-a wikidream=true wikiroot=...` is a shortcut that applies reorg defaults, takes a zip backup and compacts the index afterwards. See [Wiki lifecycle jobs](#wiki-lifecycle-jobs). `wikidreambudget` isn't enforced by the current dream runner, so use `dreammaxsteps` to bound auto/reorg. `/dream plan` is always model-free and returns estimates.
 
 ### Console command (`/dream`)
 
@@ -1434,14 +1554,15 @@ The Advanced token grants trusted console authority, including the ability to en
 
 ### Commands and operation panels
 
-Advanced opens in **Live activity**, with searchable output and an **Auto-follow** switch. The pane selector opens Help, Settings, Models, Wiki, Graph, Ingest, Absorb, Dreams, Skills, Context, History, Statistics, Debug and Subtasks. Controls submit the same commands as the console. Resize the divider or dock the pane right, bottom, top or left; the browser remembers its layout. Narrow screens stack the panes.
+Advanced opens in **Live activity**, with searchable output and an **Auto-follow** switch. The pane selector opens Help, Settings, Models, Wiki, Graph, Ingest, Absorb, Dreams, Decisions, Skills, Context, History, Statistics, Debug and Subtasks. Controls submit the same commands as the console. Drag the centered divider handle or dock the pane right, bottom, top or left; the browser remembers its layout. **Focus pane** expands Advanced to fill the window, and **Restore split** returns to the previous layout without changing the saved one. Narrow screens stack the panes. While auto-follow is off, **new events · Resume** counts arriving events and jumps back to the latest one.
 
 The composer offers slash/argument completion, Tab completion and Up/Down command recall. `/help` lists syntax, prerequisites, discovered commands and skills; **Insert command** fills the prompt without executing it. Server paths in `@file`, `/save`, ingestion and wiki operations refer to the server filesystem.
 
 | Command family | Advanced behavior |
 | --- | --- |
 | `/show [prefix]`, `/set`, `/unset`, `/toggle`, `/reset` | Filtered Settings with validation and masked credentials |
-| `/model [main\|lc\|val]`, `/models` | Model slot selection and configuration |
+| `/model [main\|lc\|val\|dec\|visual]`, `/models` | Model slot selection and configuration |
+| `/decide [interactive\|help\|<request>]` | **Decisions** screen: guided form, step-by-step dialogs, JSON/SLON editor and result history |
 | `/last [md]`, `/save [file]` | Answer reader with previous goal, Markdown/raw mode, Copy and browser Download; `/save` writes on the server, defaulting to `response.md` |
 | `/history [n]`, `/restore`, `/clear`, `/rewind [n]` | Recent goals, Insert/Edit, saved-conversation picker, shared clear/rewind |
 | `/context [llm\|analyze\|vm]`, `/compact [n]`, `/summarize [n]` | Context measurements, History VM details and generated summaries |
@@ -1462,6 +1583,8 @@ Each destination has **Previous results** and **Older results** for timestamped 
 </figure>
 
 ### Settings and structured data editor
+
+**Settings** groups parameters into Models, Tools & access, Knowledge, Execution and Output. Search matches category names, exact parameter names and descriptions; filter with **All**, **Overrides** or **Pending changes**. Settings, Models and Prompt workspace share one set of pending changes. A sticky bar shows the total and offers **Review** (current versus draft values, with conflict handling if an applied value changed meanwhile), **Apply changes** (all at once, effective on the next goal) and **Discard edits**. Switching conversations with pending edits asks you to review, discard or cancel.
 
 Apply Settings while the conversation is idle. Transport settings are read-only. A runtime change disposes the previous agent's resources before the next goal while preserving history. Save named presets explicitly; the default preset applies to new conversations. Credentials are masked and omitted from saved presets/settings. Saved model selections reuse server credentials only when provider type and URL match; other credential-bearing compound settings must be supplied again after restart.
 
@@ -1517,7 +1640,7 @@ Binary attachments support PNG/JPEG, Word (`.doc`, `.docx`), Excel (`.xls`, `.xl
 | Extracted text per document | 30,000 characters |
 | Proxy request allowance | At least 29 MiB for base64 JSON submissions |
 
-Unsupported or oversized browser selections are skipped with a warning; the server also validates uploads. Processing uses isolated, read-only readers without requiring `useutils`, `useshell` or `readwrite`. Office/PDF extraction uses Tika (preinstall for offline use); image analysis needs the active main model to support vision. See [document/image utilities]({{ '/features#reading-documents-and-images' | relative_url }}).
+Unsupported or oversized browser selections are skipped with a warning; the server also validates uploads. Processing uses isolated, read-only readers without requiring `useutils`, `useshell` or `readwrite`. Office/PDF extraction uses Tika (preinstall for offline use); image analysis uses `modelvisual` / `OAF_VISUAL_MODEL`, falling back to the main model, which must then support vision. Submitted images keep a small clickable thumbnail below the prompt; the preview copy (up to 768 px) is saved with conversation history. See [document/image utilities]({{ '/features#reading-documents-and-images' | relative_url }}).
 
 Progress/errors name the file. If any file fails processing, no goal runs from partial results. Truncation is marked and the expanded prompt must fit `maxpromptchars`. Temporary originals are deleted after processing; history retains extracted text/image analysis for follow-ups, not originals to reprocess. OCR, embedded-image extraction, document layout rendering and spreadsheet formula evaluation are not included.
 
@@ -1533,6 +1656,16 @@ Progress/errors name the file. If any file fails processing, no goal runs from p
   <img src="{{ '/assets/images/screenshots/s26-advanced-statistics.png' | relative_url }}" alt="Advanced Statistics showing sample model usage charts" loading="lazy" style="border-radius:8px; border:1px solid rgba(160,174,192,0.3);">
   <figcaption>Demo: Summary charts from the isolated demo server. Some counters are shared across server sessions; these are sample usage figures.</figcaption>
 </figure>
+
+### History and workflow panes
+
+- **History** searches saved conversation titles and IDs, groups them by date and loads results in pages of 50. Selecting an entry opens a read-only preview (up to 40 messages and 20,000 characters). **Open conversation** switches to it, and restore, clear, rewind and save live under **Current conversation operations**.
+- **Wiki** leads with Search, Browse root, List pages, Tree and Browse/read. Connection, editing and maintenance commands sit in an expandable section.
+- **Graph** leads with relationship exploration, showing a relationship table with neighbor actions, ordered paths and related pages. Path search, reports, exports and maintenance are expandable.
+- **Ingest** has separate **Preview ingestion** and **Ingest source** actions, progress and recovery inspection. **Absorb** leads with saved-plan and recovery status. **Dream** defaults its maintenance form to a dry run and summarizes findings before showing full data.
+- **Context** shows message/token totals and a role-composition table. **Debug** records offer **Copy payload** and **Download record**. **Answer** puts the reader, copy and download first.
+
+Workflow form values survive pane changes within a conversation; a reload or conversation switch clears them. Completed commands scroll their result into view once, without stealing focus.
 
 ### Conversations, reconnect and storage
 
@@ -1716,13 +1849,6 @@ This displays token counts, model call counts, cost estimates, and elapsed time 
 
 ---
 
-## Next Steps
-
-- **[Configuration]({{ '/configuration' | relative_url }})** — Full reference for all parameters and environment variables
-- **[Cheatsheet]({{ '/cheatsheet' | relative_url }})** — Quick reference card for daily use
-- **[Examples]({{ '/examples' | relative_url }})** — Practical examples and recipes
-- **[Getting Started]({{ '/getting-started' | relative_url }})** — Installation and first steps
-
 ## Wiki maintenance utilities
 
 ### Guided operations manager
@@ -1742,6 +1868,32 @@ Writes require review and noninteractive `confirm=true`. Reorg asks two default-
 ojob utils/wikiOps.yaml operation=wiki.lint wikiroot=./wiki
 ojob utils/wikiOps.yaml operation=wiki.reindex wikiroot=./wiki wikiaccess=rw confirm=true
 ```
+
+### Wiki lifecycle jobs
+
+`utils/wikiHydrate.yaml`, `utils/wikiDream.yaml` and `utils/wikiQuery.yaml` wrap ingestion, dreaming and read-only querying of a **local filesystem** wiki. You can also reach them as `mini-a wikihydrate=true`, `mini-a wikidream=true` and `mini-a wikiquery=true` (aliases `--wiki-hydrate`, `--wiki-dream`, `--wiki-query`). For a step-by-step walkthrough, see [Features → Quickstart: hydrate, sleep and query a wiki]({{ '/features#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}).
+
+```bash
+ojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs prune=true dream=true
+ojob utils/wikiDream.yaml wikiroot=okts/docs semantic=true mode=ollama organize=topics
+ojob utils/wikiQuery.yaml wikiroot=okts/docs goal="How does compaction work?"
+```
+
+| | Hydrate | Dream | Query |
+|--|---------|-------|-------|
+| Required | `wikiroot`, `source` | `wikiroot` (must exist) | `wikiroot` (must exist and have pages) |
+| Writes | Yes, then compacts | Yes (backup zip first), then compacts | Never (`wikiaccess=ro`) |
+| Mode preset | `poweruser` | `poweruser` | `wiki` |
+| Specific options | `prune`, `dryrun`, `semantic`, `dream`, `dreamwikimode`, `dreamsemantic`, `backup`, `compact` | `dreamwikimode` (default `reorg`), `semantic`, `organize`, `instructions`, `dreammaxsteps`, `backup`, `dryrun`, `compact` | `web`, `onport`, `goal` |
+
+- **Model resolution:** `mode=` applies a preset exactly as the console does (`mode=none` skips it), an explicit `model=` overrides the preset, and `OAF_MODEL` is the fallback.
+- **Shared defaults:** `usewikigraph=true`, `wikiretrievalv2=true`, `wikitelemetry=true`, `wikilexical` from `OAF_MINI_A_WIKI_LEXICAL` (otherwise English with n-grams, shingles, query expansion and pseudo-relevance feedback), and `wikiretrievalconfig` from `OAF_MINI_A_WIKI_RETRIEVAL_CONFIG`. Hydrate also defaults to `ingestmode=auto`, `ingestlayout=source` and `wikimaxprompttokens=200000`.
+- **Semantic graph:** off unless `semantic=true`. Both writing jobs pass an explicit `wikigraphsemantic`, because dream `apply`/`plan` would otherwise enable it implicitly.
+- **Dream defaults:** `dreamwikireorg=true` and `dreamwikiapproval=auto`. A mutating mode zips the wiki, including hidden index and state folders, to `<wikiroot>.predream-<timestamp>.zip`, and doesn't start if the backup fails. `plan` skips compaction.
+- **Enforced and pass-through:** `wikiaccess=rw` and `wikibackend=fs` are enforced for the writing jobs. Other `mini-a-ingest`, wiki and dream arguments pass through.
+- **Readers must match:** use the same `wikiretrievalv2=true` and `wikilexical` as the publisher; the jobs print a reminder.
+- **Exclusions:** the three switches can't be combined with each other or with `wikiman`, `modelman`, `memoryman`, `dream`, `workermode`, `exec` or `agent`. `web`, `onport` and `goal` are accepted only by `wikiquery`.
+- The jobs load `mini-a-*.js` from their own checkout, so `ojob /path/to/mini-a/utils/wikiDream.yaml ...` works from any directory. Validate with `ojob tests/wikiUtilsJobs.yaml`.
 
 ### Compaction and offline diagnostics
 
@@ -1770,3 +1922,12 @@ ojob utils/wikiGraph.yaml dir=/path/to/wiki output=/tmp/atlas.html title="Team w
 ```
 
 The exporter uses an existing `.mini-a-wiki-graph/graph.json` or scans Markdown links without creating indexes; it needs no model or server. `utils/indexStats.yaml` also accepts V2 serving-only roots and reports pointers, parser/schema versions, contracts, artifact sizes, lineage and persisted telemetry. These are offline snapshots: a present manifest does not prove integrity or compatibility, and missing telemetry does not mean zero queries.
+
+---
+
+## Next Steps
+
+- **[Configuration]({{ '/configuration' | relative_url }})** — Full reference for all parameters and environment variables
+- **[Cheatsheet]({{ '/cheatsheet' | relative_url }})** — Quick reference card for daily use
+- **[Examples]({{ '/examples' | relative_url }})** — Practical examples and recipes
+- **[Getting Started]({{ '/getting-started' | relative_url }})** — Installation and first steps

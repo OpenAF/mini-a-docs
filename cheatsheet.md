@@ -44,6 +44,10 @@ If alias setup is not available, run commands as `opack exec mini-a [...]`.
 | `mini-a chatbotmode=true` | Chatbot mode |
 | `mini-a modelman=true` | Model manager |
 | `mini-a --skills` | Starter self-contained `SKILL.yaml` template |
+| `mini-a --skill=virtual` | Starter virtual wiki skill page (also `--skills=virtual`) |
+| `mini-a wikihydrate=true wikiroot=... source=...` | Create/update a local wiki from a folder, repo or URL |
+| `mini-a wikidream=true wikiroot=...` | Back up, reorganize and compact a local wiki ("sleep") |
+| `mini-a wikiquery=true wikiroot=... [onport=8888\|goal=...]` | Query a wiki read-only (console, web or one-shot) |
 
 ```bash
 # Authenticated Advanced console; prints/opens a generated-token access URL
@@ -52,7 +56,16 @@ mini-a onport=8888 webadvanced=true useattach=true usestream=true
 mini-a wikiman=true wikiroot=./wiki
 # Model-free auto-maintenance preview
 mini-a dream=true dreammode=wiki dreamwikimode=auto usewiki=true wikiroot=./wiki dryrun=true
+
+# Wiki lifecycle: hydrate -> sleep (dream) -> query
+mini-a wikihydrate=true wikiroot=./mywiki source=./docs dryrun=true
+mini-a wikihydrate=true wikiroot=./mywiki source=./docs
+mini-a wikidream=true wikiroot=./mywiki dreamwikimode=plan
+mini-a wikidream=true wikiroot=./mywiki
+mini-a wikiquery=true wikiroot=./mywiki onport=8888
 ```
+
+See the [wiki quickstart]({{ '/features#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}).
 
 See [Advanced web, attachments and local history]({{ '/advanced#web-interface-advanced' | relative_url }}).
 
@@ -60,9 +73,11 @@ See [Advanced web, attachments and local history]({{ '/advanced#web-interface-ad
 
 | Command | Action |
 |---------|--------|
-| `/help` | Show commands |
-| `/model [main\|lc\|val\|dec]` | Choose a model definition for a slot (`/model` opens an interactive slot picker) |
-| `/models` | Show configured main, LC, validation and decision slots with provider and source |
+| `/help [custom]` | Show commands; `custom` lists discovered commands, skills and hooks |
+| `/model [main\|lc\|val\|dec\|visual]` | Choose a model definition for a slot (`/model` opens an interactive slot picker) |
+| `/models` | Show configured main, LC, validation, decision and visual slots with provider and source |
+| `/decide [interactive\|help\|<JSON/SLON>]` | Ask the decision model directly (boolean/choice/score questions) |
+| `/delegate [fork\|clean\|auto\|--] <goal>` | Delegate a sub-goal using the session or an explicit inheritance policy |
 | `/show [prefix]` | Show active parameters |
 | `/set <key> <value>` | Update a parameter (use `"""` for multi-line values) |
 | `/toggle <key>` | Toggle a boolean parameter |
@@ -187,7 +202,14 @@ See [Advanced web, attachments and local history]({{ '/advanced#web-interface-ad
 | `modellock` | `auto` | Select model tier for normal steps: `main`, `lc`, or `auto` (recovery can still use the main model) |
 | `lcjsonretries` | `1` | Extra same-step low-cost retries on invalid reply JSON before main-model fallback (`0` disables) |
 | `lcreplytool` | `false` | Capture-only `submit_reply` MCP tool for LC recovery (OpenAI-compatible and Ollama adapters) |
-| `orchestration` | `manual` | `auto` selects planning/advisor/evidence-gate controls from deterministic complexity and risk signals |
+| `orchestration` | `manual` | `auto` selects planning/advisor/evidence-gate controls, tracks progress and checks task contracts |
+| `runmaxtokens` / `runmaxtimems` | `0` | Aggregate admission budgets across the agent tree (require `orchestration=auto`) |
+| `acceptancereview` | `false` | Opt-in final-answer acceptance review |
+| `modelvisual` | unset | Vision model for images (`OAF_VISUAL_MODEL`; falls back to main) |
+| `sessionprewarm` | `true` | Prepare wikis/MCP transports while the prompt is composed |
+| `shellguard` | `auto` | Decision-based shell risk guard (`auto`, `off`, `decide`) |
+| `shellguardask` / `shellguarddeny` | `medium` / `critical` | Risk levels that require approval / are denied |
+| `memoryreflectmode` | `background` | End-of-run memory reflection: `background` queue or `sync` |
 | `modeldec` / `usedecide` | unset | Decision model override; explicit true enables gates/utility, false disables calls |
 | `fileallow` | unset | Built-in local file/directory allowlist; `[]` denies covered access |
 | `skillsautosearch` | conditional | Automatic selection; defaults on only with explicit usedecide and a decision model |
@@ -195,7 +217,8 @@ See [Advanced web, attachments and local history]({{ '/advanced#web-interface-ad
 | `skillsmaxloaded` / `skillsmaxchars` | `3` / `12000` | Shared distinct-skill/guidance budgets |
 | `contractfile` / `contractargs` | unset / empty | Explicit supervised contract and positional inputs |
 | `savecontract` / `reusecontract` | `false` | Independent accepted-contract publication/discovery opt-ins |
-| `ingestlayout` | `flat` | New mappings: flat names or sanitized source folders |
+| `ingestlayout` | `source` | New mappings: sanitized source folders or `flat` names |
+| `wikimaxprompttokens` / `wikiingestmaxcalls` | `0` / `32` | `0` = split and synthesize on context overflow; calls per source |
 | `modelstrategy` | `default` | `default`, `advisor`, `delegate`, `supervised`, or `auto` |
 | `advisorenable` | `true` | Enable advisor consultations when `modelstrategy=advisor` |
 | `advisormaxuses` | `2` | Max advisor consultations per run when `modelstrategy=advisor` |
@@ -259,7 +282,9 @@ See [Advanced web, attachments and local history]({{ '/advanced#web-interface-ad
 | `subtasks` | `""` | Pipe-separated startup scout goals submitted before the main loop |
 | `subtasksfile` | `""` | Path to YAML/JSON file of `{goal, fork, args, timeout}` startup task objects |
 | `subtaskssequential` | `false` | Run startup scouts (and all subtasks) one at a time instead of in parallel |
-| `forkstatemaxbytes` | `65536` | Max bytes of serialized fork state transmitted to a remote worker |
+| `forkpolicy` | `auto` | Delegation context inheritance: `auto`, `legacy`, `clean`, `memory`, `context`, `full` |
+| `forkdecide` | `true` | Let the decision model settle ambiguous inheritance |
+| `forkstatemaxbytes` | `65536` | UTF-8 limit on automatic state plus projected context sent to a child |
 | `toolfallback` | `false` | Fall back to action mode when malformed pseudo tool calls are emitted by the model |
 | `dream` | `false` | Run in standalone dream-pass mode (memory/wiki consolidation) instead of a regular session |
 | `dryrun` | `false` | Preview dream-pass changes without writing anything back |
@@ -401,8 +426,9 @@ Combine presets with `mode=shell,utils` (also accepted by `OAF_MINI_A_MODE`). Na
 | `chatbot` | Chat-only mode with streaming (`chatbotmode=true usestream=true`) |
 | `internet` | Internet-focused MCP/tool mode (time, web, weather, net) with proxying and docs-aware utils |
 | `news` | Inherits `internet`; time, web, and RSS MCPs |
-| `poweruser` | Shell read-write, utils, skills, streaming, proxying, history retention, advisor strategy, delegation, and standard utils |
-| `webini` | Tools, visual Markdown, attachments, proxying, streaming, History VM, context virtualization, delegation, context guard, and automatic orchestration |
+| `poweruser` | Shell read-write, utils, skills, streaming, proxying with programmatic calls, history retention, automatic orchestration, decisions, memory, History VM, delegation, and standard utils |
+| `wiki` | Read-only wiki Q&A (wiki search + graph; no shell, writes or delegation); used by `wikiquery=true` |
+| `webini` | Tools, visual Markdown, attachments, proxying, streaming, History VM, context virtualization, delegation, and automatic orchestration |
 | `web` | Inherits `webini`; adds history and web, weather, time, and net MCPs |
 | `webfull` | Inherits `web`; adds streaming, longer history retention, complexity estimation, and more MCPs (ASCII sketches off) |
 

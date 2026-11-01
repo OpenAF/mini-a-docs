@@ -72,6 +72,8 @@ export OAF_MODEL="(type: openai, model: gpt-5-mini, key: '...')"
 export OAF_LC_MODEL="(type: openai, model: gpt-5-nano, key: '...')"
 # Optional dedicated validation model for deep research mode
 export OAF_VAL_MODEL="(type: openai, model: gpt-5-mini, key: '...')"
+# Optional vision model for images and wiki image ingestion (falls back to OAF_MODEL)
+export OAF_VISUAL_MODEL="(type: openai, model: gpt-5-mini, key: '...')"
 ```
 
 If you need the validation override only for one run or one oJob step, use:
@@ -174,8 +176,9 @@ When running in interactive console mode, the following commands are available:
 
 | Command | Description |
 |---------|-------------|
-| `/help` | Show available commands |
-| `/model [target]` | Show current model, or inspect/change `model`, `modellc`, `modelval`, or `modeldec` |
+| `/help [custom]` | Show available commands; `custom` lists discovered commands, skills and hooks |
+| `/model [target]` | Show current model, or inspect/change `model`, `modellc`, `modelval`, `modeldec`, or `modelvisual` |
+| `/decide` | Ask the configured decision model a structured question ([details]({{ '/advanced#direct-decisions-with-decide' | relative_url }})) |
 | `/show [prefix]` | Show active parameters, optionally filtered by prefix |
 | `/skills [prefix]` | List discovered skills, optionally filtered by prefix |
 | `/compact [n]` | Compact older history while keeping up to the latest `n` exchanges (default 6) |
@@ -218,7 +221,8 @@ Built-ins come from `mini-a-modes.yaml`, and you can extend/override them with `
 | `chatbot` | Chatbot mode (`chatbotmode=true`) |
 | `internet` | Internet-focused MCP/tool mode with docs-aware utils |
 | `news` | Web + RSS news-focused MCP mode |
-| `poweruser` | Shell + utils + tools + proxy tuning preset |
+| `poweruser` | Shell + utils + tools + proxy tuning, automatic orchestration, decisions, memory and History VM |
+| `wiki` | Read-only wiki Q&A (use with `wikiroot=<dir>`); see the [wiki quickstart]({{ '/features#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}) |
 | `web` | Browser UI preset with MCP tools enabled |
 | `webfull` | Full web UI preset with history, attachments, charts/diagrams, proxying, and richer rendering options |
 

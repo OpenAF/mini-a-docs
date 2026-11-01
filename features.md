@@ -152,6 +152,10 @@ mini-a useshell=true usetools=true mcpprogcall=true \
 
 Useful controls include `mcpprogcallport`, `mcpprogcallmaxbytes`, `mcpprogcallresultttl`, `mcpprogcalltools`, and `mcpprogcallbatchmax`.
 
+Mini-A now prefers scripts when loops, conditional calls, batches or local result processing would save model round trips; simple single requests still use direct MCP calls. With `mcpproxy=true`, scripts use the downstream tool name from `/list-tools`. If two connections expose the same name, add a top-level `"connection": "c1"` (the listed alias) to the call or batch entry. `mcpprogcalltools=toolA,toolB` limits both discovery and execution, and wrapping a forbidden tool in `proxy-dispatch` doesn't grant access. Scripts need `useshell=true`. Built-in sandboxes expose only the bridge's private temporary directory, and `sandboxnonetwork=true` can block the localhost bridge.
+
+When a restrictive tool policy is active, pass proxy call arguments inline, because `argumentsFile` is rejected there. Rejected utility calls now return targeted corrections (up to three issues with field paths, expected types and small examples) instead of generic errors.
+
 To try an MCP server before wiring it into a goal, run the interactive tester with `mini-a mcptest=true mcp="(cmd: 'ojob mcps/mcp-time.yaml')"`. It lists tools, calls them through guided prompts, and its **Show mcp= parameter string** option prints the active connection as a SLON string that you can paste straight into `mini-a mcp="..."`.
 
 <div id="player-s9" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
@@ -209,7 +213,7 @@ mini-a useutils=true utilsroot=/path/to/files goal="Inspect diagram.png and expl
 
 `readDocument({path, maxChars?, maxBytes?})` extracts text and metadata using the Tika oPack, installed lazily unless preinstalled. Defaults are 30,000 extracted characters and 20 MiB input. Check `truncated` before treating the result as complete. OCR and embedded-attachment extraction are disabled; spreadsheet text does not promise formula evaluation or cell layout. These size limits do not bound parser memory or execution time.
 
-`inspectImage({path, prompt?, detail?, maxBytes?})` sends PNG/JPEG to the main model's `promptImage` interface. The default input limit is 10 MiB with a fixed 25-megapixel ceiling; `detail` defaults to `high`. It requires a vision-capable model and adapter and does not switch models on failure. Only the textual result enters agent history.
+`inspectImage({path, prompt?, detail?, maxBytes?})` sends PNG/JPEG to the vision model's `promptImage` interface: `modelvisual`, then `OAF_VISUAL_MODEL`, then the main model. Select the slot with `/model visual`; `/models` shows it. The default input limit is 10 MiB with a fixed 25-megapixel ceiling; `detail` defaults to `high`. It requires a vision-capable model and adapter and does not switch models on failure. `debugvisualch` records image-analysis traffic, including wiki ingestion. Only the textual result enters agent history.
 
 ### 3. MCP Tools
 
@@ -393,7 +397,7 @@ Delegated agents are isolated by default: they exchange only a goal and a result
 
 A configured `modeldec`/`OAF_DECIDE_MODEL` can refine ambiguous complexity and rank dynamic/capability selections. Explicit `usedecide=true` enables selected verdict gates and the conditional automatic-skill default; `usedecide=false` disables calls. Failures retain existing paths. See [decision integration]({{ '/advanced#decision-assisted-selection-and-verdict-gates' | relative_url }}).
 
-`orchestration=auto` lets Mini-A choose planning, advisor/model strategy, and evidence-gating controls from deterministic goal-complexity and risk signals, with no extra LLM call. `manual` stays the default, explicit flags always win, and every automatic decision is recorded in the trace. See [Advanced → Adaptive orchestration]({{ '/advanced#adaptive-orchestration' | relative_url }}).
+`orchestration=auto` lets Mini-A choose planning, advisor/model strategy, and evidence-gating controls from deterministic goal-complexity and risk signals, with optional bounded decision-model refinement. It also tracks progress, checks delegated task contracts before accepting them, and can enforce aggregate `runmaxtokens`/`runmaxtimems` budgets. `manual` stays the default, explicit flags always win, and every automatic decision is recorded in the trace. See [Advanced → Adaptive orchestration]({{ '/advanced#adaptive-orchestration' | relative_url }}).
 
 ---
 
@@ -586,6 +590,17 @@ mini-a goal="capture repository conventions" usememory=true \
 
 The channel contains a generated `MEMORY.md` index and one Markdown record per memory entry, including YAML front matter for metadata. Memory compaction removes evicted records too, so tune the normal memory limits for long-lived stores.
 
+### End-of-run reflection
+
+Models rarely call `memory_write` on their own, so `memoryreflect=true` (the default with `usememory=true`) adds one reflection call at the end of a **successful** run that used at least `memoryreflectmin` (default `2`) tool or shell calls. The call uses `memoryreflectmodel`, then `OAF_REFLECT_MODEL`, then the low-cost model, then the main model.
+
+| `memoryreflectmode` | Behavior |
+|---------------------|----------|
+| `background` (default) | Queue a snapshot under `~/.openaf-mini-a/reflection-queue`; console and web sessions consume it once foreground work is idle |
+| `sync` | Reflect before the run returns (can delay completion) |
+
+In background mode, a one-shot CLI run processes at most one older job after printing its output and leaves the current job queued. Failed jobs stay inspectable after three attempts, and malformed files are renamed `.invalid`. The queue keeps up to 256 job files and never evicts pending ones. Use persistent memory channels if reflection must span CLI invocations. `memoryreflect=false` disables both queueing and consumption.
+
 ---
 
 ### Interactive Memory Manager TUI (`memoryman=true`)
@@ -673,6 +688,127 @@ mini-a usewiki=true wikiaccess=rw wikibackend=es \
   wikiurl=http://localhost:9200 goal="..."
 ```
 
+### Quickstart: hydrate, sleep and query a wiki
+
+The fastest way to get a searchable wiki from a folder of documents takes three commands: **hydrate** (create or update the wiki from your sources), **sleep** (an optional dream pass that reorganizes it) and **query** (ask it questions). Each command handles its own setup, so you don't need to know any `usewiki` or `wikiaccess` flags.
+
+<div class="feature-grid">
+  <div class="feature-card" markdown="1">
+**1. Hydrate**
+
+`mini-a wikihydrate=true` ingests a folder, git repository or page URL into a local wiki, then compacts its search index.
+  </div>
+  <div class="feature-card" markdown="1">
+**2. Sleep (dream)**
+
+`mini-a wikidream=true` merges duplicates, fixes links, rebuilds indexes and refreshes the graph. It zips a backup before changing anything.
+  </div>
+  <div class="feature-card" markdown="1">
+**3. Query**
+
+`mini-a wikiquery=true` opens the wiki read-only, in the terminal, in a browser, or for a single question.
+  </div>
+</div>
+
+#### Before you start
+
+1. **Set a model.** Run `export OAF_MODEL="(type: openai, model: gpt-5, key: '...')"`, or pass `model=...` or `mode=<preset>` to any command below. You can skip the model during hydration with `ingestmode=raw`. Sleeping and querying always need one.
+2. **Choose two paths.** `source` is the folder you want to learn from (Markdown, text, HTML, Office, PDF and images are supported). `wikiroot` is where the wiki will live. Hydrate creates `wikiroot` if it doesn't exist.
+3. **Stop other users of the wiki.** Close other readers and writers before you hydrate or dream. Both operations finish by compacting the serving index offline.
+
+Every command has two spellings, and both take the same arguments: the installed `mini-a` command (or `opack exec mini-a`), and the job file itself (`ojob utils/<job>.yaml`). You can also write `--wiki-hydrate`, `--wiki-dream` and `--wiki-query` in place of the `key=true` forms.
+
+#### Step 1 — Hydrate
+
+Preview first, then ingest for real:
+
+```bash
+# 1a. See what would be ingested; writes nothing
+mini-a wikihydrate=true wikiroot=./mywiki source=./docs dryrun=true
+
+# 1b. Create/update the wiki
+mini-a wikihydrate=true wikiroot=./mywiki source=./docs
+
+# Same thing, using the job directly
+ojob utils/wikiHydrate.yaml wikiroot=./mywiki source=./docs
+```
+
+| Option | What it does |
+|--------|--------------|
+| `dryrun=true` | Report planned writes without changing anything |
+| `prune=true` | Remove previously ingested pages whose source file no longer exists |
+| `ingestinclude=` / `ingestexclude=` | Comma-separated path fragments that limit which files are read |
+| `ingestmode=raw` | Copy sources without model distillation (no model calls during ingestion) |
+| `semantic=true` | Add LLM-extracted semantic relationships to the wiki graph (slower; optional) |
+| `dream=true` | Chain a wiki dream (step 2) right after ingestion, before compaction |
+| `compact=false` | Leave the serving index uncompacted |
+
+Re-running hydrate is **incremental**: it skips unchanged sources, and manually edited pages show up as conflicts instead of being overwritten.
+
+#### Step 2 — Sleep (dream)
+
+In mini-a the "sleep pass" is called a **dream**. When run against a wiki, it tidies the content: it merges near-duplicates, repairs broken links, regenerates `index.md` pages and refreshes the graph. This step is optional, but it helps once a wiki has grown or when it is built from many sources.
+
+```bash
+# 2a. Preview the reorganization; model-free and changes nothing
+mini-a wikidream=true wikiroot=./mywiki dreamwikimode=plan
+
+# 2b. Reorganize for real (default mode: reorg)
+mini-a wikidream=true wikiroot=./mywiki
+
+# Optional: group related pages under topic sections
+ojob utils/wikiDream.yaml wikiroot=./mywiki organize=topics
+```
+
+- **Backup and undo.** Before a mutating mode (`reorg`, `apply`, `repair`, `auto`) runs, the whole wiki is zipped to `./mywiki.predream-<timestamp>.zip`. If the backup fails, the dream doesn't start. To undo, delete the wiki folder and unzip the backup in its place. `backup=false` skips the backup.
+- **Other modes.** `dreamwikimode` also accepts `auto`, `apply`, `repair`, `reindex`, `graph` and `indexes`. `dreammaxsteps` (default `40`) caps model steps, and `instructions="..."` adds guidance to the reorganization.
+- **Not the memory dream.** `wikidream=true` reorganizes a *wiki*. The top-level `mini-a dream=true` runs the agent-memory [Dreams (Sleep Pass)]({{ '/advanced#dreams-sleep-pass' | relative_url }}).
+
+#### Step 3 — Query
+
+```bash
+# Interactive terminal console
+mini-a wikiquery=true wikiroot=./mywiki
+
+# Browser UI at http://localhost:8888
+mini-a wikiquery=true wikiroot=./mywiki onport=8888
+
+# One answer, then exit
+mini-a wikiquery=true wikiroot=./mywiki goal="How do we deploy?"
+
+# Job form
+ojob utils/wikiQuery.yaml wikiroot=./mywiki web=true onport=8888
+```
+
+The query command opens the wiki **read-only** with the new `wiki` mode preset: wiki search and graph tools are on, and shell, file writes and delegation are off. Pass `mode=poweruser` for the full toolset, or `mode=none` to skip presets. Retrieval settings match those used by hydrate and dream, so queries run against the published index. Query never creates a wiki and refuses to open an empty one.
+
+Useful console commands once it's open:
+
+```text
+/wiki context            what the wiki holds and how it is searched
+/wiki search caching     find pages
+/wiki read guides/x.md   read one page
+/graph ...               explore relationships between pages
+```
+
+#### Keep it fresh
+
+- **Sources changed:** re-run step 1, adding `prune=true` to drop removed files.
+- **Wiki is getting messy:** run step 2 with `dreamwikimode=plan`, review the proposal, then run it for real.
+- **Several wikis:** pass `wikimounts=...` to `wikiquery`. See [Configuration → Wiki Knowledge Base]({{ '/configuration#c-wiki-knowledge-base' | relative_url }}).
+
+#### Troubleshooting
+
+| Symptom | Fix |
+|---------|-----|
+| `Wiki directory not found ... Hydrate it first` | Dream and query need an existing wiki; run step 1 first |
+| Query warns "No published search index" | The wiki has pages but no serving index; hydrate or dream it again |
+| Query fails with "wiki has no pages" | `wikiroot` points at an empty folder; check the path |
+| Answers miss pages you know exist | Check `/wiki context`. Readers must use the same `wikilexical` (`OAF_MINI_A_WIKI_LEXICAL`) as the publisher |
+| Model errors | Set `OAF_MODEL` or pass `model=` / `mode=` |
+
+For job internals and option precedence, see [Advanced → Wiki lifecycle jobs]({{ '/advanced#wiki-lifecycle-jobs' | relative_url }}).
+
 The agent uses the `wiki` action to interact with the knowledge base:
 
 ```json
@@ -714,7 +850,7 @@ ojob mini-a-ingest.yaml ingestsource=./docs wikiroot=/tmp/wiki ingestdryrun=true
 /ingest ./docs reference
 ```
 
-An ingest records source provenance (`source`, `source_ref`, `source_hash`, `ingested`) and skips unchanged sources unless `ingestforce=true`. Oversized files are skipped, not truncated; accepted long sources are split at headings.
+An ingest records source provenance (`source`, `source_ref`, `source_hash`, `ingested`) and skips unchanged sources unless `ingestforce=true`. Oversized files are skipped, not truncated; accepted long sources are split at headings. If a distillation prompt overflows the model's context window, ingestion automatically splits the source and synthesizes the parts (`wikimaxprompttokens=0`, bounded by `wikiingestmaxcalls=32` calls per source). If recovery can't finish, the previous page is kept.
 
 Repeated ingestion is a non-destructive **upsert**: sources that disappear are reported and their pages preserved unless you opt in to `ingestprune=true`, which removes only pages owned by the same destination, origin, and section, and only after complete discovery. Hand-edited pages and pages whose ownership cannot be proven become conflicts rather than being overwritten, and `ingestforce=true` never overrides that. Preview any run with `ingestdryrun=true`; `ingestmode=normalize` or `raw` guarantees no model is called.
 

@@ -232,13 +232,15 @@ oafp in=ch inch="(type: mvs, file: tools.db, map: calls)" \
 
 ---
 
-## Debug Channels (`debugch`, `debuglcch`, `debugvalch`)
+## Debug Channels (`debugch`, `debuglcch`, `debugvalch`, `debugdecch`, `debugvisualch`)
 
 Debug channels capture the raw LLM request/response payloads for each model tier. They are the channel equivalents of `debugfile` but split by model tier, making it easy to trace exactly what each model saw and returned.
 
 - `debugch` — main model (`OAF_MODEL`)
 - `debuglcch` — low-cost model (`OAF_LC_MODEL`)
 - `debugvalch` — validation model (only active when `llmcomplexity=true`)
+- `debugdecch` — decision model (`modeldec` / `OAF_DECIDE_MODEL`), attached to each fresh decision client
+- `debugvisualch` — vision model (`modelvisual` / `OAF_VISUAL_MODEL`), including wiki image ingestion and main-model fallback; also accepts a native file path such as `debugvisualch=/tmp/mini-a-visual-debug.log`
 
 ```bash
 mini-a debugch="(type: file, file: main-debug.json)" \

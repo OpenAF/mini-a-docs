@@ -28,6 +28,7 @@ export MINI_A_PARAM=value
 | `modellc` | - | Lighter model for simple tasks (dual-model); set via `OAF_LC_MODEL` env var |
 | `modelval` | - | Runtime override for the validation model configuration; same format as `OAF_VAL_MODEL` |
 | `modeldec` | - | Decision model configuration for this run/session; overrides `OAF_DECIDE_MODEL`. `/model dec` selects this slot interactively |
+| `modelvisual` | - | Vision model for image inspection, attachments and wiki image ingestion; overrides `OAF_VISUAL_MODEL`, falling back to the main model. `/model visual` selects this slot |
 | `usedecide` | unset | Configured decision selection/complexity is available unless `false`; verdict gates, automatic-skill default and the utility require explicit `true` |
 | `modellock` | `auto` | Select the model tier for normal steps: `main`, `lc`, or `auto`. Recovery paths (such as invalid-JSON fallback) can still call the main model, so this is not a strict spending or provider-isolation boundary |
 | `lccontextlimit` | `0` | Escalate from low-cost model to main model when context tokens reach this threshold (`0` disables) |
@@ -36,7 +37,12 @@ export MINI_A_PARAM=value
 | `lcbudget` | `0` | Maximum total LC token budget before permanently switching to the main model (`0` = unlimited) |
 | `lcjsonretries` | `1` | Extra same-step retries for invalid low-cost-model JSON before Mini-A falls back to the main model (`0` disables retries). Retries cost tokens and provider calls and count toward `lcbudget`, but not `maxsteps` |
 | `lcreplytool` | `false` | Replace the corrective LC retry with a capture-only `submit_reply` MCP tool call on OpenAI-compatible and Ollama adapters. See [Advanced]({{ '/advanced#low-cost-json-recovery-lcjsonretries-lcreplytool' | relative_url }}) |
-| `orchestration` | `manual` | `auto` selects planning, model strategy and evidence-gate controls from complexity/risk, with optional decision refinement; explicit flags win. See [Advanced]({{ '/advanced#adaptive-orchestration' | relative_url }}) |
+| `orchestration` | `manual` | `auto` selects planning, model strategy and evidence-gate controls from complexity/risk, tracks progress and checks task contracts, with optional decision refinement; explicit flags win. See [Advanced]({{ '/advanced#adaptive-orchestration' | relative_url }}) |
+| `orchestrationcontext` | `auto` | `interactive` (console/web) or `batch` (jobs/workers); `auto` infers it. Interactive sessions never auto-select supervised |
+| `runmaxtokens` / `runmaxtimems` | `0` / `0` | Aggregate token and elapsed-time admission limits across the agent tree; require `orchestration=auto` (`0` = unlimited) |
+| `acceptancereview` | `false` | Review final answers before acceptance; streamed answers remain provisional until accepted |
+| `acceptanceoptimization` | `true` | Skip semantic review when a required deterministic check already failed |
+| `proxyargrepair` | `true` | Repair a missing proxy `action` from an exact read-only `operation` alias |
 | `llmcomplexity` | unset | Refine medium complexity with the decision model when configured; `false` disables this, `true` also enables the legacy LC fallback |
 | `modelstrategy` | `default` | `default`, `advisor`, `delegate`, `supervised` (main prepares a contract, LC executes), or `auto` (per-run selection). See [Supervised execution]({{ "/supervised" | relative_url }}) |
 | `contractfile` | - | Explicit supervised CONTRACT.md; takes precedence over plan import and automatic discovery |
@@ -86,6 +92,7 @@ export MINI_A_PARAM=value
 | `debugch` | - | SLON channel definition for main-model LLM traffic — see [Channels]({{ '/channels' | relative_url }}) |
 | `debuglcch` | - | SLON channel definition for low-cost-model LLM traffic — see [Channels]({{ '/channels' | relative_url }}) |
 | `debugdecch` | - | SLON/JSON debug channel or native file path for each fresh decision client; requires runtime `setDebugCh` support |
+| `debugvisualch` | - | SLON/JSON debug channel or native file path for image-analysis traffic, including wiki ingestion and main-model fallback |
 | `debugvalch` | - | SLON channel definition for validation-model traffic — see [Channels]({{ '/channels' | relative_url }}) |
 | `outfile` | - | Save final answer to file |
 | `outfileall` | - | Deep research only: save full cycle history/verdicts/learnings to file |
@@ -108,6 +115,9 @@ export MINI_A_PARAM=value
 | `nologtrunc` | `false` | Disable truncation of long log output lines in the console (show full content) |
 | `promptprofile` | context-dependent | System prompt verbosity: `minimal`, `balanced`, or `verbose`. Default is `minimal` in chatbot mode, `verbose` when `debug=true`, otherwise `balanced` |
 | `systempromptbudget` | - | Maximum estimated token size for the system prompt. When exceeded, lower-priority sections (examples, detailed tool guidance) are dropped to stay within budget |
+| `sessionprewarm` | `true` | Prepare read-only wikis and external MCP transports in the background while a console/web prompt is composed; `false` keeps setup at submission |
+| `exec` | - | Execute one custom slash-command or skill template and exit (e.g. `exec="/my-command arg"`) |
+| `useeditor` / `editor` | `false` / `$EDITOR` | Compose each console goal in an external editor |
 
 > [!NOTE]
 > **Automatic `AGENTS.md` loading**: on startup, Mini-A walks up from the current directory looking for the nearest project-level `AGENTS.md` file. If found, its content is automatically appended to `rules` as a "Follow AGENTS.md instructions from `<path>`" entry. This is the coding-agent convention (similar to `CLAUDE.md`) and is unrelated to the protected `AGENTS.md` page inside a [Wiki Knowledge Base](#c-wiki-knowledge-base). Set `noagentsmd=true` to disable this automatic discovery and injection.
@@ -155,11 +165,11 @@ The default policy is allow-all. Supported initial rules are `shell: deny`, `del
 | `mcpprogcallport` | `0` | Programmatic MCP bridge port (`0` auto-selects) |
 | `mcpprogcallmaxbytes` | `4096` | Max inline JSON response size before returning a stored `resultId` |
 | `mcpprogcallresultttl` | `600` | TTL (seconds) for oversized stored results served by the MCP bridge |
-| `mcpprogcalltools` | `""` | Optional comma-separated tool allowlist exposed by the MCP bridge |
+| `mcpprogcalltools` | `""` | Optional comma-separated allowlist enforced for both bridge discovery and execution (downstream names in proxy mode); wrapping a forbidden tool in `proxy-dispatch` doesn't grant access |
 | `mcpprogcallbatchmax` | `10` | Maximum calls accepted by one bridge batch request |
 | `mcpproxynative` | `true` | Use native function calling for `proxy-dispatch`; set `false` for action-based JSON |
 | `mcpdynamic` | `false` | Allow dynamic MCP discovery |
-| `mcplazy` | `false` | Lazy-load MCP servers |
+| `mcplazy` | `false` | Compatibility setting; direct connections still initialize before the first model request. Use `sessionprewarm` to move connection work earlier |
 | `mcpurl` | - | Remote MCP server URL |
 | `nosetmcpwd` | `false` | Do not set the default MCP command working directory to the mini-a install path |
 | `noagentsmd` | `false` | Disable automatic discovery and injection of the nearest `AGENTS.md` file as a rule |
@@ -203,7 +213,7 @@ The default policy is allow-all. Supported initial rules are `shell: deny`, `del
 | `maxcontent` | - | Alias for `maxcontext` |
 | `maxtokens` | - | Maximum response tokens |
 | `contextguard` | `false` | Generic context and tool-output guardrails when `maxcontext` is unset |
-| `contextguardbudget` | `32000` | Assumed smallest context window used by `contextguard` when `maxcontext=0` |
+| `contextguardbudget` | `0` | Positive value: explicit context ceiling when `maxcontext=0`. `0`: 32,000-token compaction target, then automatic recovery on provider context-overflow errors (up to three per run) |
 | `toolresultmaxinline` | `4096` with `contextguard` | Maximum inline bytes kept from large tool or `readresult` outputs before spill/truncation |
 | `readresultmaxmatches` | `20` with `contextguard` | Maximum matching regions returned by `proxy-dispatch` `readresult` `op='grep'` |
 | `historyvm` | `false` | Keep exact history in a conversation-owned journal and replace eligible old large messages with retrievable references. Requires a writable `conversation=` path |
@@ -295,6 +305,12 @@ See [Advanced → History VM and Context Virtualization]({{ '/advanced#history-v
 | `shellbatch` | `false` | Run shell commands without interactive approval prompts |
 | `shellprefix` | - | Override shell prefix when converting or replaying stored plans |
 | `shellban` | - | Banned shell commands (comma-separated) |
+| `shellguard` | `auto` | Decision-based shell risk assessment: `auto` (on when a decision model is configured, unless `usedecide=false`), `off`, or `decide` (requires a model) |
+| `shellguardask` | `medium` | Minimum risk (`low`, `medium`, `high`, `critical`) requiring one-time approval; the `shellrw` and `poweruser` presets use `high` |
+| `shellguarddeny` | `critical` | Minimum risk blocked outright; denial wins over approval |
+| `shellguardtimeout` | `5000` | Decision transport timeout (ms); failed assessments ask interactively or block headlessly |
+
+With `readwrite=true`, token and pipe checks are skipped, but the shell guard still applies. See [Advanced → Decision-based shell guard]({{ '/advanced#decision-based-shell-guard' | relative_url }}).
 
 ### Shell Sandbox
 
@@ -364,7 +380,9 @@ See [Advanced → History VM and Context Virtualization]({{ '/advanced#history-v
 | `subtasks` | - | Inline startup scout subtasks (pipe-separated goals) executed before the main loop |
 | `subtasksfile` | - | Path to a JSON/YAML file containing startup scout task definitions |
 | `subtaskssequential` | `false` | Run startup subtasks sequentially instead of in parallel |
-| `forkstatemaxbytes` | `65536` | Maximum bytes of parent context snapshot transmitted to a forked sub-agent |
+| `forkpolicy` | `auto` | Outgoing context inheritance: `auto`, `legacy`, `clean`, `memory`, `context`, or `full`. See [Advanced → Forked Sub-agents]({{ '/advanced#forked-sub-agents' | relative_url }}) |
+| `forkdecide` | `true` | Allow the decision model to settle ambiguous automatic inheritance; `false` keeps it deterministic |
+| `forkstatemaxbytes` | `65536` | UTF-8 limit on automatic state plus projected context sent to a child; explicit forks keep their established trimming |
 | `autodelegation` | `false` | Enable automatic delegation of oversized tool results to a summary sub-agent |
 | `autodelegationthreshold` | `8192` | Byte size threshold of tool results that triggers auto-delegation |
 | `autodelegationmaxperstep` | `2` | Maximum number of auto-delegations allowed per agent step |
@@ -434,6 +452,9 @@ Enable a structured, scoped working memory subsystem that the agent maintains au
 | `memorywritemax` | number | `20` | Maximum `memory_write` calls accepted in one run. |
 | `memorymd` | boolean | `false` | Store global memory as path-keyed Markdown records in `memorych`. |
 | `memorysessionheader` | string | - | HTTP header name used to derive `memorysessionid` in Web/Server UI mode (e.g., `X-User-Id`). |
+| `memoryreflect` | boolean | `true` with `usememory` | After a successful run with at least `memoryreflectmin` (default `2`) tool calls, extract durable memories with one extra model call. |
+| `memoryreflectmode` | string | `background` | `background` queues reflection under `~/.openaf-mini-a/reflection-queue`; `sync` reflects before returning. See [Features → End-of-run reflection]({{ '/features#end-of-run-reflection' | relative_url }}). |
+| `memoryreflectmodel` | string | - | Model for reflection; falls back to `OAF_REFLECT_MODEL`, then the LC model, then the main model. |
 
 ### Memory Classification (Taxonomy)
 
@@ -509,8 +530,13 @@ mini-a goal="audit security modules" \
 
 A persistent, shared Markdown wiki that agents read from and write to across sessions. Any agent pointing at the same `wikiroot` (or `wikibucket`) sees the same pages.
 
+New to wikis? Follow [Features → Quickstart: hydrate, sleep and query a wiki]({{ '/features#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}) to build and query one in three commands.
+
 | Parameter | Default | Description |
 |-----------|---------|-------------|
+| `wikihydrate` | `false` | Create/update a local wiki from `source=<folder\|repo\|url>` into `wikiroot`, then compact (runs `utils/wikiHydrate.yaml`; alias `--wiki-hydrate`) |
+| `wikidream` | `false` | Back up, reorganize (default `dreamwikimode=reorg`) and compact an existing local wiki (runs `utils/wikiDream.yaml`; alias `--wiki-dream`) |
+| `wikiquery` | `false` | Open an existing wiki read-only with the `wiki` preset in the console, web (`onport=`) or one-shot `goal=` (runs `utils/wikiQuery.yaml`; alias `--wiki-query`) |
 | `wikiman` | `false` | Open the standalone wiki operations manager; cannot combine with web, worker, Dream, model manager or goal execution |
 | `wikitarget` | - | Optional wiki target selector for the operations manager |
 | `usewiki` | `false` | Enable the wiki knowledge base |
@@ -536,12 +562,11 @@ A persistent, shared Markdown wiki that agents read from and write to across ses
 | `wikisearchscanmaxms` | `15000` | Scan-fallback wall-clock budget in milliseconds |
 | `wikisearchcache` | backend-dependent | Cache backend reads during scan fallback (`true` for `s3`/`http`/`es`; otherwise `false`) |
 | `wikisearchcachettlms` / `wikisearchcachemaxsize` | `15000` / `500` | Scan-fallback read-cache lifetime and maximum entries |
-| `wikisearchparallel` | `false` | Opt in to parallel backend reads during scan fallback |
+| `wikisearchparallel` | `false` | Opt in to parallel backend reads during scan fallback. The `wikisearch*` settings configure direct `MiniAWikiManager` instances and aren't currently forwarded from CLI arguments |
 | `wikirestrictprofile` | `tight` | `mcp-wiki-safe` restricted-retrieval profile: `tight`, `moderate`, `relaxed`, or explicit trusted-client escape hatch `off` |
 | `wikimetacache` | `true` | Enable the sharded wiki page metadata cache |
 | `wikilintstaleddays` | `90` | Days before a page without an `updated` field is marked stale in lint |
-| `wikilintstreamthreshold` | `2000` | Page count above which `lint` switches into streaming mode |
-| `wikilintmaxpairs` | `250000` | Max near-duplicate comparisons performed during streaming lint |
+| `wikilintstreamthreshold` / `wikilintmaxpairs` | - | Inactive configuration plumbing; current lint doesn't consume them |
 | `wikimounts` | - | SLON/JSON array of read-only wiki mounts: `[{name: 'team', label: 'Team docs', description: '...', backend: 'fs', root: '/path'}]`; an `fs` root may be a directory or local `.zip`/`.okt` archive — mounted pages appear as `@name/path.md` |
 | `wikiretrievalv2` | `true` | Use versioned passage retrieval when published artifacts exist. Unpublished wikis retain legacy retrieval with a warning until explicit writable reindexing; incompatible or corrupt published artifacts remain errors. Set `false` for legacy retrieval |
 | `wikiretrievalconfig` | - | Validated SLON/JSON object for passage size, cache, artifact, deadline, and telemetry bounds (unknown keys and invalid values are rejected). Settable via `OAF_MINI_A_WIKI_RETRIEVAL_CONFIG`; `OAF_MINI_A_WIKI_RETRIEVAL_V2` controls the enable flag. Explicit arguments win |
@@ -589,7 +614,7 @@ ojob mini-a-ingest.yaml ingestsource=./docs wikiroot=./wiki ingestmode=normalize
 | `ingestsection` | source name | Wiki section for generated pages. Keep it stable when moving a source |
 | `ingestsourceid` | - | Optional stable logical origin identity, independent of the physical path, so a moved folder keeps its pages. Repository commits are versions, not new origins |
 | `ingestmode` | `auto` | `auto`, `normalize`, `distill`, or `raw`. Only distillation calls the model; `normalize`, `raw`, and structured `auto` never do |
-| `ingestlayout` | `flat` | New-page mapping: `flat` joins source directories with hyphens; `source` preserves sanitized directories. Existing mappings stay in place |
+| `ingestlayout` | `source` | New-page mapping: `source` preserves sanitized directories; `flat` joins source directories with hyphens. Existing mappings stay in place |
 | `ingestinclude` / `ingestexclude` | - | Comma-separated path fragments to include or exclude |
 | `ingestchunkchars` / `ingestmaxfilekb` | `24000` / `512` | Chunk size and maximum accepted source size |
 | `ingestconcurrency` | `4` | Parallel source distillations |
@@ -605,11 +630,33 @@ Discovery errors, changed filters or size limits, local edits, failed writes, an
 
 Results report `status` (`complete`, `noop`, `planned`, `partial`, `blocked`, `failed`), `ok`, `sync_complete`, missing sources, blocked prune, conflicts, deferrals, and recovery state. Wrappers exit nonzero when requested work is unsuccessful, and a dry run never claims applied synchronization.
 
+### Ingestion model limits
+
+These settings bound distillation estimates (prompt overhead plus estimated output). They don't cap vision extraction or other model activity in a session, and each budget is local to one ingestion run.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `wikimaxprompttokens` | `0` | `0` tries each complete source, then splits and synthesizes after a context-limit error. A positive value is a hard estimated input cap that defers oversized sources (`wikihydrate` uses `200000`) |
+| `wikiingestmaxcalls` | `32` | Maximum distillation calls per source, including failed attempts and synthesis; `0` allows only the first attempt |
+| `wikillmbudget` | `-1` | Fallback estimated input+output token budget per ingestion; negative means unlimited |
+| `wikiingestbudget` | fallback | Nonnegative value overrides `wikillmbudget` for ingestion; `0` defers all distillation |
+| `wikidreambudget` | not enforced | Reserved; use `dreammaxsteps` to bound dream auto/reorg |
+| `dreamwikimaxaffected` | `100` | Bounds the affected-page set in dream plan/dry-run previews |
+
+```bash
+# Automatic recovery (default), a hard cap, or recovery disabled
+ojob mini-a-ingest.yaml ingestsource=./docs wikiroot=./wiki ingestmode=distill
+ojob mini-a-ingest.yaml ingestsource=./docs wikiroot=./wiki ingestmode=distill wikimaxprompttokens=12000
+ojob mini-a-ingest.yaml ingestsource=./docs wikiroot=./wiki ingestmode=distill wikiingestmaxcalls=0
+```
+
+If recovery can't finish, ingestion defers the source and keeps its previous page. Successful transformations are checkpointed under `.mini-a-wiki-ingest/transforms/`, so an interrupted run can reuse them. Results expose `verification` and `progress` (`pages_committed`, `manifest_committed`, `local_serving_verified`, `bundle_exported`), and failures include a `diagnostic` with stage, code, retryability and next action. A `serving-verification-failed: invalid-backlink-postings` error carries the first mismatch in `verification.details`.
+
 ### Ingestion formats and recovery
 
 For folder layout, rewritten links and interrupted wiki moves, see [source folders and topic organization]({{ "/advanced#source-folders-and-topic-organization" | relative_url }}). If a configured serving-bundle export fails after ingestion, the run reports failure and retains its journal. Resume or repeat ingestion to retry export without rewriting committed pages.
 
-Folders and repositories accept Markdown, text, HTML, Office documents (DOCX/DOC, XLSX/XLS, PPTX/PPT), PDF, PNG and JPEG. Passive structured formats supported by the installed oafp, such as JSON, YAML, CSV and NDJSON, are normalized into fenced JSON pages. NDJSON/NDSLON preserve every record; executable and service-query inputs are excluded. Office/PDF extraction uses Tika; scanned PDFs need OCR, which is disabled. Images require a vision-capable main model. Empty or truncated extraction fails the source without publishing a partial page. The default 512 KiB source limit also applies to documents and images.
+Folders and repositories accept Markdown, text, HTML, Office documents (DOCX/DOC, XLSX/XLS, PPTX/PPT), PDF, PNG and JPEG. Passive structured formats supported by the installed oafp, such as JSON, YAML, CSV and NDJSON, are normalized into fenced JSON pages. NDJSON/NDSLON preserve every record; executable and service-query inputs are excluded. Office/PDF extraction uses Tika; scanned PDFs need OCR, which is disabled. Images use `modelvisual` / `OAF_VISUAL_MODEL`, falling back to a vision-capable main model. Empty or truncated extraction fails the source without publishing a partial page. The default 512 KiB source limit also applies to documents and images.
 
 Use `/ingest` or `/ingest recovery` to inspect pending journals, source/section information, affected pages and exact resume commands:
 
@@ -712,6 +759,8 @@ The optional graph enriches normal wiki search with related-page hints. It is ma
 
 ## 10c-1. Dreams (Sleep Pass)
 
+To dream a local wiki with backups and compaction handled for you, use `mini-a wikidream=true wikiroot=...` (see [Wiki lifecycle jobs]({{ '/advanced#wiki-lifecycle-jobs' | relative_url }})). It is separate from the memory-oriented `dream=true`.
+
 For explicit topic organization, set `dreamwikimode=reorg dreamwikireorg=true dreamwikiapproval=auto dreamwikiorganize=topics`. This remains a separately authorized model-driven operation; ingestion does not launch it automatically.
 
 An LLM-powered off-line consolidation pass over persistent memory and/or the wiki. Run after a session to merge duplicates, surface insights, and produce a lint-clean wiki.
@@ -729,7 +778,7 @@ An LLM-powered off-line consolidation pass over persistent memory and/or the wik
 | `dreamreport` | - | Optional file path to write JSON run report |
 | `maxauditrecords` | `200` | Maximum audit log entries included in the memory consolidation prompt |
 | `dreammaxsteps` | `40` | Total model-step limit for wiki auto/reorg |
-| `dreamwikillm` | `true` | Allow model proposals for unresolved auto-maintenance issues; `false` selects deterministic repairs only |
+| `dreamwikillm` | `true` | Allow semantic repairs in `auto`: a configured decision model picks bounded link/anchor targets first, then the main model proposes the rest; `false` selects deterministic repairs only |
 | `dreamwikiinstructions` | - | Additional guidance for the existing reorg goal; does not relax tool restrictions |
 
 The `memorych`, `memorysessionch`, `memorysessionid`, `auditch`, `usewiki`, and `model` parameters are shared with the memory and wiki subsystems. See the [Advanced — Dreams]({{ '/advanced/' | relative_url }}#dreams-sleep-pass) page for full documentation and examples.
@@ -876,9 +925,11 @@ Each answer's **Activity** section groups the same thought, execution, skill, su
 
 | Command | Description |
 |---------|-------------|
-| `/help` | Show available commands |
+| `/help [custom]` | Show available commands; `custom` lists discovered commands, skills and hooks |
 | `/model` | Show current model info |
-| `/models` | Show all configured model tiers (main, LC, validation) with provider and source |
+| `/models` | Show all configured model slots (main, LC, validation, decision, visual) with provider and source |
+| `/decide [interactive\|help\|<JSON/SLON>]` | Ask the decision model directly with typed boolean/choice/score questions. See [Advanced]({{ '/advanced#direct-decisions-with-decide' | relative_url }}) |
+| `/delegate [fork\|clean\|auto\|--] <goal>` | Delegate a sub-goal with the session or an explicit inheritance policy (requires `usedelegation=true`) |
 | `/compact [n]` | Compact older history while keeping up to latest `n` exchanges (default 6) |
 | `/summarize [n]` | Summarize older history while keeping up to latest `n` exchanges (default 6) |
 | `/context [llm|analyze|vm]` | Show estimated or model-analyzed context token breakdown, or History VM diagnostics with `vm` |
@@ -897,6 +948,8 @@ Each answer's **Activity** section groups the same thought, execution, skill, su
 | `/clear` | Reset the ongoing conversation and accumulated metrics |
 | `/cls` | Clear screen |
 
+While delegated agents stream concurrently, press **Tab** / **Shift-Tab** to switch between the main and child streams; **Esc** still stops the run. ANSI terminals show each stream on its own screen with its own viewport.
+
 </div>
 
 <div class="config-category" markdown="1">
@@ -908,14 +961,16 @@ Combine presets with `mode=shell,utils` (also accepted by `OAF_MINI_A_MODE`). Na
 | Preset | Parameters Enabled |
 |--------|-------------------|
 | `shell` | `useshell=true` |
-| `shellrw` | `useshell=true useutils=true readwrite=true shellallowpipes=true shellbatch=true showexecs=true mini-a-docs=true` (includes `shell`) |
+| `shellrw` | `useshell=true useutils=true readwrite=true shellallowpipes=true shellbatch=true showexecs=true mini-a-docs=true shellguardask=high` (includes `shell`) |
 | `utils` | `useutils=true mini-a-docs=true usetools=true` |
 | `shellutils` | `useshell=true useutils=true mini-a-docs=true usetools=true` (includes `shell`) |
 | `chatbot` | `chatbotmode=true usestream=true` |
 | `internet` | `usetools=true mini-a-docs=true mcpproxy=true` with the time, web, weather, and net MCPs |
 | `news` | Inherits `internet` with the time, web, and RSS MCPs (`mcpproxy=true`) |
-| `poweruser` | Shell read-write, utils, skills, streaming, MCP proxying, history retention, advisor strategy, delegation, and standard utils (`usestdutils=true`) |
-| `webini` | Tools, visual Markdown, attachments, proxying, streaming, History VM, context virtualization, delegation, standard utils, context guard, and `orchestration=auto` |
+| `poweruser` | Shell read-write, utils, skills, streaming, MCP proxying with programmatic calls and dynamic selection, history retention, `orchestration=auto`, decisions (`usedecide=true`), working memory (Markdown store), History VM and context virtualization, delegation, standard utils, and `shellguardask=high` |
+| `web-poweruser` | Inherits `poweruser` for the web UI, adding visual outputs, attachments, streaming and the Advanced console |
+| `wiki` | Read-only wiki Q&A: `usewiki=true wikiaccess=ro wikiretrievalv2=true usewikigraph=true usetools=true usestream=true`; no shell, writes or delegation. Used by `mini-a wikiquery=true` |
+| `webini` | Tools, visual Markdown, attachments, proxying, streaming, History VM, context virtualization, delegation, standard utils, and `orchestration=auto` (context guard is now off) |
 | `web` | Inherits `webini`, adding history and the web, weather, time, and net MCPs |
 | `webfull` | Inherits `web`, adding extended history retention, complexity estimation, and the RSS, fin, oaf, and oafp MCPs; ASCII sketches are off (`useascii=false`) |
 
@@ -927,7 +982,7 @@ Presets can `include` other presets and then override values. User custom preset
 
 ## Channels
 
-mini-a uses **OpenAF channels** as the pluggable storage backend for audit logs, tool logs, and debug traffic. The channel-accepting parameters (`auditch`, `toollog`, `debugch`, `debuglcch`, `debugvalch`, `metricsch`) each accept a SLON definition that specifies the backend, channel name, and options.
+mini-a uses **OpenAF channels** as the pluggable storage backend for audit logs, tool logs, and debug traffic. The channel-accepting parameters (`auditch`, `toollog`, `debugch`, `debuglcch`, `debugvalch`, `debugdecch`, `debugvisualch`, `metricsch`) each accept a SLON definition that specifies the backend, channel name, and options.
 
 See the **[Channels]({{ '/channels' | relative_url }})** reference for the complete definition format, every supported backend (file, MVS, Redis, S3, and more), and ready-to-use query examples.
 

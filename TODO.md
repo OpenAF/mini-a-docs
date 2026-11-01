@@ -37,7 +37,8 @@ All screenshot placeholders in the documentation site. Replace `[SCREENSHOT-PLAC
 | S20 | use-cases | Security audit results | 700x400 | LOW |
 | S21 | use-cases | Interactive teaching session | 700x400 | LOW |
 | S22 | use-cases | CI/CD pipeline output | 700x400 | LOW |
-| S23 | use-cases | Metrics showing cost savings | 700x350 | LOW |
+| S23 | use-cases | Delegation orchestration dashboard/report | 700x350 | LOW |
+| S24 | use-cases | Metrics showing cost savings | 700x350 | LOW |
 
 ## Progress
 
@@ -48,19 +49,38 @@ All screenshot placeholders in the documentation site. Replace `[SCREENSHOT-PLAC
 - [x] S5 — Model manager TUI
 - [x] S6 — Console first-run
 - [x] S7 — Web UI first-run
-- [ ] S8 — Dual-model cost stats
-- [ ] S9 — MCP test console
-- [ ] S10 — Web UI sessions
-- [ ] S11 — Console tab completion
-- [ ] S12 — MCP proxy
-- [ ] S13 — Auto-generated docs
-- [ ] S14 — Debug model escalation
-- [ ] S15 — MCP proxy diagram
-- [ ] S16 — Log analysis
-- [ ] S17 — Code review
-- [ ] S18 — Generated docs
-- [ ] S19 — Data processing
-- [ ] S20 — Security audit
-- [ ] S21 — Interactive teaching
-- [ ] S22 — CI/CD pipeline
-- [ ] S23 — Cost savings metrics
+- [x] S8 — Dual-model cost stats
+- [x] S9 — MCP test console
+- [x] S10 — Web UI sessions
+- [x] S11 — Console tab completion
+- [x] S12 — MCP proxy
+- [x] S13 — Auto-generated docs
+- [x] S14 — Debug model escalation
+- [x] S15 — MCP proxy diagram
+- [x] S16 — Log analysis
+- [x] S17 — Code review
+- [x] S18 — Generated docs
+- [x] S19 — Data processing
+- [x] S20 — Security audit
+- [x] S21 — Interactive teaching
+- [x] S22 — CI/CD pipeline
+- [x] S23 — Delegation orchestration
+- [x] S24 — Cost savings metrics
+
+All screenshots captured. See individual `.cast`/`.svg`/`.png` files under `assets/images/screenshots/`.
+
+## Advanced screenshot capture — October 6, 2026
+
+- [x] S25 — Advanced overview with Live activity and a sample answer (`s25-advanced-overview.png`, 1920×873)
+- [x] S26 — Advanced Statistics with demo counters (`s26-advanced-statistics.png`, 1920×873)
+- [x] S27 — Advanced Settings with structured JSON/SLON editor (`s27-advanced-settings-editor.png`, 1920×873)
+
+Captured from the real sibling interface in native Chrome with separate temporary history/settings and public sample data. The in-app browser supported interaction but returned blank captures; native Chrome resolved capture. Images exclude browser chrome/token and private startup paths, use the same light theme, and are embedded with demo captions in `advanced.md`. The editor contains unapplied sample data. Statistics include counters shared by the isolated demo server. No screenshots were fabricated.
+
+## Advanced screenshot capture — October 14, 2026
+
+- [x] S28 — Prompt workspace with an unsaved persona draft (`s28-advanced-prompt-workspace.jpg`, 1920×874)
+- [x] S29 — Browser storage with a sample saved preset (`s29-advanced-browser-storage.jpg`, 1920×874)
+- [x] S30 — Real question-tool input dialog with a pending choice (`s30-advanced-input-dialog.jpg`, 1920×874)
+
+Captured from the real sibling Advanced console in Chrome at its existing viewport, with separate temporary configuration, history and preset storage. A deterministic loopback-only Ollama-compatible demo provider supplied the public sample answer and invoked the real `question` tool. The input dialog was captured with an unsubmitted choice, then Continue was verified to resume the same goal. The persona draft was discarded after capture; the sample preset was saved only to the isolated browser origin. Screenshots exclude browser chrome, access tokens and private paths. Original browser JPEG captures are preserved without image edits. These demonstrate UI behavior, not external-provider quality. Embedded with captions in `advanced.md`.

@@ -8,6 +8,22 @@ permalink: /whats-new/
 
 ## Recent Updates
 
+### November 1, 2026 — Wiki lifecycle commands, reliable orchestration and shell guard
+
+Documentation synchronized from `5ee9492` through Mini-A source commit `c38a410`.
+
+- **[Wiki in three commands]({{ '/features#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}):** `mini-a wikihydrate=true` (create/update from a folder, repo or URL), `mini-a wikidream=true` (the "sleep" pass: backed-up reorganization) and `mini-a wikiquery=true` (read-only console, web or one-shot answers) cover the whole wiki lifecycle. There is also a new `wiki` mode preset. See the step-by-step quickstart and the [lifecycle job reference]({{ '/advanced#wiki-lifecycle-jobs' | relative_url }}).
+- **[Ingestion recovery]({{ '/configuration#ingestion-model-limits' | relative_url }}):** `wikimaxprompttokens=0` now tries each full source and splits/synthesizes after a context-limit error, bounded by `wikiingestmaxcalls=32`. Checkpoints, verification and diagnostics are richer, and `ingestlayout` now defaults to `source`.
+- **[Reliable automatic orchestration]({{ '/advanced#adaptive-orchestration' | relative_url }}):** `orchestration=auto` adds a progress guard, task contracts with dependencies, resource scopes and acceptance criteria, optional automatic decomposition, and `runmaxtokens`/`runmaxtimems` admission budgets. Final-answer review is opt-in with `acceptancereview=true`.
+- **[Shell guard]({{ '/advanced#decision-based-shell-guard' | relative_url }}):** with a configured decision model, built-in shell commands are risk-assessed automatically (`shellguard=auto`). Medium and high risk ask once, and critical risk is denied. `readwrite=true` no longer bypasses required approvals.
+- **[Context inheritance]({{ '/advanced#forked-sub-agents' | relative_url }}):** delegation defaults to `forkpolicy=auto`, choosing `clean`, `memory`, `context` or bounded `full` per task. `forkpolicy=legacy` restores the previous behavior, and the console accepts `/delegate clean|auto|-- <goal>`.
+- **[Direct decisions]({{ '/advanced#direct-decisions-with-decide' | relative_url }}):** `/decide` asks the decision model typed questions from the console or the new Advanced **Decisions** screen. Dream `auto` uses decide for bounded link and anchor repairs.
+- **[Faster session start]({{ '/advanced#session-preparation-and-lazy-loading' | relative_url }}):** `sessionprewarm=true` prepares read-only wikis and external MCP transports while you type. `mcplazy` is now compatibility-only.
+- **Vision model:** `modelvisual` / `OAF_VISUAL_MODEL` (with `/model visual` and `debugvisualch`) handles image inspection, attachments and wiki image ingestion, falling back to the main model.
+- **[Memory reflection]({{ '/features#end-of-run-reflection' | relative_url }}):** end-of-run reflection now runs in a background queue by default (`memoryreflectmode=background`).
+- **[Advanced web]({{ '/advanced#history-and-workflow-panes' | relative_url }}):** Settings are grouped and share one pending-changes bar with Models and Prompt workspace. History has search and previews, workflow panes are reorganized, there are **Focus pane** / **Restore split** controls, and submitted images keep thumbnails.
+- **Console and presets:** `/help custom`, Tab/Shift-Tab to switch between concurrent agent streams, and `mini-a --skill=virtual`. `poweruser` now enables automatic orchestration, decisions, memory and History VM, and `webini` turns context guard off. `contextguardbudget` defaults to `0` (automatic compaction plus overflow recovery).
+
 ### October 14, 2026 — Supervised contracts, decisions and skill continuity
 
 Documentation synchronized from `d7230d1` through Mini-A source commit `5ee9492`.

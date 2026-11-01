@@ -44,7 +44,7 @@ Agent: performs the task
 
 ## Authoring a skill
 
-A virtual skill is an ordinary wiki page with front matter. The minimum is `type: skill` and a `name`:
+A virtual skill is an ordinary wiki page with front matter. To print a starter page, run `mini-a --skill=virtual` (or `mini-a --skills=virtual`) and save the output in your wiki directory. The minimum is `type: skill` and a `name`:
 
 ```markdown
 ---
