@@ -2,6 +2,9 @@
 layout: page
 title: Search
 permalink: /search/
+section: Reference
+section_url: /reference/
+toc: false
 ---
 
 <div class="search-page" data-index-url="{{ '/search-data.json' | relative_url }}">
@@ -22,4 +25,4 @@ permalink: /search/
   <div id="search-results" class="search-results"></div>
 </div>
 
-<script src="{{ '/assets/search.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/search.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

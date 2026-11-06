@@ -2,6 +2,8 @@
 layout: page
 title: Agent Plugins
 permalink: /agent-plugins/
+section: Reference
+section_url: /reference/
 ---
 
 # Agent Plugins

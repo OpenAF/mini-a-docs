@@ -84,3 +84,15 @@ Captured from the real sibling interface in native Chrome with separate temporar
 - [x] S30 — Real question-tool input dialog with a pending choice (`s30-advanced-input-dialog.jpg`, 1920×874)
 
 Captured from the real sibling Advanced console in Chrome at its existing viewport, with separate temporary configuration, history and preset storage. A deterministic loopback-only Ollama-compatible demo provider supplied the public sample answer and invoked the real `question` tool. The input dialog was captured with an unsubmitted choice, then Continue was verified to resume the same goal. The persona draft was discarded after capture; the sample preset was saved only to the isolated browser origin. Screenshots exclude browser chrome, access tokens and private paths. Original browser JPEG captures are preserved without image edits. These demonstrate UI behavior, not external-provider quality. Embedded with captions in `advanced.md`.
+
+## Documentation redesign — November 6, 2026
+
+- [x] Verify the redesigned homepage, onboarding, search and option navigation in the browser.
+- [x] Check real embedded 390px and 768px viewports; fix horizontal overflow and verify the mobile menu.
+- [x] Render on-page contents during the build so navigation also works without JavaScript.
+- [x] Run isolated main-branch CLI examples, including a provider-side check that sample notes reached the request, and wiki hydration dry-run.
+- [x] Preserve the Toolkit links and the public page/anchor URLs.
+- [x] Remove the old S22 recording from the rewritten CI example because it used an unsupported helper.
+- [ ] Renew Simple chat and Advanced overview/settings/history screenshots from main `c4470ab`.
+
+The actual pinned-main Web interface was started with temporary history/settings and a deterministic loopback provider. Simple chat returned the public release checklist and Advanced opened successfully. In-app image capture returned blank frames, including full-page capture. Native capture was blocked because the Mac was locked; an unlock was requested. No blank or fabricated replacements were added. The October S25–S30 examples are retained with their original provenance. They now appear in `guides/web.md`; terminal demonstrations moved with their topic guides and no longer autoplay.

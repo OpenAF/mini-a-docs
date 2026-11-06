@@ -2,6 +2,8 @@
 layout: page
 title: Channels
 permalink: /channels/
+section: Reference
+section_url: /reference/
 ---
 
 mini-a uses **OpenAF channels** as the storage backend for audit logs, tool logs, and debug traffic. A channel is a key/value store with a pluggable backend — you point mini-a at any supported backend by writing a short SLON definition, and the framework handles the rest.

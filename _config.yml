@@ -12,10 +12,9 @@ minima:
   skin: auto
   nav_pages:
     - getting-started.md
-    - features.md
-    - whats-new.md
-    - examples.md
-    - configuration.md
+    - guides.md
+    - advanced.md
+    - reference.md
     - search.md
 
 external_nav:
@@ -47,5 +46,8 @@ exclude:
   - PLAN.md
   - TODO.md
   - README.md
+  - scripts
+  - tests
+  - .mini-a
 
 ga4_measurement_id: "G-X31CZ4BY7S"

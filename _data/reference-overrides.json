@@ -1,0 +1,68 @@
+{
+  "wikigraphfalkorport": {
+    "description": "TCP port of the external FalkorDB server used for wiki graph queries."
+  },
+  "acceptanceoptimization": {
+    "default": "true; active only when the relevant acceptance path has a trusted contract"
+  },
+  "proxyargrepair": {
+    "default": "true"
+  },
+  "memoryreflectmode": {
+    "default": "background"
+  },
+  "dreammemorymode": {
+    "default": "apply"
+  },
+  "dreamwikimode": {
+    "default": "apply (the wikiDream lifecycle utility defaults to reorg)"
+  },
+  "dreamwikiapproval": {
+    "default": "ask"
+  },
+  "outerloop": {
+    "default": "false"
+  },
+  "outerloopmaxcycles": {
+    "default": "5"
+  },
+  "outerloopmaxtime": {
+    "default": "0 (no elapsed-time cap)"
+  },
+  "outerloopstoponrepeat": {
+    "default": "false"
+  },
+  "outerloopmaxnochange": {
+    "default": "2"
+  },
+  "ingestchunkchars": {
+    "default": "24000"
+  },
+  "ingestconcurrency": {
+    "default": "4"
+  },
+  "ingestmaxfilekb": {
+    "default": "512"
+  },
+  "ingesttype": {
+    "default": "auto"
+  },
+  "maxcontent": {
+    "default": "Alias for maxcontext; 0 when neither is supplied",
+    "alias_for": "maxcontext"
+  },
+  "rtm": {
+    "default": "Unset; deprecated alias for rpm",
+    "alias_for": "rpm"
+  },
+  "shellprefix": {
+    "default": "Empty string"
+  },
+  "fileallow": {
+    "default": "Unset; no additional fileallow restriction. Other tool and server restrictions still apply."
+  },
+  "llmcomplexity": {
+    "default": "Unset; configured decision-model refinement remains available unless false",
+    "description": "Refine medium complexity with the configured decision model. Set false to disable this; true also enables the legacy low-cost-model fallback when decision refinement is unavailable."
+  }
+}

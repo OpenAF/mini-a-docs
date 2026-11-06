@@ -2,6 +2,8 @@
 layout: page
 title: Virtual Skills
 permalink: /virtual-skills/
+section: Advanced
+section_url: /advanced/
 ---
 
 # Virtual Skills
@@ -18,7 +20,7 @@ small skill interface (~6 tools, regardless of corpus size)
 search -> inspect -> read one section -> use
 ```
 
-This is a facade over the existing [wiki]({{ '/features#wiki-knowledge-base' | relative_url }}); there is no second search, index, or storage engine. It reuses wiki search, `open`, bounded reads, `related`, `context`, mounts, and the knowledge graph exactly as `usewiki` and `mcp-wiki` do.
+This is a facade over the existing [wiki]({{ '/guides/wiki/#wiki-knowledge-base' | relative_url }}); there is no second search, index, or storage engine. It reuses wiki search, `open`, bounded reads, `related`, `context`, mounts, and the knowledge graph exactly as `usewiki` and `mcp-wiki` do.
 
 ## Local skills vs. virtual skills
 
@@ -55,7 +57,7 @@ name: postgres-index-review
 ...
 ```
 
-A fuller page uses the same conventions as the [`mini-a.skill/v1`]({{ '/features#skills' | relative_url }}) format where they apply:
+A fuller page uses the same conventions as the [`mini-a.skill/v1`]({{ '/guides/skills/#skills' | relative_url }}) format where they apply:
 
 ```markdown
 ---
@@ -185,11 +187,11 @@ Skill libraries use ordinary wiki mounts. The `wiki` parameter of `search` and `
 
 ## Ranking, observability, and scale
 
-Results are ranked by a fixed weighted sum of lexical score and name, title, intent, tag, applies-to, compatibility, and graph signals. There is no vector or embedding search yet: `recommend` builds a lexical query from the task, environment, and capabilities. Library retrieval counters remain available. Agent lifecycle telemetry also records discovery, selector attempts/timing, selections, loads, blocks, charged characters, consulted references, revisions and pending sections. Activity logs omit instruction bodies and invocation arguments; full model debug traces can still contain loaded guidance. Completion records `complianceVerified=false`: loading instructions does not prove adherence. See [evaluation metrics]({{ "/advanced#skill-evaluation-and-decision-judging" | relative_url }}).
+Results are ranked by a fixed weighted sum of lexical score and name, title, intent, tag, applies-to, compatibility, and graph signals. There is no vector or embedding search yet: `recommend` builds a lexical query from the task, environment, and capabilities. Library retrieval counters remain available. Agent lifecycle telemetry also records discovery, selector attempts/timing, selections, loads, blocks, charged characters, consulted references, revisions and pending sections. Activity logs omit instruction bodies and invocation arguments; full model debug traces can still contain loaded guidance. Completion records `complianceVerified=false`: loading instructions does not prove adherence. See [evaluation metrics]({{ "/advanced/reliability/#skill-evaluation-and-decision-judging" | relative_url }}).
 
 Indexed search avoids loading the library into the prompt; latency still depends on corpus size, cache state and retrieval budgets. The skill count and un-queried tag browsing rely on the wiki's per-page metadata cache, which is cheap when warm but takes real time on the first touch of a very large, cold corpus.
 
-With [wiki retrieval v2]({{ '/features#wiki-retrieval-v2-and-bounded-retrieval' | relative_url }}), `wikiretrievalv2` and `wikiretrievalconfig` also reach a dedicated skill manager. Build its serving generation with a writable wiki manager before using that read-only library.
+With [wiki retrieval v2]({{ '/guides/wiki/#wiki-retrieval-v2-and-bounded-retrieval' | relative_url }}), `wikiretrievalv2` and `wikiretrievalconfig` also reach a dedicated skill manager. Build its serving generation with a writable wiki manager before using that read-only library.
 
 ## Checking configuration and importing skills
 
@@ -205,7 +207,7 @@ Materializing a remote skill into a portable local `SKILL.md` or Agent Plugin, s
 
 ## See also
 
-- [Features → Skills]({{ '/features#skills' | relative_url }}) for local skills and slash-command templates
+- [Features → Skills]({{ '/guides/skills/#skills' | relative_url }}) for local skills and slash-command templates
 - [Agent Plugins]({{ '/agent-plugins' | relative_url }}) for portable skill and MCP bundles
 - [MCP Catalog → mcp-skills]({{ '/mcp-catalog#mcp-skills' | relative_url }})
-- [Configuration → Virtual Skill Library]({{ '/configuration#c-2-virtual-skill-library' | relative_url }})
+- [Configuration → Virtual Skill Library]({{ '/reference/tools-and-permissions/#c-2-virtual-skill-library' | relative_url }})

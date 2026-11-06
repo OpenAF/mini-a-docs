@@ -1,0 +1,74 @@
+[
+  {
+    "name": "OAF_MODEL",
+    "description": "Main model configuration, in SLON or JSON. `model=` overrides it for a run."
+  },
+  {
+    "name": "OAF_VISUAL_MODEL",
+    "description": "Optional image-analysis model. `modelvisual=` overrides it; the main model is the fallback."
+  },
+  {
+    "name": "OJOB_MCP_AUDIT",
+    "description": "OpenAF MCP audit control read by the MCP test interface."
+  },
+  {
+    "name": "OAF_MINI_A_CON_HIST_SIZE",
+    "description": "Console input-history capacity. This is distinct from persisted conversation history."
+  },
+  {
+    "name": "EDITOR",
+    "description": "External editor command used when `editor=` is not set. The final fallback is `vi`."
+  },
+  {
+    "name": "OAF_MINI_A_WIKI_RETRIEVAL_V2",
+    "description": "Default toggle for the wiki passage-retrieval engine when no explicit value is supplied."
+  },
+  {
+    "name": "OAF_MINI_A_WIKI_RETRIEVAL_CONFIG",
+    "description": "Default wiki retrieval configuration, also consumed by wiki lifecycle utilities."
+  },
+  {
+    "name": "OAF_MINI_A_WIKI_LEXICAL",
+    "description": "Default lexical search analysis configuration; explicit wiki configuration takes precedence."
+  },
+  {
+    "name": "OAF_MINI_A_WIKI_SOURCE_URL",
+    "description": "Default template for source citation URLs on wiki retrieval results."
+  },
+  {
+    "name": "OAF_MINI_A_WIKI_SECRET",
+    "description": "Fallback secret for wiki storage configuration. Never include it in shared examples."
+  },
+  {
+    "name": "OAF_MINI_A_NOJSONPROMPT",
+    "description": "Override the main model JSON-prompt behavior; see provider-specific guidance."
+  },
+  {
+    "name": "OAF_MINI_A_LCNOJSONPROMPT",
+    "description": "Corresponding JSON-prompt override for the low-cost model."
+  },
+  {
+    "name": "OAF_LC_MODEL",
+    "description": "Optional low-cost model. `modellc=` overrides it; omit for a single-model setup."
+  },
+  {
+    "name": "OAF_MINI_A_LIBS",
+    "description": "Additional startup libraries. Use `libs=` for an explicit run configuration."
+  },
+  {
+    "name": "OAF_MINI_A_MODE",
+    "description": "Default mode preset or comma-separated preset list. Explicit startup settings take precedence."
+  },
+  {
+    "name": "OAF_VAL_MODEL",
+    "description": "Optional deep-research validation model. `modelval=` is the run override."
+  },
+  {
+    "name": "OAF_REFLECT_MODEL",
+    "description": "Optional memory-reflection model. `memoryreflectmodel` takes precedence; then fallback uses LC and main."
+  },
+  {
+    "name": "OAF_DECIDE_MODEL",
+    "description": "Optional structured decision model. Use `modeldec=` to override it for a run."
+  }
+]

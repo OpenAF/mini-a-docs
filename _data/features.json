@@ -1,0 +1,320 @@
+[
+  {
+    "name": "Choose and configure a model",
+    "url": "/guides/models/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Use multiple models",
+    "url": "/advanced/models/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Give your agent tools",
+    "url": "/guides/tools/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Connect and scale MCP tools",
+    "url": "/advanced/mcp/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Choose an interface",
+    "url": "/guides/interfaces/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Use mini-a in your browser",
+    "url": "/guides/web/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Work in the console",
+    "url": "/guides/console/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Commands, skills, and hooks",
+    "url": "/guides/skills/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Make a reusable assistant",
+    "url": "/guides/customize/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Remember across tasks",
+    "url": "/guides/memory/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Build a searchable knowledge base",
+    "url": "/guides/wiki/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Maintain and connect wikis",
+    "url": "/advanced/wiki-maintenance/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Manage long conversations",
+    "url": "/advanced/context/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Plan and coordinate work",
+    "url": "/advanced/planning/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Delegate work to other agents",
+    "url": "/advanced/delegation/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Make runs reliable and measurable",
+    "url": "/advanced/reliability/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Choose how tools are called",
+    "url": "/advanced/routing/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Control access and permissions",
+    "url": "/guides/safety/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Automate and embed mini-a",
+    "url": "/guides/automation/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Run with Docker",
+    "url": "/guides/docker/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Save, stream, and inspect results",
+    "url": "/guides/output/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Troubleshoot a run",
+    "url": "/guides/troubleshooting/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "mini-a-session.js"
+      }
+    ]
+  },
+  {
+    "name": "Agent files",
+    "url": "/agents/",
+    "sources": [
+      {
+        "path": "examples/agent-template.agent.md"
+      }
+    ]
+  },
+  {
+    "name": "Agent Plugins",
+    "url": "/agent-plugins/",
+    "sources": [
+      {
+        "path": "docs/AGENT-PLUGINS.md"
+      }
+    ]
+  },
+  {
+    "name": "Virtual skills",
+    "url": "/virtual-skills/",
+    "sources": [
+      {
+        "path": "docs/VIRTUAL-SKILLS.md"
+      }
+    ]
+  },
+  {
+    "name": "Supervised contracts",
+    "url": "/supervised/",
+    "sources": [
+      {
+        "path": "docs/SUPERVISED.md"
+      }
+    ]
+  },
+  {
+    "name": "Wiki absorption",
+    "url": "/wiki-absorption/",
+    "sources": [
+      {
+        "path": "docs/ABSORB.md"
+      }
+    ]
+  },
+  {
+    "name": "Channels",
+    "url": "/channels/",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      }
+    ]
+  }
+]

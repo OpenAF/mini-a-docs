@@ -2,6 +2,8 @@
 layout: page
 title: FAQ
 permalink: /faq/
+section: Guides
+section_url: /guides/
 ---
 
 Frequently asked questions about mini-a. Can't find your answer? [Open an issue](https://github.com/OpenAF/mini-a/issues).
@@ -166,7 +168,7 @@ When using the model manager (`modelman=true`), keys are stored encrypted on dis
 
 ### How do I reduce token usage?
 
-1. **Use dual-model**: Set `OAF_LC_MODEL` for simple tasks (50-70% savings)
+1. **Use dual-model**: Set `OAF_LC_MODEL` for simple tasks (measure savings on your own tasks)
 2. **Compact conversations**: Use `/compact` or set `maxcontext`
 3. **Be specific**: Precise goals = fewer tokens
 4. **Limit steps**: Set `maxsteps` to prevent runaway agents
@@ -180,7 +182,7 @@ export OAF_MODEL="(type: openai, model: gpt-5.2, key: '...')"        # Complex r
 export OAF_LC_MODEL="(type: openai, model: gpt-5-mini, key: '...')"  # Routing, summarization
 ```
 
-mini-a automatically routes tasks to the appropriate model. Simple operations (summarization, classification, routing) go to the cheaper model, saving 50-70% on typical workloads.
+mini-a automatically routes tasks to the appropriate model. Simple operations (summarization, classification, routing) go to the cheaper model, with savings depending on provider prices, task quality, and retries.
 
 ### How do I monitor costs?
 

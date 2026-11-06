@@ -2,6 +2,8 @@
 layout: page
 title: Use Cases
 permalink: /use-cases/
+section: Guides
+section_url: /guides/
 ---
 
 # Real-World Use Cases
@@ -37,7 +39,7 @@ mini-a useshell=true mcp="(cmd: 'ojob mcps/mcp-file.yaml root=/var/log')" \
 The agent reads the log file, identifies distinct error categories (e.g., connection timeouts, null pointer exceptions, authentication failures), ranks them by frequency, and provides a summary report. Each error category includes a suggested fix or investigation path. The output is presented directly in the terminal.
 
 <div id="player-s16" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s16-log-analysis.cast' | relative_url }}", document.getElementById('player-s16'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s16-log-analysis.cast' | relative_url }}", document.getElementById('player-s16'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 </div>
 
@@ -49,12 +51,12 @@ The agent reads the log file, identifies distinct error categories (e.g., connec
 
 ### Context
 
-Code reviews are essential for maintaining quality, but they can become a bottleneck in fast-moving teams. mini-a can serve as a first-pass reviewer, catching common bugs, security issues, and style violations before a human reviewer looks at the changes. Using `readonly=true` ensures the agent never modifies your code.
+Code reviews are essential for maintaining quality, but they can become a bottleneck in fast-moving teams. mini-a can serve as a first-pass reviewer, catching common bugs, security issues, and style violations before a human reviewer looks at the changes. Using `readwrite=false` ensures the agent never modifies your code.
 
 ### Command
 
 ```bash
-mini-a useshell=true readonly=true \
+mini-a useshell=true readwrite=false \
   goal='Review the git diff for the last commit. Check for bugs, security issues, and code style problems.'
 ```
 
@@ -67,10 +69,10 @@ mini-a useshell=true readonly=true \
 
 ### Expected Behavior
 
-The agent produces a review organized by file and change. Each finding includes the file name, line number range, severity level (info, warning, error), and a description of the issue with a suggested improvement. The `readonly=true` flag guarantees the agent only inspects code without making any modifications.
+The agent produces a review organized by file and change. Each finding includes the file name, line number range, severity level (info, warning, error), and a description of the issue with a suggested improvement. The `readwrite=false` flag guarantees the agent only inspects code without making any modifications.
 
 <div id="player-s17" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s17-code-review.cast' | relative_url }}", document.getElementById('player-s17'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s17-code-review.cast' | relative_url }}", document.getElementById('player-s17'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 </div>
 
@@ -103,7 +105,7 @@ mini-a useshell=true readwrite=true \
 The agent produces a `docs/api.md` file containing a table of contents, function signatures with parameter descriptions, return value documentation, and usage examples derived from inline comments. The documentation follows standard markdown formatting suitable for rendering on GitHub or any documentation site.
 
 <div id="player-s18" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s18-generated-docs.cast' | relative_url }}", document.getElementById('player-s18'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s18-generated-docs.cast' | relative_url }}", document.getElementById('player-s18'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 </div>
 
@@ -121,7 +123,7 @@ Data cleaning and transformation is one of the most common tasks in data enginee
 
 ```bash
 mini-a useshell=true useutils=true readwrite=true \
-  goal='@sales_data.csv Clean this data: remove duplicates, fix date formats, calculate monthly totals, and save as sales_clean.csv'
+  knowledge=sales_data.csv goal='Clean this data: remove duplicates, fix date formats, calculate monthly totals, and save as sales_clean.csv'
 ```
 
 ### How It Works
@@ -136,7 +138,7 @@ mini-a useshell=true useutils=true readwrite=true \
 The agent produces a clean CSV file with duplicates removed, consistent date formatting, and appended monthly total rows. It also prints a summary to the terminal showing how many duplicates were found, which date formats were corrected, and the computed monthly totals. The original file remains untouched.
 
 <div id="player-s19" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s19-data-processing.cast' | relative_url }}", document.getElementById('player-s19'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s19-data-processing.cast' | relative_url }}", document.getElementById('player-s19'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 </div>
 
@@ -148,12 +150,12 @@ The agent produces a clean CSV file with duplicates removed, consistent date for
 
 ### Context
 
-Security vulnerabilities in application code can have severe consequences. mini-a can perform a first-pass security audit of your codebase, checking for common OWASP Top 10 vulnerabilities, insecure dependencies, and problematic coding patterns. The `readonly=true` flag ensures the audit is purely observational.
+Security vulnerabilities in application code can have severe consequences. mini-a can perform a first-pass security audit of your codebase, checking for common OWASP Top 10 vulnerabilities, insecure dependencies, and problematic coding patterns. The `readwrite=false` flag ensures the audit is purely observational.
 
 ### Command
 
 ```bash
-mini-a useshell=true readonly=true \
+mini-a useshell=true readwrite=false \
   goal='Audit the Node.js project in the current directory for OWASP Top 10 vulnerabilities. Check dependencies, SQL injection, XSS, and auth issues.'
 ```
 
@@ -169,7 +171,7 @@ mini-a useshell=true readonly=true \
 The agent produces a structured security report listing each vulnerability with its location (file and line), OWASP category, severity rating, a description of the risk, and a concrete remediation suggestion. Dependencies with known CVEs are flagged with links to advisory details. The report concludes with a prioritized action plan.
 
 <div id="player-s20" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s20-security-audit.cast' | relative_url }}", document.getElementById('player-s20'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s20-security-audit.cast' | relative_url }}", document.getElementById('player-s20'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 </div>
 
@@ -203,7 +205,7 @@ mini-a chatbotmode=true \
 The agent starts with an accessible explanation of what binary search trees are (using real-world analogies like a library card catalog), then progressively covers insertion, search, deletion, and balancing. It provides code examples in your preferred language, draws ASCII tree diagrams, and offers practice problems. The session continues interactively until you choose to end it.
 
 <div id="player-s21" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s21-interactive-teaching.cast' | relative_url }}", document.getElementById('player-s21'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s21-interactive-teaching.cast' | relative_url }}", document.getElementById('player-s21'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 </div>
 
@@ -220,45 +222,50 @@ mini-a integrates naturally into automated workflows through oJob, OpenAF's job 
 ### oJob Definition
 
 ```yaml
-init:
-  model: "(type: openai, model: gpt-5.2, key: '...')"
+ojob:
+  opacks:
+    - mini-a
+
+jobsInclude:
+  - mini-a.yaml
+
+todo:
+  - Review PR
+  - Generate Changelog
 
 jobs:
   - name: Review PR
-    exec: |
-      var review = $mini_a({
-        goal: "Review the changes in " + args.prBranch + " vs main. Focus on bugs and security.",
-        model: args.init.model,
-        useshell: true,
-        readonly: true
-      });
-      ow.loadObj();
-      io.writeFileString("review-report.md", review.output);
+    args:
+      goal: Review the changes in this checkout against main. Focus on bugs and security.
+      useshell: true
+      readwrite: false
+      outfile: review-report.md
+      format: md
+    to:
+      - MiniAgent
 
   - name: Generate Changelog
-    deps: Review PR
-    exec: |
-      var changelog = $mini_a({
-        goal: "Generate a changelog entry from the git log since the last tag",
-        model: args.init.model,
-        useshell: true
-      });
-      print(changelog.output);
+    args:
+      goal: Generate a changelog entry from the git log since the last tag.
+      useshell: true
+      readwrite: false
+      outfile: changelog-entry.md
+      format: md
+    to:
+      - MiniAgent
 ```
 
 ### How It Works
 
-1. The **Review PR** job invokes mini-a programmatically via `$mini_a()`, passing the PR branch name and requesting a security-focused review in read-only mode.
-2. The review output is written to `review-report.md`, which can be uploaded as a CI artifact or posted as a PR comment.
-3. The **Generate Changelog** job depends on the review completing first. It uses mini-a to parse the git log and produce a human-readable changelog entry.
-4. The `init` block defines the model once, and all jobs reference it through `args.init.model` for consistency.
+1. Configure `OAF_MODEL` for the job runner and check out the branch to review.
+2. `jobsInclude` loads the real `MiniAgent` job. `todo` runs the review before generating the changelog.
+3. Both jobs permit shell inspection with `useshell: true`, while `readwrite: false` retains the shell command restrictions. This is a command policy, not an operating-system sandbox.
+4. `outfile` writes each final answer to a Markdown artifact. Review the artifacts before publishing or posting them.
 
 ### Expected Behavior
 
-When triggered as part of a CI/CD pipeline (e.g., on pull request creation), the workflow automatically generates a code review report and a changelog entry. The review report is saved as a markdown file, and the changelog is printed to the pipeline output. Teams can extend this pattern with additional jobs for deployment checks, documentation updates, or notification steps.
+When triggered as part of a CI/CD pipeline (e.g., on pull request creation), the workflow automatically generates a code review report and a changelog entry. The review report and changelog are saved as Markdown files. Teams can extend this pattern with additional jobs for deployment checks, documentation updates, or notification steps.
 
-<div id="player-s22" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s22-cicd-pipeline.cast' | relative_url }}", document.getElementById('player-s22'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
 
 </div>
 
@@ -275,14 +282,14 @@ When incident volume spikes, triage work often spans multiple systems: logs, tic
 ### Command
 
 ```bash
-mini-a useplanning=true planstyle=validate usedelegation=true \
+mini-a useplanning=true planstyle=simple usedelegation=true \
   workers='http://worker1:9090,http://worker2:9090' maxconcurrent=4 \
   goal='Investigate the last 24h production incidents, identify top root causes, and propose a prioritized remediation plan'
 ```
 
 ### How It Works
 
-1. The parent agent builds a validated plan (`planstyle=validate`) and identifies independent workstreams.
+1. The parent agent builds a validated plan (`planstyle=simple`) and identifies independent workstreams.
 2. Delegation dispatches sub-tasks to local child agents and remote workers listed in `workers`.
 3. Worker agents run in parallel (bounded by `maxconcurrent`) and return structured intermediate results.
 4. The parent agent reconciles overlaps, resolves conflicts, and produces one final triage report with next actions.
@@ -292,7 +299,7 @@ mini-a useplanning=true planstyle=validate usedelegation=true \
 The final output contains grouped root causes (for example deploy regressions, infra saturation, and dependency outages), confidence levels, and a prioritized remediation queue with owners and suggested follow-up checks. Compared to fully serial triage, parallel delegation shortens time-to-report while keeping one coherent, centralized result.
 
 <div id="player-s23" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s23-delegation.cast' | relative_url }}", document.getElementById('player-s23'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s23-delegation.cast' | relative_url }}", document.getElementById('player-s23'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 </div>
 
@@ -339,7 +346,7 @@ mini-a useshell=true mcp="(cmd: 'ojob mcps/mcp-db.yaml jdbc=jdbc:h2:./support us
 | Summary report generation | gpt-5.2 (MODEL) | Standard |
 | Recommendations | gpt-5.2 (MODEL) | Standard |
 
-For a batch of 500 support tickets, this strategy typically routes 60-70% of LLM calls to the lightweight model, resulting in substantial cost savings compared to using the primary model exclusively.
+Measure the fraction of calls handled by each model on a representative ticket sample. Compare both answer quality and total provider-billed usage before choosing a strategy for a larger batch.
 
 ### Monitoring with Metrics
 
@@ -362,7 +369,7 @@ Estimated Cost Savings: ~45% vs single-model deployment
 This visibility helps teams fine-tune their model selection and monitor spend over time.
 
 <div id="player-s24" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s24-cost-metrics.cast' | relative_url }}", document.getElementById('player-s24'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s24-cost-metrics.cast' | relative_url }}", document.getElementById('player-s24'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 </div>
 

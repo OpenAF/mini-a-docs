@@ -1,0 +1,26 @@
+<div class="reference-controls">
+  <label for="reference-filter">Filter this group</label>
+  <input id="reference-filter" type="search" placeholder="Parameter name or keyword" aria-describedby="reference-status">
+  <p id="reference-status" role="status" aria-live="polite">All options are listed below. Filtering requires JavaScript.</p>
+</div>
+{% assign parameters = site.data.reference.parameters | where: 'group', include.group %}
+{% assign subgroups = parameters | group_by: 'subgroup' %}
+{% for subgroup in subgroups %}
+<section data-reference-group>
+  <h2 id="options-{{ subgroup.name | slugify }}">{{ subgroup.name }}</h2>
+  {% for option in subgroup.items %}
+  <section class="parameter" id="param-{{ option.name }}" data-option="{{ option.name }}">
+    <h3><code>{{ option.name }}</code></h3>
+    <dl>
+      <dt>Type</dt><dd>{{ option.type | escape }}</dd>
+      <dt>Default</dt><dd>{{ option.default | markdownify }}</dd>
+      <dt>Available in</dt><dd>{{ option.applies_to | join: ', ' }}</dd>
+      {% if option.alias_for %}<dt>Alias for</dt><dd><code>{{ option.alias_for }}</code></dd>{% endif %}
+    </dl>
+    {{ option.description | markdownify }}
+    <a class="source-link" href="https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/{{ option.source }}#L{{ option.line }}">Source definition</a>
+    {% if option.runtime_default_line %} · <a class="source-link" href="https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/mini-a.js#L{{ option.runtime_default_line }}">Runtime default</a>{% endif %}
+  </section>
+  {% endfor %}
+</section>
+{% endfor %}

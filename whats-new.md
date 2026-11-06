@@ -2,6 +2,9 @@
 layout: page
 title: What's New
 permalink: /whats-new/
+section: Reference
+section_url: /reference/
+toc: false
 ---
 
 # What's New in Mini-A
@@ -12,16 +15,16 @@ permalink: /whats-new/
 
 Documentation synchronized from `5ee9492` through Mini-A source commit `c38a410`.
 
-- **[Wiki in three commands]({{ '/features#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}):** `mini-a wikihydrate=true` (create/update from a folder, repo or URL), `mini-a wikidream=true` (the "sleep" pass: backed-up reorganization) and `mini-a wikiquery=true` (read-only console, web or one-shot answers) cover the whole wiki lifecycle. There is also a new `wiki` mode preset. See the step-by-step quickstart and the [lifecycle job reference]({{ '/advanced#wiki-lifecycle-jobs' | relative_url }}).
-- **[Ingestion recovery]({{ '/configuration#ingestion-model-limits' | relative_url }}):** `wikimaxprompttokens=0` now tries each full source and splits/synthesizes after a context-limit error, bounded by `wikiingestmaxcalls=32`. Checkpoints, verification and diagnostics are richer, and `ingestlayout` now defaults to `source`.
-- **[Reliable automatic orchestration]({{ '/advanced#adaptive-orchestration' | relative_url }}):** `orchestration=auto` adds a progress guard, task contracts with dependencies, resource scopes and acceptance criteria, optional automatic decomposition, and `runmaxtokens`/`runmaxtimems` admission budgets. Final-answer review is opt-in with `acceptancereview=true`.
-- **[Shell guard]({{ '/advanced#decision-based-shell-guard' | relative_url }}):** with a configured decision model, built-in shell commands are risk-assessed automatically (`shellguard=auto`). Medium and high risk ask once, and critical risk is denied. `readwrite=true` no longer bypasses required approvals.
-- **[Context inheritance]({{ '/advanced#forked-sub-agents' | relative_url }}):** delegation defaults to `forkpolicy=auto`, choosing `clean`, `memory`, `context` or bounded `full` per task. `forkpolicy=legacy` restores the previous behavior, and the console accepts `/delegate clean|auto|-- <goal>`.
-- **[Direct decisions]({{ '/advanced#direct-decisions-with-decide' | relative_url }}):** `/decide` asks the decision model typed questions from the console or the new Advanced **Decisions** screen. Dream `auto` uses decide for bounded link and anchor repairs.
-- **[Faster session start]({{ '/advanced#session-preparation-and-lazy-loading' | relative_url }}):** `sessionprewarm=true` prepares read-only wikis and external MCP transports while you type. `mcplazy` is now compatibility-only.
+- **[Wiki in three commands]({{ '/guides/wiki/#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}):** `mini-a wikihydrate=true` (create/update from a folder, repo or URL), `mini-a wikidream=true` (the "sleep" pass: backed-up reorganization) and `mini-a wikiquery=true` (read-only console, web or one-shot answers) cover the whole wiki lifecycle. There is also a new `wiki` mode preset. See the step-by-step quickstart and the [lifecycle job reference]({{ '/advanced/wiki-maintenance/#wiki-lifecycle-jobs' | relative_url }}).
+- **[Ingestion recovery]({{ '/reference/memory-and-knowledge/#ingestion-model-limits' | relative_url }}):** `wikimaxprompttokens=0` now tries each full source and splits/synthesizes after a context-limit error, bounded by `wikiingestmaxcalls=32`. Checkpoints, verification and diagnostics are richer, and `ingestlayout` now defaults to `source`.
+- **[Reliable automatic orchestration]({{ '/advanced/planning/#advanced-adaptive-orchestration' | relative_url }}):** `orchestration=auto` adds a progress guard, task contracts with dependencies, resource scopes and acceptance criteria, optional automatic decomposition, and `runmaxtokens`/`runmaxtimems` admission budgets. Final-answer review is opt-in with `acceptancereview=true`.
+- **[Shell guard]({{ '/guides/safety/#decision-based-shell-guard' | relative_url }}):** with a configured decision model, built-in shell commands are risk-assessed automatically (`shellguard=auto`). Medium and high risk ask once, and critical risk is denied. `readwrite=true` no longer bypasses required approvals.
+- **[Context inheritance]({{ '/advanced/delegation/#forked-sub-agents' | relative_url }}):** delegation defaults to `forkpolicy=auto`, choosing `clean`, `memory`, `context` or bounded `full` per task. `forkpolicy=legacy` restores the previous behavior, and the console accepts `/delegate clean|auto|-- <goal>`.
+- **[Direct decisions]({{ '/advanced/models/#direct-decisions-with-decide' | relative_url }}):** `/decide` asks the decision model typed questions from the console or the new Advanced **Decisions** screen. Dream `auto` uses decide for bounded link and anchor repairs.
+- **[Faster session start]({{ '/advanced/mcp/#session-preparation-and-lazy-loading' | relative_url }}):** `sessionprewarm=true` prepares read-only wikis and external MCP transports while you type. `mcplazy` is now compatibility-only.
 - **Vision model:** `modelvisual` / `OAF_VISUAL_MODEL` (with `/model visual` and `debugvisualch`) handles image inspection, attachments and wiki image ingestion, falling back to the main model.
-- **[Memory reflection]({{ '/features#end-of-run-reflection' | relative_url }}):** end-of-run reflection now runs in a background queue by default (`memoryreflectmode=background`).
-- **[Advanced web]({{ '/advanced#history-and-workflow-panes' | relative_url }}):** Settings are grouped and share one pending-changes bar with Models and Prompt workspace. History has search and previews, workflow panes are reorganized, there are **Focus pane** / **Restore split** controls, and submitted images keep thumbnails.
+- **[Memory reflection]({{ '/guides/memory/#end-of-run-reflection' | relative_url }}):** end-of-run reflection now runs in a background queue by default (`memoryreflectmode=background`).
+- **[Advanced web]({{ '/guides/web/#history-and-workflow-panes' | relative_url }}):** Settings are grouped and share one pending-changes bar with Models and Prompt workspace. History has search and previews, workflow panes are reorganized, there are **Focus pane** / **Restore split** controls, and submitted images keep thumbnails.
 - **Console and presets:** `/help custom`, Tab/Shift-Tab to switch between concurrent agent streams, and `mini-a --skill=virtual`. `poweruser` now enables automatic orchestration, decisions, memory and History VM, and `webini` turns context guard off. `contextguardbudget` defaults to `0` (automatic compaction plus overflow recovery).
 
 ### October 14, 2026 — Supervised contracts, decisions and skill continuity
@@ -29,22 +32,22 @@ Documentation synchronized from `5ee9492` through Mini-A source commit `c38a410`
 Documentation synchronized from `d7230d1` through Mini-A source commit `5ee9492`.
 
 - **[Supervised execution]({{ '/supervised' | relative_url }}):** main prepares a contract, LC executes, and current evidence must pass acceptance. Explicit contracts, positional inputs, bounded recovery, independent save/reuse and durable resume are covered. `modelstrategy=auto` selects a strategy per run; `default` remains the default.
-- **[Decision integration]({{ '/advanced#decision-assisted-selection-and-verdict-gates' | relative_url }}):** `modeldec`/`OAF_DECIDE_MODEL`, selected explicit verdict gates, the bounded utility, usage/debugging and standalone [mcp-decide]({{ '/mcp-catalog#mcp-decide' | relative_url }}).
+- **[Decision integration]({{ '/advanced/models/#decision-assisted-selection-and-verdict-gates' | relative_url }}):** `modeldec`/`OAF_DECIDE_MODEL`, selected explicit verdict gates, the bounded utility, usage/debugging and standalone [mcp-decide]({{ '/mcp-catalog#mcp-decide' | relative_url }}).
 - **[Skill runtime]({{ '/virtual-skills#automatic-selection-and-instruction-continuity' | relative_url }}):** conditional automatic selection, Decide/LC/main fallback, source-qualified explicit requests, shared budgets, progressive loading and revision-aware child continuity. Nine bundled skills include contract authoring; local operations no longer require the full utility catalog.
-- **[File-access allowlist]({{ '/advanced#built-in-file-access-boundaries' | relative_url }}):** selected local files/directories constrain built-in reads/writes, remain server-controlled in Advanced and are inherited by children.
-- **[Wiki organization]({{ '/advanced#source-folders-and-topic-organization' | relative_url }}):** source-folder ingestion, mapped-link refresh, explicit topic reorganization and move recovery. Serving bases compact automatically after 32 incremental generations; export failures retain ingestion recovery.
-- **[Advanced web]({{ '/advanced#browser-input-dialogs' | relative_url }}):** interactive dialogs, Prompt workspace, browser/server storage, model-slot controls and reconnect behavior. Native tool rounds retain bounded context recovery; worker receipts recover ambiguous submissions without replaying execution.
-- **[Evaluation]({{ '/advanced#skill-evaluation-and-decision-judging' | relative_url }}):** skill lifecycle deltas, separate Decide judging, independently checked supervised variants and explicit unknown usage/cost. Loading a skill or skipping planning is not proof of quality or savings.
+- **[File-access allowlist]({{ '/guides/safety/#built-in-file-access-boundaries' | relative_url }}):** selected local files/directories constrain built-in reads/writes, remain server-controlled in Advanced and are inherited by children.
+- **[Wiki organization]({{ '/advanced/wiki-maintenance/#source-folders-and-topic-organization' | relative_url }}):** source-folder ingestion, mapped-link refresh, explicit topic reorganization and move recovery. Serving bases compact automatically after 32 incremental generations; export failures retain ingestion recovery.
+- **[Advanced web]({{ '/guides/web/#browser-input-dialogs' | relative_url }}):** interactive dialogs, Prompt workspace, browser/server storage, model-slot controls and reconnect behavior. Native tool rounds retain bounded context recovery; worker receipts recover ambiguous submissions without replaying execution.
+- **[Evaluation]({{ '/advanced/reliability/#skill-evaluation-and-decision-judging' | relative_url }}):** skill lifecycle deltas, separate Decide judging, independently checked supervised variants and explicit unknown usage/cost. Loading a skill or skipping planning is not proof of quality or savings.
 
 
 ### October 6, 2026 — Advanced web console and verified wiki maintenance
 
 Documentation synchronized from `e10edb1` through Mini-A source commit `d7230d1`.
 
-- **Advanced web console:** generated/fixed token authentication, shared Simple/Advanced conversations and slash commands, operation panels, settings/presets, answer readers, saved result snapshots, statistics charts, disk-backed Debug and live Subtasks. Reconnect preserves work; restarts report interrupted jobs. See [startup and storage]({{ '/advanced#web-interface-advanced' | relative_url }}).
-- **Input tools:** full-screen composer in both views, structured JSON/SLON editor, and PNG/JPEG, Office and PDF attachments with bounded read-only processing. See [attachment limits]({{ '/advanced#attachments-in-both-views' | relative_url }}) and [settings editor]({{ '/advanced#settings-and-structured-data-editor' | relative_url }}).
-- **Wiki operations:** standalone `wikiman=true` manager and on-demand `dreamwikimode=auto` with explicit write authorization, backups, journal reconciliation, ownership protection and fresh verification. See [manager]({{ '/advanced#wiki-maintenance-utilities' | relative_url }}) and [auto maintenance]({{ '/advanced#automatic-wiki-maintenance' | relative_url }}).
-- **Retrieval and context corrections:** generation-aware analysis diagnostics, explicit source reads for control pages, compact search with partial-coverage warnings, and bounded History VM emergency projection/working-note recovery. See [retrieval]({{ '/features#published-analysis-and-source-reads' | relative_url }}) and [context-budget recovery]({{ '/advanced#context-budget-recovery' | relative_url }}).
+- **Advanced web console:** generated/fixed token authentication, shared Simple/Advanced conversations and slash commands, operation panels, settings/presets, answer readers, saved result snapshots, statistics charts, disk-backed Debug and live Subtasks. Reconnect preserves work; restarts report interrupted jobs. See [startup and storage]({{ '/guides/web/#web-interface-advanced' | relative_url }}).
+- **Input tools:** full-screen composer in both views, structured JSON/SLON editor, and PNG/JPEG, Office and PDF attachments with bounded read-only processing. See [attachment limits]({{ '/guides/web/#attachments-in-both-views' | relative_url }}) and [settings editor]({{ '/guides/web/#settings-and-structured-data-editor' | relative_url }}).
+- **Wiki operations:** standalone `wikiman=true` manager and on-demand `dreamwikimode=auto` with explicit write authorization, backups, journal reconciliation, ownership protection and fresh verification. See [manager]({{ '/advanced/wiki-maintenance/#wiki-maintenance-utilities' | relative_url }}) and [auto maintenance]({{ '/advanced/wiki-maintenance/#advanced-automatic-wiki-maintenance' | relative_url }}).
+- **Retrieval and context corrections:** generation-aware analysis diagnostics, explicit source reads for control pages, compact search with partial-coverage warnings, and bounded History VM emergency projection/working-note recovery. See [retrieval]({{ '/guides/wiki/#published-analysis-and-source-reads' | relative_url }}) and [context-budget recovery]({{ '/advanced/context/#context-budget-recovery' | relative_url }}).
 - **Deployment guidance:** corrected built-in token authentication, SSE proxy configuration and 29 MiB attachment request allowance; runtime defaults are reflected in [Configuration]({{ '/configuration' | relative_url }}) and [Cheatsheet]({{ '/cheatsheet' | relative_url }}).
 
 ### September 29, 2026 — Wiki federation, absorption and WorkIQ
@@ -52,15 +55,15 @@ Documentation synchronized from `e10edb1` through Mini-A source commit `d7230d1`
 Synchronized with Mini-A through `e10edb1`.
 
 - **Wiki retrieval V2 is now enabled by default.** Published wikis use the passage engine; unpublished wikis retain legacy retrieval with a warning until explicit writable reindexing. Corrupt or incompatible published artifacts remain errors. Read-only readers adopt each published generation's index analysis by default (`readPolicy=auto`); use `strict` to require a configuration match.
-- **Federated discovery shares budgets and ranks results globally.** Searches include the primary and mounts unless narrowed with `wiki`. Mounts-only configurations provide a generated read-only catalog. Weak lexical coverage can trigger bounded graph hints; `expandGraph=false` disables them. Native agent output includes up to five compact candidates and coverage warnings. See [wiki retrieval]({{ '/features#wiki-retrieval-v2-and-bounded-retrieval' | relative_url }}).
+- **Federated discovery shares budgets and ranks results globally.** Searches include the primary and mounts unless narrowed with `wiki`. Mounts-only configurations provide a generated read-only catalog. Weak lexical coverage can trigger bounded graph hints; `expandGraph=false` disables them. Native agent output includes up to five compact candidates and coverage warnings. See [wiki retrieval]({{ '/guides/wiki/#wiki-retrieval-v2-and-bounded-retrieval' | relative_url }}).
 - **[Wiki Absorption]({{ '/wiki-absorption' | relative_url }})** plans selected knowledge from several local wikis, saves reviewable differences, and applies exact edits without another model call. JSON/YAML/SLON specifications, source provenance, repeat runs, conflict detection and journal recovery are supported.
-- **[Ingestion formats and recovery]({{ '/configuration#ingestion-formats-and-recovery' | relative_url }})** cover Office/PDF files, images and passive structured formats. `/ingest recovery` offers explicit resume/discard choices; independent ingestion preserves pending journals and their reserved pages.
+- **[Ingestion formats and recovery]({{ '/reference/memory-and-knowledge/#ingestion-formats-and-recovery' | relative_url }})** cover Office/PDF files, images and passive structured formats. `/ingest recovery` offers explicit resume/discard choices; independent ingestion preserves pending journals and their reserved pages.
 - **[WorkIQ MCP]({{ '/mcp-catalog#mcp-workiq' | relative_url }})** adds delegated Microsoft sign-in, encrypted persistent credentials, STDIO/local HTTP serving and a read-only tool policy by default. The descriptor runs independently of Mini-A with a compatible OpenAF runtime.
 - **Virtual skills use `useskillswiki=true`.** Local `useskills` remains separate. The [guide]({{ '/virtual-skills' | relative_url }}) now clarifies shared versus dedicated libraries, context checks, prerequisite composition and import limits. Automatic consultation remains unimplemented.
-- **Document and image tools** are available with `useutils=true`: `readDocument` extracts bounded text through Tika and `inspectImage` uses the main model's vision interface. See [built-in utilities]({{ '/features#reading-documents-and-images' | relative_url }}).
+- **Document and image tools** are available with `useutils=true`: `readDocument` extracts bounded text through Tika and `inspectImage` uses the main model's vision interface. See [built-in utilities]({{ '/guides/tools/#reading-documents-and-images' | relative_url }}).
 - **Mode composition and tool dispatch:** `mode=shell,utils` merges presets left to right; CLI flags win. `webini` supplies the common web preset with History VM, context virtualization and automatic orchestration. `usejsontool` selects the JSON action loop and disables native tools; it is auto-enabled for GPT-OSS or tools-plus-proxy unless overridden.
 - **Console and web consistency:** quote paths with spaces, including `/wiki move "old path.md" "new path.md"` and `/skills read "wiki:my skill.md" "Usage examples"`. Web sessions reject overlapping prompts, clear and history-load requests with `session busy`; stop remains available. `goalprefix` is applied once per submitted goal. Model-manager imports no longer select the imported model, and renaming onto an existing name is rejected.
-- **[Maintenance utilities]({{ '/advanced#wiki-maintenance-utilities' | relative_url }})** add offline V2 compaction and a self-contained HTML graph export. Index statistics expose serving generations, lineage and persisted retrieval telemetry.
+- **[Maintenance utilities]({{ '/advanced/wiki-maintenance/#wiki-maintenance-utilities' | relative_url }})** add offline V2 compaction and a self-contained HTML graph export. Index statistics expose serving generations, lineage and persisted retrieval telemetry.
 
 ---
 
@@ -80,7 +83,7 @@ Synchronized with Mini-A through `e10edb1`.
 ojob mini-a-ingest.yaml ingestsource=./docs wikiroot=./wiki ingestmode=normalize ingestprune=true ingestdryrun=true
 ```
 
-See [Configuration → Wiki ingestion]({{ '/configuration#wiki-ingestion' | relative_url }}) for all `ingest*` options.
+See [Configuration → Wiki ingestion]({{ '/reference/memory-and-knowledge/#wiki-ingestion' | relative_url }}) for all `ingest*` options.
 
 ---
 
@@ -94,7 +97,7 @@ See [Configuration → Wiki ingestion]({{ '/configuration#wiki-ingestion' | rela
 - `/context vm` prints object-state and token-delta diagnostics in the console. `/clear` removes the owned sidecar; `/rewind` records a new branch.
 - With `usehistory=true` and `historys3bucket`, the web UI mirrors the conversation and a versioned canonical VM snapshot to S3 at each prompt and final-answer checkpoint, so a session can resume on another host. This supports one active writer per conversation.
 
-See [Advanced → History VM]({{ '/advanced#history-vm-and-context-virtualization' | relative_url }}) for policies, limits, and eval integration.
+See [Advanced → History VM]({{ '/advanced/context/#history-vm-and-context-virtualization' | relative_url }}) for policies, limits, and eval integration.
 
 ---
 
@@ -108,7 +111,7 @@ See [Advanced → History VM]({{ '/advanced#history-vm-and-context-virtualizatio
 - Remote workers advertise `agent-comms-v1` only when started with `apitoken` and an `agentcomms` ceiling; the parent polls the worker's authenticated `/comms` endpoint.
 - Limits are bounded by default (8 KiB values, 64 pending records per agent, 60 operations per agent per minute, 5-minute TTL), and `getMetrics().communication` plus `auditch` `comms` events record activity without payloads.
 
-See [Advanced → Inter-agent communication]({{ '/advanced#inter-agent-communication' | relative_url }}).
+See [Advanced → Inter-agent communication]({{ '/advanced/delegation/#inter-agent-communication' | relative_url }}).
 
 ---
 
@@ -122,7 +125,7 @@ mini-a goal="Review and update the implementation" resumerun=review-20260905
 mini-a runstatus=review-20260905
 ```
 
-Existing `resume=true` conversation behavior is unchanged. The trace records lifecycle, planning, validation, replan, orchestration, model/tool/shell/wiki, and checkpoint events, and redacts secret-like fields, shell commands, tool arguments, and full prompts and responses. See [Advanced → Durable runs]({{ '/advanced#durable-runs-and-traces' | relative_url }}).
+Existing `resume=true` conversation behavior is unchanged. The trace records lifecycle, planning, validation, replan, orchestration, model/tool/shell/wiki, and checkpoint events, and redacts secret-like fields, shell commands, tool arguments, and full prompts and responses. See [Advanced → Durable runs]({{ '/advanced/reliability/#durable-runs-and-traces' | relative_url }}).
 
 ---
 
@@ -133,7 +136,7 @@ Existing `resume=true` conversation behavior is unchanged. The trace records lif
 - `capabilityselection=true` normalizes MCP tools, skills, plugins, and workers into one registry and exposes only a deterministic, bounded relevant subset (`capabilitylimit`, default `8`). `mcpdynamic=true` behavior is unchanged.
 - `policy=` (SLON/JSON) or `policyfile=` (JSON) applies centralized rules before shell execution, MCP/plugin/proxy tool calls, delegation setup, and every mutating wiki operation. Rules include `shell: deny`, `delegation: deny`, `mcp: deny`, `wiki: (write: deny)`, `filesystem: (write: deny)`, `deniedTools: [...]`, and `network: (allowDomains: [...])`. The default remains allow-all for compatibility, and an `approval` result is fail-closed for non-interactive tool calls.
 
-See [Advanced → Capability selection and policies]({{ '/advanced#capability-selection-and-policies' | relative_url }}).
+See [Advanced → Capability selection and policies]({{ '/advanced/reliability/#capability-selection-and-policies' | relative_url }}).
 
 ---
 
@@ -145,7 +148,7 @@ See [Advanced → Capability selection and policies]({{ '/advanced#capability-se
 - Including `mini-a-eval.yaml` registers each scenario as an ordinary OpenAF test, so evals share counters and JUnit/Markdown/JSON reports with unit tests. See `examples/eval-ojob.yaml` upstream.
 - `orchestration=auto` applies deterministic goal-complexity and risk signals to the existing planning, advisor/model-strategy, and evidence-gate controls. `manual` remains the default, explicit flags always win, and each decision is emitted as a trace record with no extra LLM call.
 
-See [Advanced → Evaluation suites]({{ '/advanced#evaluation-suites' | relative_url }}) and [Advanced → Adaptive orchestration]({{ '/advanced#adaptive-orchestration' | relative_url }}).
+See [Advanced → Evaluation suites]({{ '/advanced/reliability/#evaluation-suites' | relative_url }}) and [Advanced → Adaptive orchestration]({{ '/advanced/planning/#advanced-adaptive-orchestration' | relative_url }}).
 
 ---
 
@@ -183,7 +186,7 @@ See [Virtual Skills]({{ '/virtual-skills' | relative_url }}).
 - `usemaps` Leaflet markers accept an `icon` color: `default`, `red`, `green`, `blue`, `orange`, `yellow`, `violet`, `grey`, or `black`. Web Markdown answers are now guided to include verified photographs and images with captions and source links for photo requests.
 - The `web` and `webfull` mode presets were reworked: `web` now enables tools, diagrams, charts, maps, vectors, math, history, attachments, and MCP proxying. `webfull` inherits `web` and adds streaming, extended history retention, and expanded MCPs, with planning and ASCII sketches explicitly off.
 
-See [Configuration → Web Interface]({{ '/configuration#web-interface' | relative_url }}) for the `/result` `phase` field and the `/stream` SSE endpoint.
+See [Configuration → Web Interface]({{ '/reference/delegation-and-servers/#web-interface' | relative_url }}) for the `/result` `phase` field and the `/stream` SSE endpoint.
 
 ---
 
@@ -251,7 +254,7 @@ See [Agent Plugins]({{ '/agent-plugins' | relative_url }}) for the layout, suppo
 - If a parallel MCP batch times out partway through, missing results are surfaced as named, retryable tool failures. Completed calls are retained, rather than silently leaving an incomplete result slot.
 - The interactive console now uses the synchronous OpenAF shutdown-hook path on exit, ensuring Mini-A's resource cleanup runs before process termination.
 
-See [Configuration → Wiki Knowledge Base]({{ '/configuration#c-wiki-knowledge-base' | relative_url }}) for the new modes and search-artifact settings.
+See [Configuration → Wiki Knowledge Base]({{ '/reference/memory-and-knowledge/#c-wiki-knowledge-base' | relative_url }}) for the new modes and search-artifact settings.
 
 ---
 
@@ -272,7 +275,7 @@ Working memory now also gives short-lived tool and network observations explicit
 - `wikiroot` and filesystem mounts now accept local `.zip` and `.okt` archives. Archives are always read-only and must contain `index.md` at their entry root.
 - Read-only wikis now consume existing Lucene indexes and graph data without taking a writer lock or creating metadata/cache files. `wikis3artifactprefix` can hydrate a separately published artifact tree into `wikiindexdir` for S3 deployments.
 
-See [Configuration → Wiki Knowledge Base]({{ '/configuration#c-wiki-knowledge-base' | relative_url }}) for the ingestion and archive options.
+See [Configuration → Wiki Knowledge Base]({{ '/reference/memory-and-knowledge/#c-wiki-knowledge-base' | relative_url }}) for the ingestion and archive options.
 
 ---
 
@@ -301,7 +304,7 @@ Every apply or reorganization now ends with a deterministic finalize pass: gener
 **Change**: The wiki (`mini-a-wiki.js`) is now format-level compatible with Google's [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog) (OKF), so mini-a wikis can be read by — and can read — OKF bundles.
 
 - **`type` front-matter field**: `write` now auto-fills `type: concept` when omitted (OKF's only required field). `lint` reports an info-level `missing_frontmatter` issue (field `type`) for legacy pages with no `type`, skipping `index.md` / `*/index.md`.
-- **Bundle-root-relative links**: `[label](/path/to/page.md)` links (leading `/`) now resolve from the wiki root instead of being rejected as external/absolute — they participate in link resolution, lint, and the backlinks graph like any other internal link. `move` continues to leave `/`-rooted links untouched (a pre-existing guard), so an absolute link pointing at a moved page is not auto-rewritten.
+- **Bundle-root-relative links**: `[label]({{ '/path/to/page.md' | relative_url }})` links (leading `/`) now resolve from the wiki root instead of being rejected as external/absolute — they participate in link resolution, lint, and the backlinks graph like any other internal link. `move` continues to leave `/`-rooted links untouched (a pre-existing guard), so an absolute link pointing at a moved page is not auto-rewritten.
 - **`timestamp` alias**: `timestamp` (OKF's last-modified field) is accepted on read as an alias for `updated` when `updated` is absent, and is written alongside `updated` on every save.
 - `AGENTS.md`'s managed page-schema section documents `type` as required and `timestamp` as an `updated` alias (`agentsVersion` bumped to `3`, auto-upgrading existing wikis on next open).
 
@@ -315,7 +318,7 @@ Every apply or reorganization now ends with a deterministic finalize pass: gener
 - On startup, Mini-A walks up from the current directory looking for the nearest `AGENTS.md` file.
 - If found, its content is appended to `rules` as a "Follow AGENTS.md instructions from `<path>`" entry.
 - Applied once per run; re-applying does not duplicate the injected rule.
-- This is unrelated to the wiki's protected `AGENTS.md` page (see [Wiki Knowledge Base](/configuration/#c-wiki-knowledge-base)) — that page documents wiki ingestion conventions, while this feature loads project-level instructions for the agent itself.
+- This is unrelated to the wiki's protected `AGENTS.md` page (see [Wiki Knowledge Base]({{ '/configuration/#c-wiki-knowledge-base' | relative_url }})) — that page documents wiki ingestion conventions, while this feature loads project-level instructions for the agent itself.
 - Set `noagentsmd=true` to disable this automatic discovery and injection.
 
 **Examples**:
@@ -346,7 +349,7 @@ mini-a goal="add a new endpoint" useshell=true noagentsmd=true
 - New parameters: `wikigraphmounts`, `wikimountgraphttlms`, `wikigraphautosave`, `wikigraphsavedebouncems`, `wikiindexdir`, `wikimetacache`, `wikilintstreamthreshold`, `wikilintmaxpairs`.
 - Internal files (`AGENTS.md`, `index.md`, `log.md`, and the `.mini-a-wiki-graph/` directory) are now consistently excluded from search, indexing, and graph building.
 
-See the new [Wiki Knowledge Graph](/configuration/#wiki-knowledge-graph) section for the full parameter reference.
+See the new [Wiki Knowledge Graph]({{ '/configuration/#wiki-knowledge-graph' | relative_url }}) section for the full parameter reference.
 
 ---
 
@@ -1075,7 +1078,7 @@ refs:
 
 **Impact**: Skills can now be authored, shared, and deployed as single portable files — no folder of supporting markdown files required.
 
-For the full schema reference, `refs` styles, and migration guide, see **[docs/SKILLS-YAML-FORMAT.md](SKILLS-YAML-FORMAT.md)**.
+For the full schema reference, `refs` styles, and migration guide, see **[docs/SKILLS-YAML-FORMAT.md](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/SKILLS-YAML-FORMAT.md)**.
 
 ---
 
@@ -1504,7 +1507,7 @@ Worker selection is capability-aware: Mini-A fetches each worker's `/info` profi
 
 **Impact**: Enables complex multi-agent workflows with parallel execution, distributed workloads, and hierarchical problem decomposition.
 
-For full documentation, see **[docs/DELEGATION.md](DELEGATION.md)**.
+For full documentation, see **[docs/DELEGATION.md](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/DELEGATION.md)**.
 
 ---
 
@@ -2077,18 +2080,18 @@ mini-a goal="read ALL config files simultaneously and compare"
 
 ## Learning More
 
-- **[OPTIMIZATIONS.md](OPTIMIZATIONS.md)** - Complete technical documentation
-- **[USAGE.md](../USAGE.md)** - Full configuration guide
+- **[OPTIMIZATIONS.md](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/OPTIMIZATIONS.md)** - Complete technical documentation
+- **[USAGE.md](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/USAGE.md)** - Full configuration guide
 
 ---
 
 ## Related Documentation
 
-- **[Quick Reference Cheatsheet](../CHEATSHEET.md)** - Fast lookup for all parameters and common patterns
-- **[Delegation Guide](DELEGATION.md)** - Hierarchical task decomposition with local and remote delegation
-- **[Usage Guide](../USAGE.md)** - Comprehensive guide covering all features
-- **[MCP Documentation](../mcps/README.md)** - Built-in MCP servers catalog
-- **[External MCPs](../mcps/EXTERNAL-MCPS.md)** - Community MCP servers
+- **[Quick Reference Cheatsheet](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/CHEATSHEET.md)** - Fast lookup for all parameters and common patterns
+- **[Delegation Guide](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/DELEGATION.md)** - Hierarchical task decomposition with local and remote delegation
+- **[Usage Guide](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/USAGE.md)** - Comprehensive guide covering all features
+- **[MCP Documentation](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/mcps/README.md)** - Built-in MCP servers catalog
+- **[External MCPs](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/mcps/EXTERNAL-MCPS.md)** - Community MCP servers
 
 ---
 

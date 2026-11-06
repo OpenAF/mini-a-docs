@@ -6,14 +6,25 @@ permalink: /search-data.json
   {%- assign docs = site.pages | sort: "title" -%}
   {%- assign first = true -%}
   {%- for doc in docs -%}
-    {%- if doc.title and doc.path != "404.md" and doc.path != "search.md" and doc.path != "search-data.json" -%}
+    {%- if doc.title and doc.path != "404.md" and doc.path != "search.md" and doc.path != "search-data.json" and doc.search_exclude != true -%}
       {%- unless first -%},{%- endunless -%}
       {
         "title": {{ doc.title | jsonify }},
         "url": {{ doc.url | relative_url | jsonify }},
-        "content": {{ doc.content | markdownify | strip_html | normalize_whitespace | jsonify }}
+        "content": {{ doc.content | markdownify | strip_html | normalize_whitespace | jsonify }},
+        "type": {% if doc.path == 'whats-new.md' %}"history"{% else %}"page"{% endif %},
+        "category": {{ doc.section | default: 'Guides' | jsonify }}
       }
       {%- assign first = false -%}
     {%- endif -%}
+  {%- endfor -%}
+  {%- for option in site.data.reference.parameters -%},
+    {
+      "title": {{ option.name | jsonify }},
+      "url": {{ '/reference/' | append: option.group | append: '/#param-' | append: option.name | relative_url | jsonify }},
+      "content": {{ option.description | append: ' Default: ' | append: option.default | markdownify | strip_html | normalize_whitespace | jsonify }},
+      "type": "parameter",
+      "category": {{ option.category | jsonify }}
+    }
   {%- endfor -%}
 ]

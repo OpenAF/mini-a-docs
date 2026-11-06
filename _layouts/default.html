@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  {% include head.html %}
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {% include header.html %}
+    {{ content }}
+    <footer class="docs-footer">
+      <div><a href="{{ '/' | relative_url }}">mini-a</a> · Your goals. Your LLM. One command.</div>
+      <nav aria-label="Footer">
+        <a href="{{ '/whats-new/' | relative_url }}">What's new</a>
+        <a href="{{ '/faq/' | relative_url }}">Help & troubleshooting</a>
+        <a href="{{ '/cheatsheet/' | relative_url }}">Cheatsheet</a>
+        <a href="https://github.com/OpenAF/mini-a">GitHub</a>
+        <a href="{{ '/reference/coverage/' | relative_url }}">Documentation coverage</a>
+      </nav>
+      <p>Documents main at <a href="https://github.com/OpenAF/mini-a/tree/{{ site.data.reference.revision }}"><code>{{ site.data.reference.revision | slice: 0, 7 }}</code></a>. Features on development branches are not included.</p>
+    </footer>
+  </body>
+</html>

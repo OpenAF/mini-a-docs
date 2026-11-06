@@ -1,0 +1,84 @@
+- title: Start here
+  items:
+  - title: Your first task
+    url: /getting-started/
+  - title: Choose a model
+    url: /guides/models/
+  - title: Use the Web interface
+    url: /guides/web/
+  - title: Run with Docker
+    url: /guides/docker/
+- title: Guides
+  items:
+  - title: All guides
+    url: /guides/
+  - title: Console & conversations
+    url: /guides/console/
+  - title: Tools & MCP
+    url: /guides/tools/
+  - title: Reusable assistants
+    url: /guides/customize/
+  - title: Commands, skills & hooks
+    url: /guides/skills/
+  - title: Memory
+    url: /guides/memory/
+  - title: Knowledge wikis
+    url: /guides/wiki/
+  - title: Access & permissions
+    url: /guides/safety/
+  - title: Output & metrics
+    url: /guides/output/
+  - title: Automation & embedding
+    url: /guides/automation/
+  - title: Troubleshooting
+    url: /guides/troubleshooting/
+- title: Advanced
+  items:
+  - title: All advanced topics
+    url: /advanced/
+  - title: Multiple models
+    url: /advanced/models/
+  - title: Supervised contracts
+    url: /supervised/
+  - title: Planning & orchestration
+    url: /advanced/planning/
+  - title: Delegation & workers
+    url: /advanced/delegation/
+  - title: Long conversations
+    url: /advanced/context/
+  - title: MCP proxy & scripts
+    url: /advanced/mcp/
+  - title: Tool routing
+    url: /advanced/routing/
+  - title: Durability & evaluation
+    url: /advanced/reliability/
+  - title: Wiki maintenance
+    url: /advanced/wiki-maintenance/
+  - title: Wiki absorption
+    url: /wiki-absorption/
+  - title: Virtual skills
+    url: /virtual-skills/
+- title: Reference
+  items:
+  - title: All parameters
+    url: /reference/
+  - title: Console commands
+    url: /reference/commands/
+  - title: Mode presets
+    url: /reference/modes/
+  - title: Environment variables
+    url: /reference/environment/
+  - title: MCP server catalog
+    url: /mcp-catalog/
+  - title: Wiki utilities
+    url: /reference/wiki-utilities/
+  - title: Formats & interfaces
+    url: /reference/interfaces/
+  - title: Agent files
+    url: /agents/
+  - title: Agent Plugins
+    url: /agent-plugins/
+  - title: Channels
+    url: /channels/
+  - title: Cheatsheet
+    url: /cheatsheet/

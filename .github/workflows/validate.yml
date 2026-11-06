@@ -1,0 +1,45 @@
+name: Validate documentation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read pinned main revision
+        id: source
+        run: python3 -c 'import json, os; open(os.environ["GITHUB_OUTPUT"], "a").write("revision=" + json.load(open("_data/reference.json"))["revision"] + "\n")'
+      - uses: actions/checkout@v4
+        with:
+          repository: OpenAF/mini-a
+          ref: ${{ steps.source.outputs.revision }}
+          path: .reference-source
+      - name: Check reference against pinned source
+        run: |
+          python3 -m pip install -r scripts/requirements.txt
+          python3 scripts/sync-reference.py .reference-source --revision '${{ steps.source.outputs.revision }}' --check
+          node tests/search.cjs
+      - name: Build and validate both URL layouts
+        run: |
+          bundle exec jekyll build --baseurl '' --destination /tmp/mini-a-docs-root
+          python3 scripts/validate-site.py /tmp/mini-a-docs-root
+          bundle exec jekyll build --baseurl /docs-preview --destination /tmp/mini-a-docs-project
+          python3 scripts/validate-site.py /tmp/mini-a-docs-project --baseurl /docs-preview
+        env:
+          JEKYLL_ENV: production

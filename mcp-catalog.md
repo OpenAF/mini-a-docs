@@ -2,6 +2,8 @@
 layout: page
 title: MCP Catalog
 permalink: /mcp-catalog/
+section: Reference
+section_url: /reference/
 ---
 
 **MCP (Model Context Protocol)** is an open standard that defines how LLMs discover and invoke external tools through a uniform interface. Instead of hard-coding integrations, mini-a connects to MCP servers that expose capabilities as callable tools. Each MCP server runs as a separate process (STDIO) or remote service (HTTP), and mini-a automatically discovers available tools at startup.
@@ -412,7 +414,7 @@ ojob mcps/mcp-decide.yaml onport=8888
 
 Score levels are zero-based. Supported options are `strategy`, `model`, `requireProbabilities`, `providerOptions` and `images`, subject to OpenAF provider allowlists. Model overrides stay within the configured provider/endpoint; clients cannot supply credentials or endpoint URLs. Inline images use raw base64 for native Ollama or base64 data URLs for native OpenAI; paths, external URLs and structured image decisions are rejected. Actual vision requires a compatible model. Required probabilities need native support; structured confidence is not a substitute.
 
-Typed failures include `LLM_DECISION_INVALID_REQUEST`, `LLM_DECISION_UNSUPPORTED`, `LLM_DECISION_CONTRACT_UNVERIFIED`, `LLM_DECISION_PROVIDER_ERROR`, `LLM_DECISION_INVALID_RESPONSE`, and Mini-A configuration/runtime-support codes. Errors are sanitized without provider bodies. There are no retries or model fallbacks, tools executed or permissions granted. Per-run Mini-A `modeldec` does not configure this standalone server. See [internal integrations and the utility]({{ '/advanced#decision-assisted-selection-and-verdict-gates' | relative_url }}).
+Typed failures include `LLM_DECISION_INVALID_REQUEST`, `LLM_DECISION_UNSUPPORTED`, `LLM_DECISION_CONTRACT_UNVERIFIED`, `LLM_DECISION_PROVIDER_ERROR`, `LLM_DECISION_INVALID_RESPONSE`, and Mini-A configuration/runtime-support codes. Errors are sanitized without provider bodies. There are no retries or model fallbacks, tools executed or permissions granted. Per-run Mini-A `modeldec` does not configure this standalone server. See [internal integrations and the utility]({{ '/advanced/models/#decision-assisted-selection-and-verdict-gates' | relative_url }}).
 
 ### mcp-mini-a
 
@@ -666,7 +668,7 @@ ojob mcps/mcp-wiki.yaml onport=8990 wikiroot=/shared/wiki label=TeamWiki
 
 **Multi-wiki selection.** Call `context()` once to discover the compact `wikis` catalog, then use the optional `wiki` argument: omitted or `"*"` searches the primary wiki plus every mount, `"primary"` selects the main wiki, a mount name selects that source, and `["linux", "kubernetes"]` selects a subset. `{query: "OIDC", wiki: "kubernetes"}` routes only to that mounted wiki, and a selected mount accepts mount-local paths (`{wiki: "reference", path: "guides/setup.md"}`) as well as the legacy `@reference/guides/setup.md` form. Unknown, duplicate, ambiguous, and conflicting selectors are rejected. Give each mount a `label` and `description` in `wikimounts` so clients can choose well.
 
-**Retrieval v2.** With `wikiretrievalv2=true` (the default) and a compatible build from `mcp-wiki-ops` `reindex`, search uses the passage engine and results carry `nativeScore`, `rankScore`, and `retrievalMethod`. See [Features → Wiki retrieval v2]({{ '/features#wiki-retrieval-v2-and-bounded-retrieval' | relative_url }}).
+**Retrieval v2.** With `wikiretrievalv2=true` (the default) and a compatible build from `mcp-wiki-ops` `reindex`, search uses the passage engine and results carry `nativeScore`, `rankScore`, and `retrievalMethod`. See [Features → Wiki retrieval v2]({{ '/guides/wiki/#wiki-retrieval-v2-and-bounded-retrieval' | relative_url }}).
 
 ### mcp-wiki-safe
 
@@ -692,7 +694,7 @@ For multiple replicas, configure `wikirestrictrefch` with a concurrent shared Op
 
 ### mcp-wiki-ops
 
-Maintenance MCP for trusted wiki lifecycle operations: linting, targeted edits, moves, deletes, section initialization, graph maintenance, and full reindexing. It defaults to writable mode; set `wikiopsreadonly=true` to publish only its read-only operations.
+Maintenance MCP for trusted wiki lifecycle operations: linting, targeted edits, moves, deletes, section initialization, graph maintenance, and full reindexing. It defaults to writable mode; set `wikiopsreadwrite=false` to publish only its read-only operations.
 
 **Configuration:**
 

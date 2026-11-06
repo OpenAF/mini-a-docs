@@ -2,6 +2,8 @@
 layout: page
 title: Supervised Execution
 permalink: /supervised/
+section: Advanced
+section_url: /advanced/
 ---
 
 # Supervised execution contracts
@@ -23,7 +25,7 @@ mini-a goal="Verify the report." modelstrategy=supervised contractargs='"/projec
 | `reusecontract` | `false` | Discover exact-goal contracts inside the current workspace scope |
 | `usedecide` | existing default | Only explicit `true` enables selective decision review; otherwise generative review is mandatory |
 
-`modelstrategy=auto` selects supervised when contract options are given, when resuming a supervised run, or for complex goals with a verification requirement and no conflicting option; see [automatic strategy selection]({{ "/advanced#automatic-strategy-selection" | relative_url }}).
+`modelstrategy=auto` selects supervised when contract options are given, when resuming a supervised run, or for complex goals with a verification requirement and no conflicting option; see [automatic strategy selection]({{ "/advanced/models/#automatic-strategy-selection" | relative_url }}).
 
 Explicit `contractfile` wins over plan imports and discovery. An imported contract is checked like an explicit file; an ordinary imported plan becomes source material for main preparation. Otherwise automatic discovery is considered only with `reusecontract=true`. An explicit validated contract can be reused without enabling discovery. Edited or user-authored supported contracts require preparation/review and are never reported as validated hits.
 
@@ -147,4 +149,4 @@ mini-a useskills=true skillsautosearch=false \
 
 Authoring does not execute the contract. Declared capabilities do not grant access to files or tools.
 
-See [Configuration]({{ '/configuration' | relative_url }}), [model strategies]({{ '/advanced#model-strategy-modes' | relative_url }}), and [evaluation suites]({{ '/advanced#evaluation-suites' | relative_url }}).
+See [Configuration]({{ '/configuration' | relative_url }}), [model strategies]({{ '/advanced/models/#model-strategy-modes' | relative_url }}), and [evaluation suites]({{ '/advanced/reliability/#evaluation-suites' | relative_url }}).

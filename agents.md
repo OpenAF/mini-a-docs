@@ -2,6 +2,8 @@
 layout: page
 title: Agent Files
 permalink: /agents/
+section: Reference
+section_url: /reference/
 ---
 
 Agent files let you package an entire mini-a configuration — model, capabilities, tools, rules, knowledge, and persona — into a single **portable markdown file**. Instead of passing dozens of flags on every run, you write a `.agent.md` file once and reuse it across sessions, projects, and teammates.

@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<div class="docs-shell">
+  {% include sidebar.html %}
+  <main id="main-content" class="docs-main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      {% if page.section %}<span aria-hidden="true">/</span><a href="{{ page.section_url | relative_url }}">{{ page.section }}</a>{% endif %}
+      <span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
+    </nav>
+    <article>
+      <header class="article-header">
+        {% if page.level %}<p class="eyebrow">{{ page.level }}</p>{% endif %}
+        <h1>{{ page.title }}</h1>
+        {% if page.description %}<p class="article-description">{{ page.description }}</p>{% endif %}
+      </header>
+      {% unless page.toc == false %}<details class="page-toc" open><summary>On this page</summary><div id="page-toc-links"></div><noscript><p>Use the section headings below to explore this page.</p></noscript></details>{% endunless %}
+      <div class="post-content">{{ content }}</div>
+    </article>
+    {% if page.previous or page.next %}
+    <nav class="learning-nav" aria-label="Learning path">
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>Previous</small>{{ page.previous.title }}</a>{% endif %}
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>Next</small>{{ page.next.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
+</div>

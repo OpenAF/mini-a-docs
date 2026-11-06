@@ -2,6 +2,8 @@
 layout: page
 title: Examples
 permalink: /examples/
+section: Guides
+section_url: /guides/
 ---
 
 This page provides practical, copy-pasteable examples of mini-a in action. All examples assume you have mini-a installed and a model configured (see [Getting Started]({{ '/getting-started' | relative_url }})).
@@ -35,7 +37,7 @@ mini-a useutils=true goal='Create a summary of the project structure'
 Analyze a CSV file using the `@` file inclusion syntax:
 
 ```bash
-mini-a useutils=true goal='@data.csv Analyze this CSV and give me the top 5 entries by revenue'
+mini-a useutils=true knowledge=data.csv goal='Analyze this CSV and give me the top 5 entries by revenue'
 ```
 
 Convert between data formats:
@@ -49,13 +51,13 @@ mini-a useutils=true goal='Convert the JSON file config.json to YAML format'
 Proofread a document:
 
 ```bash
-mini-a useutils=true goal='@report.md Proofread this document and list any grammar issues'
+mini-a useutils=true knowledge=report.md goal='Proofread this document and list any grammar issues'
 ```
 
 Draft a reply to an email:
 
 ```bash
-mini-a useutils=true goal='@email.txt Write a professional reply to this email'
+mini-a useutils=true knowledge=email.txt goal='Write a professional reply to this email'
 ```
 
 ---
@@ -97,7 +99,7 @@ mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mc
 ```
 
 <div id="player-s12" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s12-mcp-proxy.cast' | relative_url }}", document.getElementById('player-s12'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s12-mcp-proxy.cast' | relative_url }}", document.getElementById('player-s12'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 ---
 
@@ -177,7 +179,7 @@ mini-a showthinking=true goal='Explain how the current build pipeline works'
 `showthinking=true` is useful for debugging prompt behavior, but it is not compatible with `usestream=true`.
 
 <div id="player-s13" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
-<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s13-doc-gen-before-after.cast' | relative_url }}", document.getElementById('player-s13'), { cols: 127, rows: 24, autoPlay: true, loop: true, fit: 'width' });</script>
+<script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s13-doc-gen-before-after.cast' | relative_url }}", document.getElementById('player-s13'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
 ---
 
@@ -266,7 +268,7 @@ jobs:
 You can also route validation to a different model than the main execution model:
 
 - Set `OAF_VAL_MODEL` in the environment to use a dedicated validation model for all deep-research runs.
-- Or set `vmodel` directly in the job parameters when you want the override to be local to that specific pipeline step.
+- Or set `modelval` directly in the job parameters when you want the override to be local to that specific pipeline step.
 
 You can reuse the same structure for other automation tasks shown in upstream examples:
 
@@ -279,7 +281,7 @@ Two newer upstream examples are useful as starting points:
 - **Email report (`email-report.yaml`)**: generate a compact markdown report with mini-a, save it locally, then send it through SMTP as the email body.
 - **Specialized agent template (`agent-template.yaml`)**: bootstrap a reusable domain-specific mini-a agent by filling in `youare`, `knowledge`, `goal`, `rules`, and output settings.
 
-If you prefer OpenAF JavaScript style, you can still call `$mini_a(...)` directly inside `exec`, but `jobsInclude + (mini-a)` keeps YAML jobs concise and consistent.
+For OpenAF JavaScript, use the `MiniA` constructor and `start()` method described in [Embedding mini-a]({{ "/guides/automation/#javascript-api" | relative_url }}). The `jobsInclude + (mini-a)` form keeps YAML jobs concise.
 
 ---
 

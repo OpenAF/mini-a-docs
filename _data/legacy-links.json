@@ -1,0 +1,1580 @@
+{
+  "features": [
+    {
+      "id": "multi-model-support",
+      "title": "Multi-Model Support",
+      "url": "/guides/models/#multi-model-support",
+      "level": 2
+    },
+    {
+      "id": "dual-model-cost-optimization",
+      "title": "Dual-Model Cost Optimization",
+      "url": "/advanced/models/#dual-model-cost-optimization",
+      "level": 2
+    },
+    {
+      "id": "estimated-savings",
+      "title": "Estimated Savings",
+      "url": "/advanced/models/#estimated-savings",
+      "level": 3
+    },
+    {
+      "id": "automatic-performance-optimizations",
+      "title": "Automatic Performance Optimizations",
+      "url": "/advanced/context/#automatic-performance-optimizations",
+      "level": 2
+    },
+    {
+      "id": "key-parameters",
+      "title": "Key Parameters",
+      "url": "/advanced/context/#key-parameters",
+      "level": 3
+    },
+    {
+      "id": "mcp-integration",
+      "title": "MCP Integration",
+      "url": "/guides/tools/#mcp-integration",
+      "level": 2
+    },
+    {
+      "id": "stdio-vs-http-mode",
+      "title": "STDIO vs HTTP Mode",
+      "url": "/guides/tools/#stdio-vs-http-mode",
+      "level": 3
+    },
+    {
+      "id": "mcp-proxy-and-programmatic-tool-calling",
+      "title": "MCP Proxy and Programmatic Tool Calling",
+      "url": "/guides/tools/#mcp-proxy-and-programmatic-tool-calling",
+      "level": 3
+    },
+    {
+      "id": "flexible-tool-system",
+      "title": "Flexible Tool System",
+      "url": "/guides/tools/#flexible-tool-system",
+      "level": 2
+    },
+    {
+      "id": "1-shell-commands",
+      "title": "1. Shell Commands",
+      "url": "/guides/tools/#1-shell-commands",
+      "level": 3
+    },
+    {
+      "id": "2-built-in-utilities",
+      "title": "2. Built-in Utilities",
+      "url": "/guides/tools/#2-built-in-utilities",
+      "level": 3
+    },
+    {
+      "id": "reading-documents-and-images",
+      "title": "Reading documents and images",
+      "url": "/guides/tools/#reading-documents-and-images",
+      "level": 4
+    },
+    {
+      "id": "3-mcp-tools",
+      "title": "3. MCP Tools",
+      "url": "/guides/tools/#3-mcp-tools",
+      "level": 3
+    },
+    {
+      "id": "tool-configuration-summary",
+      "title": "Tool Configuration Summary",
+      "url": "/guides/tools/#tool-configuration-summary",
+      "level": 3
+    },
+    {
+      "id": "multiple-interfaces",
+      "title": "Multiple Interfaces",
+      "url": "/guides/interfaces/#multiple-interfaces",
+      "level": 2
+    },
+    {
+      "id": "console-interactive-repl",
+      "title": "Console (Interactive REPL)",
+      "url": "/guides/interfaces/#console-interactive-repl",
+      "level": 3
+    },
+    {
+      "id": "web-ui",
+      "title": "Web UI",
+      "url": "/guides/interfaces/#web-ui",
+      "level": 3
+    },
+    {
+      "id": "advanced-console-and-attachments",
+      "title": "Advanced console and attachments",
+      "url": "/guides/interfaces/#advanced-console-and-attachments",
+      "level": 4
+    },
+    {
+      "id": "library-javascript-api",
+      "title": "Library (JavaScript API)",
+      "url": "/guides/interfaces/#library-javascript-api",
+      "level": 3
+    },
+    {
+      "id": "worker-api",
+      "title": "Worker API",
+      "url": "/guides/interfaces/#worker-api",
+      "level": 3
+    },
+    {
+      "id": "streaming-debugging-and-safety",
+      "title": "Streaming, Debugging, and Safety",
+      "url": "/guides/output/#streaming-debugging-and-safety",
+      "level": 2
+    },
+    {
+      "id": "planning--multi-agent-delegation",
+      "title": "Planning & Multi-Agent Delegation",
+      "url": "/advanced/planning/#planning--multi-agent-delegation",
+      "level": 2
+    },
+    {
+      "id": "planning-styles",
+      "title": "Planning Styles",
+      "url": "/advanced/planning/#planning-styles",
+      "level": 3
+    },
+    {
+      "id": "delegation",
+      "title": "Delegation",
+      "url": "/advanced/planning/#delegation",
+      "level": 3
+    },
+    {
+      "id": "worker-skills-a2a",
+      "title": "Worker Skills (A2A)",
+      "url": "/advanced/planning/#worker-skills-a2a",
+      "level": 3
+    },
+    {
+      "id": "orchestration-pattern",
+      "title": "Orchestration Pattern",
+      "url": "/advanced/planning/#orchestration-pattern",
+      "level": 3
+    },
+    {
+      "id": "live-coordination-between-agents",
+      "title": "Live Coordination Between Agents",
+      "url": "/advanced/planning/#live-coordination-between-agents",
+      "level": 3
+    },
+    {
+      "id": "adaptive-orchestration",
+      "title": "Adaptive Orchestration",
+      "url": "/advanced/planning/#adaptive-orchestration",
+      "level": 3
+    },
+    {
+      "id": "outer-loop-autonomous-coding",
+      "title": "Outer Loop Autonomous Coding",
+      "url": "/advanced/planning/#outer-loop-autonomous-coding",
+      "level": 2
+    },
+    {
+      "id": "session-persistence",
+      "title": "Session Persistence",
+      "url": "/advanced/planning/#session-persistence",
+      "level": 3
+    },
+    {
+      "id": "durable-runs-policies-and-evaluation",
+      "title": "Durable Runs, Policies, and Evaluation",
+      "url": "/advanced/reliability/#durable-runs-policies-and-evaluation",
+      "level": 2
+    },
+    {
+      "id": "working-memory",
+      "title": "Working Memory",
+      "url": "/guides/memory/#working-memory",
+      "level": 2
+    },
+    {
+      "id": "core-mechanics-compaction--deduplication",
+      "title": "Core Mechanics: Compaction & Deduplication",
+      "url": "/guides/memory/#core-mechanics-compaction--deduplication",
+      "level": 3
+    },
+    {
+      "id": "scope--persistence",
+      "title": "Scope & Persistence",
+      "url": "/guides/memory/#scope--persistence",
+      "level": 3
+    },
+    {
+      "id": "openaf-channel-definitions",
+      "title": "OpenAF Channel Definitions",
+      "url": "/guides/memory/#openaf-channel-definitions",
+      "level": 4
+    },
+    {
+      "id": "scope-routing-memoryscope",
+      "title": "Scope Routing (memoryscope)",
+      "url": "/guides/memory/#scope-routing-memoryscope",
+      "level": 4
+    },
+    {
+      "id": "convenience-presets",
+      "title": "Convenience Presets",
+      "url": "/guides/memory/#convenience-presets",
+      "level": 3
+    },
+    {
+      "id": "1-developer-workspace-preset-memoryusertrue",
+      "title": "1. Developer Workspace Preset (memoryuser=true)",
+      "url": "/guides/memory/#1-developer-workspace-preset-memoryusertrue",
+      "level": 4
+    },
+    {
+      "id": "2-isolated-local-preset-memoryusersessiontrue",
+      "title": "2. Isolated Local Preset (memoryusersession=true)",
+      "url": "/guides/memory/#2-isolated-local-preset-memoryusersessiontrue",
+      "level": 4
+    },
+    {
+      "id": "context-injection--dynamic-search",
+      "title": "Context Injection & Dynamic Search",
+      "url": "/guides/memory/#context-injection--dynamic-search",
+      "level": 3
+    },
+    {
+      "id": "full-context-mode-memoryinjectfull",
+      "title": "Full Context Mode (memoryinject=full)",
+      "url": "/guides/memory/#full-context-mode-memoryinjectfull",
+      "level": 4
+    },
+    {
+      "id": "dynamic-search-mode-memoryinjectsummary",
+      "title": "Dynamic Search Mode (memoryinject=summary)",
+      "url": "/guides/memory/#dynamic-search-mode-memoryinjectsummary",
+      "level": 4
+    },
+    {
+      "id": "relevant-durable-memory-memoryinjectrelevant---default-when-enabled",
+      "title": "Relevant Durable Memory (memoryinject=relevant - Default when enabled)",
+      "url": "/guides/memory/#relevant-durable-memory-memoryinjectrelevant---default-when-enabled",
+      "level": 4
+    },
+    {
+      "id": "deliberate-durable-memory",
+      "title": "Deliberate durable memory",
+      "url": "/guides/memory/#deliberate-durable-memory",
+      "level": 3
+    },
+    {
+      "id": "end-of-run-reflection",
+      "title": "End-of-run reflection",
+      "url": "/guides/memory/#end-of-run-reflection",
+      "level": 3
+    },
+    {
+      "id": "interactive-memory-manager-tui-memorymantrue",
+      "title": "Interactive Memory Manager TUI (memoryman=true)",
+      "url": "/guides/memory/#interactive-memory-manager-tui-memorymantrue",
+      "level": 3
+    },
+    {
+      "id": "tui-features",
+      "title": "TUI Features:",
+      "url": "/guides/memory/#tui-features",
+      "level": 4
+    },
+    {
+      "id": "programmatic-embedding-api",
+      "title": "Programmatic Embedding API",
+      "url": "/guides/memory/#programmatic-embedding-api",
+      "level": 3
+    },
+    {
+      "id": "wiki-knowledge-base",
+      "title": "Wiki Knowledge Base",
+      "url": "/guides/wiki/#wiki-knowledge-base",
+      "level": 2
+    },
+    {
+      "id": "quickstart-hydrate-sleep-and-query-a-wiki",
+      "title": "Quickstart: hydrate, sleep and query a wiki",
+      "url": "/guides/wiki/#quickstart-hydrate-sleep-and-query-a-wiki",
+      "level": 3
+    },
+    {
+      "id": "before-you-start",
+      "title": "Before you start",
+      "url": "/guides/wiki/#before-you-start",
+      "level": 4
+    },
+    {
+      "id": "step-1--hydrate",
+      "title": "Step 1 — Hydrate",
+      "url": "/guides/wiki/#step-1--hydrate",
+      "level": 4
+    },
+    {
+      "id": "step-2--sleep-dream",
+      "title": "Step 2 — Sleep (dream)",
+      "url": "/guides/wiki/#step-2--sleep-dream",
+      "level": 4
+    },
+    {
+      "id": "step-3--query",
+      "title": "Step 3 — Query",
+      "url": "/guides/wiki/#step-3--query",
+      "level": 4
+    },
+    {
+      "id": "keep-it-fresh",
+      "title": "Keep it fresh",
+      "url": "/guides/wiki/#keep-it-fresh",
+      "level": 4
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "url": "/guides/wiki/#troubleshooting",
+      "level": 4
+    },
+    {
+      "id": "wiki-ingestion",
+      "title": "Wiki ingestion",
+      "url": "/guides/wiki/#wiki-ingestion",
+      "level": 3
+    },
+    {
+      "id": "wiki-console-commands",
+      "title": "Wiki Console Commands",
+      "url": "/guides/wiki/#wiki-console-commands",
+      "level": 3
+    },
+    {
+      "id": "choosing-between-wiki-and-memory",
+      "title": "Choosing Between Wiki and Memory",
+      "url": "/guides/wiki/#choosing-between-wiki-and-memory",
+      "level": 3
+    },
+    {
+      "id": "cross-wiki-graph-hints",
+      "title": "Cross-wiki graph hints",
+      "url": "/guides/wiki/#cross-wiki-graph-hints",
+      "level": 3
+    },
+    {
+      "id": "wiki-absorption-and-maintenance",
+      "title": "Wiki absorption and maintenance",
+      "url": "/guides/wiki/#wiki-absorption-and-maintenance",
+      "level": 3
+    },
+    {
+      "id": "wiki-operations-manager",
+      "title": "Wiki operations manager",
+      "url": "/guides/wiki/#wiki-operations-manager",
+      "level": 3
+    },
+    {
+      "id": "wiki-retrieval-v2-and-bounded-retrieval",
+      "title": "Wiki retrieval v2 and bounded retrieval",
+      "url": "/guides/wiki/#wiki-retrieval-v2-and-bounded-retrieval",
+      "level": 3
+    },
+    {
+      "id": "published-analysis-and-source-reads",
+      "title": "Published analysis and source reads",
+      "url": "/guides/wiki/#published-analysis-and-source-reads",
+      "level": 4
+    },
+    {
+      "id": "dreams-sleep-pass",
+      "title": "Dreams (Sleep Pass)",
+      "url": "/advanced/wiki-maintenance/#dreams-sleep-pass",
+      "level": 2
+    },
+    {
+      "id": "automatic-wiki-maintenance",
+      "title": "Automatic wiki maintenance",
+      "url": "/advanced/wiki-maintenance/#automatic-wiki-maintenance",
+      "level": 3
+    },
+    {
+      "id": "wiki-dreaming-and-reorganization",
+      "title": "Wiki dreaming and reorganization",
+      "url": "/advanced/wiki-maintenance/#wiki-dreaming-and-reorganization",
+      "level": 3
+    },
+    {
+      "id": "adaptive-tool-routing",
+      "title": "Adaptive Tool Routing",
+      "url": "/advanced/routing/#adaptive-tool-routing",
+      "level": 2
+    },
+    {
+      "id": "controlling-which-routes-are-used",
+      "title": "Controlling which routes are used",
+      "url": "/advanced/routing/#controlling-which-routes-are-used",
+      "level": 3
+    },
+    {
+      "id": "agent-files-and-plugins",
+      "title": "Agent Files and Plugins",
+      "url": "/guides/customize/#agent-files-and-plugins",
+      "level": 2
+    },
+    {
+      "id": "chatbot-mode",
+      "title": "Chatbot Mode",
+      "url": "/guides/console/#chatbot-mode",
+      "level": 2
+    },
+    {
+      "id": "custom-slash-commands-skills-and-hooks",
+      "title": "Custom Slash Commands, Skills, and Hooks",
+      "url": "/guides/skills/#custom-slash-commands-skills-and-hooks",
+      "level": 2
+    },
+    {
+      "id": "custom-slash-commands",
+      "title": "Custom Slash Commands",
+      "url": "/guides/skills/#custom-slash-commands",
+      "level": 3
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "url": "/guides/skills/#skills",
+      "level": 3
+    },
+    {
+      "id": "yaml-skill-format",
+      "title": "YAML Skill Format",
+      "url": "/guides/skills/#yaml-skill-format",
+      "level": 4
+    },
+    {
+      "id": "hooks",
+      "title": "Hooks",
+      "url": "/guides/skills/#hooks",
+      "level": 3
+    },
+    {
+      "id": "non-interactive-template-execution",
+      "title": "Non-interactive Template Execution",
+      "url": "/guides/skills/#non-interactive-template-execution",
+      "level": 3
+    },
+    {
+      "id": "docker-support",
+      "title": "Docker Support",
+      "url": "/guides/docker/#docker-support",
+      "level": 2
+    },
+    {
+      "id": "docker-compose-example",
+      "title": "Docker Compose Example",
+      "url": "/guides/docker/#docker-compose-example",
+      "level": 3
+    },
+    {
+      "id": "security-features",
+      "title": "Security Features",
+      "url": "/guides/safety/#security-features",
+      "level": 2
+    },
+    {
+      "id": "streaming-responses",
+      "title": "Streaming Responses",
+      "url": "/guides/output/#streaming-responses",
+      "level": 2
+    },
+    {
+      "id": "conversation-management",
+      "title": "Conversation Management",
+      "url": "/guides/console/#conversation-management",
+      "level": 2
+    },
+    {
+      "id": "conversation-history-persistence",
+      "title": "Conversation History Persistence",
+      "url": "/guides/console/#conversation-history-persistence",
+      "level": 2
+    },
+    {
+      "id": "metrics--usage-tracking",
+      "title": "Metrics & Usage Tracking",
+      "url": "/guides/output/#metrics--usage-tracking",
+      "level": 2
+    },
+    {
+      "id": "visual-outputs",
+      "title": "Visual Outputs",
+      "url": "/guides/output/#visual-outputs",
+      "level": 2
+    },
+    {
+      "id": "real-time-progress-messages-showmessage",
+      "title": "Real-Time Progress Messages (showMessage)",
+      "url": "/guides/output/#real-time-progress-messages-showmessage",
+      "level": 2
+    },
+    {
+      "id": "prompt-safety-and-untrusted-data-handling",
+      "title": "Prompt Safety and Untrusted Data Handling",
+      "url": "/guides/safety/#prompt-safety-and-untrusted-data-handling",
+      "level": 2
+    },
+    {
+      "id": "conversation-carryover-context",
+      "title": "Conversation Carryover Context",
+      "url": "/guides/console/#conversation-carryover-context",
+      "level": 2
+    },
+    {
+      "id": "agent-config-overrides",
+      "title": "Agent Config Overrides",
+      "url": "/guides/customize/#agent-config-overrides",
+      "level": 2
+    }
+  ],
+  "advanced": [
+    {
+      "id": "dual-model-setup",
+      "title": "Dual-Model Setup",
+      "url": "/advanced/models/#dual-model-setup",
+      "level": 2
+    },
+    {
+      "id": "when-each-model-is-used",
+      "title": "When each model is used",
+      "url": "/advanced/models/#when-each-model-is-used",
+      "level": 3
+    },
+    {
+      "id": "benefits",
+      "title": "Benefits",
+      "url": "/advanced/models/#benefits",
+      "level": 3
+    },
+    {
+      "id": "model-strategy-modes",
+      "title": "Model Strategy Modes",
+      "url": "/advanced/models/#model-strategy-modes",
+      "level": 3
+    },
+    {
+      "id": "automatic-strategy-selection",
+      "title": "Automatic strategy selection",
+      "url": "/advanced/models/#automatic-strategy-selection",
+      "level": 3
+    },
+    {
+      "id": "decision-assisted-selection-and-verdict-gates",
+      "title": "Decision-assisted selection and verdict gates",
+      "url": "/advanced/models/#decision-assisted-selection-and-verdict-gates",
+      "level": 3
+    },
+    {
+      "id": "direct-decisions-with-decide",
+      "title": "Direct decisions with /decide",
+      "url": "/advanced/models/#direct-decisions-with-decide",
+      "level": 3
+    },
+    {
+      "id": "low-cost-tool-calling-usetoolslc",
+      "title": "Low-Cost Tool Calling (usetoolslc)",
+      "url": "/advanced/models/#low-cost-tool-calling-usetoolslc",
+      "level": 3
+    },
+    {
+      "id": "low-cost-json-recovery-lcjsonretries-lcreplytool",
+      "title": "Low-Cost JSON Recovery (lcjsonretries, lcreplytool)",
+      "url": "/advanced/models/#low-cost-json-recovery-lcjsonretries-lcreplytool",
+      "level": 3
+    },
+    {
+      "id": "system-prompt-profiles-promptprofile",
+      "title": "System Prompt Profiles (promptprofile)",
+      "url": "/advanced/models/#system-prompt-profiles-promptprofile",
+      "level": 3
+    },
+    {
+      "id": "mcp-advanced",
+      "title": "MCP Advanced",
+      "url": "/advanced/mcp/#mcp-advanced",
+      "level": 2
+    },
+    {
+      "id": "proxy-mode",
+      "title": "Proxy Mode",
+      "url": "/advanced/mcp/#proxy-mode",
+      "level": 3
+    },
+    {
+      "id": "custom-mcp-servers",
+      "title": "Custom MCP Servers",
+      "url": "/advanced/mcp/#custom-mcp-servers",
+      "level": 3
+    },
+    {
+      "id": "remote-http-mcps",
+      "title": "Remote HTTP MCPs",
+      "url": "/advanced/mcp/#remote-http-mcps",
+      "level": 3
+    },
+    {
+      "id": "dynamic-mcps",
+      "title": "Dynamic MCPs",
+      "url": "/advanced/mcp/#dynamic-mcps",
+      "level": 3
+    },
+    {
+      "id": "session-preparation-and-lazy-loading",
+      "title": "Session preparation and lazy loading",
+      "url": "/advanced/mcp/#session-preparation-and-lazy-loading",
+      "level": 3
+    },
+    {
+      "id": "republishing-mcps-with-mcp-pass-gateway-pattern",
+      "title": "Republishing MCPs with mcp-pass (gateway pattern)",
+      "url": "/advanced/mcp/#republishing-mcps-with-mcp-pass-gateway-pattern",
+      "level": 3
+    },
+    {
+      "id": "toon-tool-results",
+      "title": "TOON tool results",
+      "url": "/advanced/mcp/#toon-tool-results",
+      "level": 3
+    },
+    {
+      "id": "custom-commands-skills-hooks",
+      "title": "Custom Commands, Skills, Hooks",
+      "url": "/guides/skills/#custom-commands-skills-hooks",
+      "level": 2
+    },
+    {
+      "id": "overriding-the-config-home-homedir",
+      "title": "Overriding the Config Home (homedir)",
+      "url": "/guides/skills/#overriding-the-config-home-homedir",
+      "level": 4
+    },
+    {
+      "id": "slash-command-templates",
+      "title": "Slash Command Templates",
+      "url": "/guides/skills/#slash-command-templates",
+      "level": 3
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "url": "/guides/skills/#advanced-skills",
+      "level": 3
+    },
+    {
+      "id": "hooks",
+      "title": "Hooks",
+      "url": "/guides/skills/#advanced-hooks",
+      "level": 3
+    },
+    {
+      "id": "performance-tuning",
+      "title": "Performance Tuning",
+      "url": "/advanced/context/#performance-tuning",
+      "level": 2
+    },
+    {
+      "id": "context-management",
+      "title": "Context Management",
+      "url": "/advanced/context/#context-management",
+      "level": 3
+    },
+    {
+      "id": "token-optimization",
+      "title": "Token Optimization",
+      "url": "/advanced/context/#token-optimization",
+      "level": 3
+    },
+    {
+      "id": "manual-context-control",
+      "title": "Manual Context Control",
+      "url": "/advanced/context/#manual-context-control",
+      "level": 3
+    },
+    {
+      "id": "response-length",
+      "title": "Response Length",
+      "url": "/advanced/context/#response-length",
+      "level": 3
+    },
+    {
+      "id": "advanced-shell",
+      "title": "Advanced Shell",
+      "url": "/guides/safety/#advanced-shell",
+      "level": 2
+    },
+    {
+      "id": "command-allowlists",
+      "title": "Command Allowlists",
+      "url": "/guides/safety/#command-allowlists",
+      "level": 3
+    },
+    {
+      "id": "command-ban-lists",
+      "title": "Command Ban Lists",
+      "url": "/guides/safety/#command-ban-lists",
+      "level": 3
+    },
+    {
+      "id": "decision-based-shell-guard",
+      "title": "Decision-based shell guard",
+      "url": "/guides/safety/#decision-based-shell-guard",
+      "level": 3
+    },
+    {
+      "id": "docker-isolation",
+      "title": "Docker Isolation",
+      "url": "/guides/safety/#docker-isolation",
+      "level": 3
+    },
+    {
+      "id": "read-only-mode",
+      "title": "Read-Only Mode",
+      "url": "/guides/safety/#read-only-mode",
+      "level": 3
+    },
+    {
+      "id": "built-in-file-access-boundaries",
+      "title": "Built-in file-access boundaries",
+      "url": "/guides/safety/#built-in-file-access-boundaries",
+      "level": 3
+    },
+    {
+      "id": "os-sandboxing",
+      "title": "OS Sandboxing",
+      "url": "/guides/safety/#os-sandboxing",
+      "level": 3
+    },
+    {
+      "id": "built-in-presets",
+      "title": "Built-in presets",
+      "url": "/guides/safety/#built-in-presets",
+      "level": 4
+    },
+    {
+      "id": "macos-sandbox-exec",
+      "title": "macOS (sandbox-exec)",
+      "url": "/guides/safety/#macos-sandbox-exec",
+      "level": 4
+    },
+    {
+      "id": "linux-bubblewrap",
+      "title": "Linux (bubblewrap)",
+      "url": "/guides/safety/#linux-bubblewrap",
+      "level": 4
+    },
+    {
+      "id": "windows-best-effort-powershell",
+      "title": "Windows (best-effort PowerShell)",
+      "url": "/guides/safety/#windows-best-effort-powershell",
+      "level": 4
+    },
+    {
+      "id": "macos-sequoia-container-cli",
+      "title": "macOS Sequoia (container CLI)",
+      "url": "/guides/safety/#macos-sequoia-container-cli",
+      "level": 4
+    },
+    {
+      "id": "docker-and-podman-via-shell",
+      "title": "Docker and Podman via shell=",
+      "url": "/guides/safety/#docker-and-podman-via-shell",
+      "level": 4
+    },
+    {
+      "id": "hook-alternatives-recommended-for-strict-policy",
+      "title": "Hook alternatives (recommended for strict policy)",
+      "url": "/guides/safety/#hook-alternatives-recommended-for-strict-policy",
+      "level": 4
+    },
+    {
+      "id": "library-integration",
+      "title": "Library Integration",
+      "url": "/guides/automation/#library-integration",
+      "level": 2
+    },
+    {
+      "id": "javascript-api",
+      "title": "JavaScript API",
+      "url": "/guides/automation/#javascript-api",
+      "level": 3
+    },
+    {
+      "id": "ojob-workflow-integration",
+      "title": "oJob Workflow Integration",
+      "url": "/guides/automation/#ojob-workflow-integration",
+      "level": 3
+    },
+    {
+      "id": "planning-workflows",
+      "title": "Planning Workflows",
+      "url": "/advanced/planning/#planning-workflows",
+      "level": 2
+    },
+    {
+      "id": "enabling-planning",
+      "title": "Enabling Planning",
+      "url": "/advanced/planning/#enabling-planning",
+      "level": 3
+    },
+    {
+      "id": "plan-styles",
+      "title": "Plan Styles",
+      "url": "/advanced/planning/#plan-styles",
+      "level": 3
+    },
+    {
+      "id": "saving-plans",
+      "title": "Saving Plans",
+      "url": "/advanced/planning/#saving-plans",
+      "level": 3
+    },
+    {
+      "id": "chain-of-thought-reasoning",
+      "title": "Chain-of-Thought Reasoning",
+      "url": "/advanced/planning/#chain-of-thought-reasoning",
+      "level": 3
+    },
+    {
+      "id": "custom-tools",
+      "title": "Custom Tools",
+      "url": "/guides/automation/#custom-tools",
+      "level": 2
+    },
+    {
+      "id": "javascript-tool-definition",
+      "title": "JavaScript Tool Definition",
+      "url": "/guides/automation/#javascript-tool-definition",
+      "level": 3
+    },
+    {
+      "id": "delegation",
+      "title": "Delegation",
+      "url": "/advanced/delegation/#delegation",
+      "level": 2
+    },
+    {
+      "id": "local-child-agents",
+      "title": "Local Child Agents",
+      "url": "/advanced/delegation/#local-child-agents",
+      "level": 3
+    },
+    {
+      "id": "starting-a-worker",
+      "title": "Starting a Worker",
+      "url": "/advanced/delegation/#starting-a-worker",
+      "level": 3
+    },
+    {
+      "id": "dynamic-worker-registration",
+      "title": "Dynamic Worker Registration",
+      "url": "/advanced/delegation/#dynamic-worker-registration",
+      "level": 3
+    },
+    {
+      "id": "remote-workers",
+      "title": "Remote Workers",
+      "url": "/advanced/delegation/#remote-workers",
+      "level": 3
+    },
+    {
+      "id": "concurrency-control",
+      "title": "Concurrency Control",
+      "url": "/advanced/delegation/#concurrency-control",
+      "level": 3
+    },
+    {
+      "id": "forked-sub-agents",
+      "title": "Forked Sub-agents",
+      "url": "/advanced/delegation/#forked-sub-agents",
+      "level": 3
+    },
+    {
+      "id": "automatic-inheritance-forkpolicy",
+      "title": "Automatic inheritance (forkpolicy)",
+      "url": "/advanced/delegation/#automatic-inheritance-forkpolicy",
+      "level": 4
+    },
+    {
+      "id": "explicit-forks",
+      "title": "Explicit forks",
+      "url": "/advanced/delegation/#explicit-forks",
+      "level": 4
+    },
+    {
+      "id": "auto-delegation-noisy-tools",
+      "title": "Auto-delegation (Noisy Tools)",
+      "url": "/advanced/delegation/#auto-delegation-noisy-tools",
+      "level": 3
+    },
+    {
+      "id": "pre-specified-startup-scouts",
+      "title": "Pre-specified Startup Scouts",
+      "url": "/advanced/delegation/#pre-specified-startup-scouts",
+      "level": 3
+    },
+    {
+      "id": "console-commands",
+      "title": "Console Commands",
+      "url": "/advanced/delegation/#console-commands",
+      "level": 3
+    },
+    {
+      "id": "timeouts-and-retries",
+      "title": "Timeouts and retries",
+      "url": "/advanced/delegation/#timeouts-and-retries",
+      "level": 3
+    },
+    {
+      "id": "inter-agent-communication",
+      "title": "Inter-Agent Communication",
+      "url": "/advanced/delegation/#inter-agent-communication",
+      "level": 2
+    },
+    {
+      "id": "profiles-and-grants",
+      "title": "Profiles and grants",
+      "url": "/advanced/delegation/#profiles-and-grants",
+      "level": 3
+    },
+    {
+      "id": "example-relay-an-early-finding",
+      "title": "Example: relay an early finding",
+      "url": "/advanced/delegation/#example-relay-an-early-finding",
+      "level": 3
+    },
+    {
+      "id": "tools-and-shared-state",
+      "title": "Tools and shared state",
+      "url": "/advanced/delegation/#tools-and-shared-state",
+      "level": 3
+    },
+    {
+      "id": "remote-workers-1",
+      "title": "Remote workers",
+      "url": "/advanced/delegation/#remote-workers-1",
+      "level": 3
+    },
+    {
+      "id": "bounds-and-observability",
+      "title": "Bounds and observability",
+      "url": "/advanced/delegation/#bounds-and-observability",
+      "level": 3
+    },
+    {
+      "id": "history-vm-and-context-virtualization",
+      "title": "History VM and Context Virtualization",
+      "url": "/advanced/context/#history-vm-and-context-virtualization",
+      "level": 2
+    },
+    {
+      "id": "phase-1-historyvm",
+      "title": "Phase 1: historyvm",
+      "url": "/advanced/context/#phase-1-historyvm",
+      "level": 3
+    },
+    {
+      "id": "phase-2-contextvirtualization",
+      "title": "Phase 2: contextvirtualization",
+      "url": "/advanced/context/#phase-2-contextvirtualization",
+      "level": 3
+    },
+    {
+      "id": "context-budget-recovery",
+      "title": "Context-budget recovery",
+      "url": "/advanced/context/#context-budget-recovery",
+      "level": 3
+    },
+    {
+      "id": "web-history-in-s3",
+      "title": "Web history in S3",
+      "url": "/advanced/context/#web-history-in-s3",
+      "level": 3
+    },
+    {
+      "id": "durable-runs-and-traces",
+      "title": "Durable Runs and Traces",
+      "url": "/advanced/reliability/#durable-runs-and-traces",
+      "level": 2
+    },
+    {
+      "id": "capability-selection-and-policies",
+      "title": "Capability Selection and Policies",
+      "url": "/advanced/reliability/#capability-selection-and-policies",
+      "level": 2
+    },
+    {
+      "id": "capability-selection",
+      "title": "Capability selection",
+      "url": "/advanced/reliability/#capability-selection",
+      "level": 3
+    },
+    {
+      "id": "centralized-policy",
+      "title": "Centralized policy",
+      "url": "/advanced/reliability/#centralized-policy",
+      "level": 3
+    },
+    {
+      "id": "adaptive-orchestration",
+      "title": "Adaptive Orchestration",
+      "url": "/advanced/planning/#advanced-adaptive-orchestration",
+      "level": 2
+    },
+    {
+      "id": "progress-guard-and-recovery",
+      "title": "Progress guard and recovery",
+      "url": "/advanced/planning/#progress-guard-and-recovery",
+      "level": 3
+    },
+    {
+      "id": "task-contracts-and-dependencies",
+      "title": "Task contracts and dependencies",
+      "url": "/advanced/planning/#task-contracts-and-dependencies",
+      "level": 3
+    },
+    {
+      "id": "run-budgets-and-acceptance",
+      "title": "Run budgets and acceptance",
+      "url": "/advanced/planning/#run-budgets-and-acceptance",
+      "level": 3
+    },
+    {
+      "id": "evaluation-suites",
+      "title": "Evaluation Suites",
+      "url": "/advanced/reliability/#evaluation-suites",
+      "level": 2
+    },
+    {
+      "id": "skill-evaluation-and-decision-judging",
+      "title": "Skill evaluation and decision judging",
+      "url": "/advanced/reliability/#skill-evaluation-and-decision-judging",
+      "level": 3
+    },
+    {
+      "id": "evals-as-ojob-tests",
+      "title": "Evals as oJob tests",
+      "url": "/advanced/reliability/#evals-as-ojob-tests",
+      "level": 3
+    },
+    {
+      "id": "dreams-sleep-pass",
+      "title": "Dreams (Sleep Pass)",
+      "url": "/advanced/wiki-maintenance/#advanced-dreams-sleep-pass",
+      "level": 2
+    },
+    {
+      "id": "when-to-run-a-dream-pass",
+      "title": "When to run a dream pass",
+      "url": "/advanced/wiki-maintenance/#when-to-run-a-dream-pass",
+      "level": 3
+    },
+    {
+      "id": "dream-pass-modes",
+      "title": "Dream pass modes",
+      "url": "/advanced/wiki-maintenance/#dream-pass-modes",
+      "level": 3
+    },
+    {
+      "id": "parameters",
+      "title": "Parameters",
+      "url": "/advanced/wiki-maintenance/#parameters",
+      "level": 3
+    },
+    {
+      "id": "automatic-wiki-maintenance",
+      "title": "Automatic wiki maintenance",
+      "url": "/advanced/wiki-maintenance/#advanced-automatic-wiki-maintenance",
+      "level": 3
+    },
+    {
+      "id": "memory-dream-internals",
+      "title": "Memory dream internals",
+      "url": "/advanced/wiki-maintenance/#memory-dream-internals",
+      "level": 3
+    },
+    {
+      "id": "source-folders-and-topic-organization",
+      "title": "Source folders and topic organization",
+      "url": "/advanced/wiki-maintenance/#source-folders-and-topic-organization",
+      "level": 3
+    },
+    {
+      "id": "wiki-dream-internals",
+      "title": "Wiki dream internals",
+      "url": "/advanced/wiki-maintenance/#wiki-dream-internals",
+      "level": 3
+    },
+    {
+      "id": "standalone-usage-mini-a-dreamtrue",
+      "title": "Standalone usage (mini-a dream=true)",
+      "url": "/advanced/wiki-maintenance/#standalone-usage-mini-a-dreamtrue",
+      "level": 3
+    },
+    {
+      "id": "console-command-dream",
+      "title": "Console command (/dream)",
+      "url": "/advanced/wiki-maintenance/#console-command-dream",
+      "level": 3
+    },
+    {
+      "id": "combining-with-regular-sessions",
+      "title": "Combining with regular sessions",
+      "url": "/advanced/wiki-maintenance/#combining-with-regular-sessions",
+      "level": 3
+    },
+    {
+      "id": "programmatic-api",
+      "title": "Programmatic API",
+      "url": "/advanced/wiki-maintenance/#programmatic-api",
+      "level": 3
+    },
+    {
+      "id": "model-manager",
+      "title": "Model Manager",
+      "url": "/guides/models/#model-manager",
+      "level": 2
+    },
+    {
+      "id": "launch-the-model-manager",
+      "title": "Launch the Model Manager",
+      "url": "/guides/models/#launch-the-model-manager",
+      "level": 3
+    },
+    {
+      "id": "capabilities",
+      "title": "Capabilities",
+      "url": "/guides/models/#capabilities",
+      "level": 3
+    },
+    {
+      "id": "web-interface-advanced",
+      "title": "Web Interface Advanced",
+      "url": "/guides/web/#web-interface-advanced",
+      "level": 2
+    },
+    {
+      "id": "start-advanced",
+      "title": "Start Advanced",
+      "url": "/guides/web/#start-advanced",
+      "level": 3
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication",
+      "url": "/guides/web/#authentication",
+      "level": 3
+    },
+    {
+      "id": "commands-and-operation-panels",
+      "title": "Commands and operation panels",
+      "url": "/guides/web/#commands-and-operation-panels",
+      "level": 3
+    },
+    {
+      "id": "settings-and-structured-data-editor",
+      "title": "Settings and structured data editor",
+      "url": "/guides/web/#settings-and-structured-data-editor",
+      "level": 3
+    },
+    {
+      "id": "full-screen-composer",
+      "title": "Full-screen composer",
+      "url": "/guides/web/#full-screen-composer",
+      "level": 3
+    },
+    {
+      "id": "browser-input-dialogs",
+      "title": "Browser input dialogs",
+      "url": "/guides/web/#browser-input-dialogs",
+      "level": 3
+    },
+    {
+      "id": "prompt-workspace",
+      "title": "Prompt workspace",
+      "url": "/guides/web/#prompt-workspace",
+      "level": 3
+    },
+    {
+      "id": "attachments-in-both-views",
+      "title": "Attachments in both views",
+      "url": "/guides/web/#attachments-in-both-views",
+      "level": 3
+    },
+    {
+      "id": "statistics-debug-and-live-subtasks",
+      "title": "Statistics, debug and live subtasks",
+      "url": "/guides/web/#statistics-debug-and-live-subtasks",
+      "level": 3
+    },
+    {
+      "id": "history-and-workflow-panes",
+      "title": "History and workflow panes",
+      "url": "/guides/web/#history-and-workflow-panes",
+      "level": 3
+    },
+    {
+      "id": "conversations-reconnect-and-storage",
+      "title": "Conversations, reconnect and storage",
+      "url": "/guides/web/#conversations-reconnect-and-storage",
+      "level": 3
+    },
+    {
+      "id": "reverse-proxy-setup",
+      "title": "Reverse Proxy Setup",
+      "url": "/guides/web/#reverse-proxy-setup",
+      "level": 3
+    },
+    {
+      "id": "custom-branding",
+      "title": "Custom Branding",
+      "url": "/guides/web/#custom-branding",
+      "level": 3
+    },
+    {
+      "id": "provider-specific-guides",
+      "title": "Provider-Specific Guides",
+      "url": "/guides/models/#provider-specific-guides",
+      "level": 2
+    },
+    {
+      "id": "aws-bedrock",
+      "title": "AWS Bedrock",
+      "url": "/guides/models/#aws-bedrock",
+      "level": 3
+    },
+    {
+      "id": "github-models",
+      "title": "GitHub Models",
+      "url": "/guides/models/#github-models",
+      "level": 3
+    },
+    {
+      "id": "ollama",
+      "title": "Ollama",
+      "url": "/guides/models/#ollama",
+      "level": 3
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging",
+      "url": "/guides/troubleshooting/#debugging",
+      "level": 2
+    },
+    {
+      "id": "debug-mode",
+      "title": "Debug Mode",
+      "url": "/guides/troubleshooting/#debug-mode",
+      "level": 3
+    },
+    {
+      "id": "full-debug--audit--llm-payloads-to-files",
+      "title": "Full Debug — Audit + LLM Payloads to Files",
+      "url": "/guides/troubleshooting/#full-debug--audit--llm-payloads-to-files",
+      "level": 4
+    },
+    {
+      "id": "lightweight-alternative--debugfile",
+      "title": "Lightweight Alternative — debugfile",
+      "url": "/guides/troubleshooting/#lightweight-alternative--debugfile",
+      "level": 4
+    },
+    {
+      "id": "usage-metrics",
+      "title": "Usage Metrics",
+      "url": "/guides/troubleshooting/#usage-metrics",
+      "level": 3
+    },
+    {
+      "id": "common-debugging-patterns",
+      "title": "Common Debugging Patterns",
+      "url": "/guides/troubleshooting/#common-debugging-patterns",
+      "level": 3
+    },
+    {
+      "id": "wiki-maintenance-utilities",
+      "title": "Wiki maintenance utilities",
+      "url": "/advanced/wiki-maintenance/#wiki-maintenance-utilities",
+      "level": 2
+    },
+    {
+      "id": "guided-operations-manager",
+      "title": "Guided operations manager",
+      "url": "/advanced/wiki-maintenance/#guided-operations-manager",
+      "level": 3
+    },
+    {
+      "id": "wiki-lifecycle-jobs",
+      "title": "Wiki lifecycle jobs",
+      "url": "/advanced/wiki-maintenance/#wiki-lifecycle-jobs",
+      "level": 3
+    },
+    {
+      "id": "compaction-and-offline-diagnostics",
+      "title": "Compaction and offline diagnostics",
+      "url": "/advanced/wiki-maintenance/#compaction-and-offline-diagnostics",
+      "level": 3
+    },
+    {
+      "id": "next-steps",
+      "title": "Next Steps",
+      "url": "/advanced/reliability/#next-steps",
+      "level": 2
+    }
+  ],
+  "configuration": [
+    {
+      "id": "model-configuration",
+      "title": "1. Model Configuration",
+      "url": "/reference/models-and-execution/#model-configuration",
+      "level": 2
+    },
+    {
+      "id": "core-parameters",
+      "title": "2. Core Parameters",
+      "url": "/reference/session/#core-parameters",
+      "level": 2
+    },
+    {
+      "id": "a-durable-runs-policy-and-evaluation",
+      "title": "2a. Durable Runs, Policy, and Evaluation",
+      "url": "/reference/evaluation-and-launchers/#a-durable-runs-policy-and-evaluation",
+      "level": 2
+    },
+    {
+      "id": "mcp-configuration",
+      "title": "3. MCP Configuration",
+      "url": "/reference/tools-and-permissions/#mcp-configuration",
+      "level": 2
+    },
+    {
+      "id": "tool-configuration",
+      "title": "4. Tool Configuration",
+      "url": "/reference/tools-and-permissions/#tool-configuration",
+      "level": 2
+    },
+    {
+      "id": "context-management",
+      "title": "5. Context Management",
+      "url": "/reference/session/#context-management",
+      "level": 2
+    },
+    {
+      "id": "deep-research",
+      "title": "6. Deep Research",
+      "url": "/reference/models-and-execution/#deep-research",
+      "level": 2
+    },
+    {
+      "id": "planning",
+      "title": "7. Planning",
+      "url": "/reference/models-and-execution/#planning",
+      "level": 2
+    },
+    {
+      "id": "a-outer-loop-autonomous-coding",
+      "title": "7a. Outer Loop Autonomous Coding",
+      "url": "/reference/models-and-execution/#a-outer-loop-autonomous-coding",
+      "level": 2
+    },
+    {
+      "id": "shell-access",
+      "title": "8. Shell Access",
+      "url": "/reference/tools-and-permissions/#shell-access",
+      "level": 2
+    },
+    {
+      "id": "shell-sandbox",
+      "title": "Shell Sandbox",
+      "url": "/reference/tools-and-permissions/#shell-sandbox",
+      "level": 3
+    },
+    {
+      "id": "visual--output",
+      "title": "9. Visual & Output",
+      "url": "/reference/output-and-diagnostics/#visual--output",
+      "level": 2
+    },
+    {
+      "id": "delegation",
+      "title": "10. Delegation",
+      "url": "/reference/delegation-and-servers/#delegation",
+      "level": 2
+    },
+    {
+      "id": "a-agent-files",
+      "title": "10a. Agent Files",
+      "url": "/reference/session/#a-agent-files",
+      "level": 2
+    },
+    {
+      "id": "b-conversation-history",
+      "title": "10b. Conversation History",
+      "url": "/reference/session/#b-conversation-history",
+      "level": 2
+    },
+    {
+      "id": "b-working-memory",
+      "title": "10b. Working Memory",
+      "url": "/reference/memory-and-knowledge/#b-working-memory",
+      "level": 2
+    },
+    {
+      "id": "memory-classification-taxonomy",
+      "title": "Memory Classification (Taxonomy)",
+      "url": "/reference/memory-and-knowledge/#memory-classification-taxonomy",
+      "level": 3
+    },
+    {
+      "id": "memory-sections",
+      "title": "Memory Sections",
+      "url": "/reference/memory-and-knowledge/#memory-sections",
+      "level": 3
+    },
+    {
+      "id": "convenience-presets",
+      "title": "Convenience Presets",
+      "url": "/reference/memory-and-knowledge/#convenience-presets",
+      "level": 3
+    },
+    {
+      "id": "durable-memory-and-context-injection",
+      "title": "Durable Memory and Context Injection",
+      "url": "/reference/memory-and-knowledge/#durable-memory-and-context-injection",
+      "level": 3
+    },
+    {
+      "id": "configuration-examples",
+      "title": "Configuration Examples",
+      "url": "/reference/memory-and-knowledge/#configuration-examples",
+      "level": 3
+    },
+    {
+      "id": "c-wiki-knowledge-base",
+      "title": "10c. Wiki Knowledge Base",
+      "url": "/reference/memory-and-knowledge/#c-wiki-knowledge-base",
+      "level": 2
+    },
+    {
+      "id": "wiki-ingestion",
+      "title": "Wiki ingestion",
+      "url": "/reference/memory-and-knowledge/#wiki-ingestion",
+      "level": 3
+    },
+    {
+      "id": "ingestion-model-limits",
+      "title": "Ingestion model limits",
+      "url": "/reference/memory-and-knowledge/#ingestion-model-limits",
+      "level": 3
+    },
+    {
+      "id": "ingestion-formats-and-recovery",
+      "title": "Ingestion formats and recovery",
+      "url": "/reference/memory-and-knowledge/#ingestion-formats-and-recovery",
+      "level": 3
+    },
+    {
+      "id": "wiki-absorption",
+      "title": "Wiki absorption",
+      "url": "/reference/memory-and-knowledge/#wiki-absorption",
+      "level": 3
+    },
+    {
+      "id": "wiki-retrieval-v2",
+      "title": "Wiki retrieval v2",
+      "url": "/reference/memory-and-knowledge/#wiki-retrieval-v2",
+      "level": 3
+    },
+    {
+      "id": "published-analysis-and-source-reads",
+      "title": "Published analysis and source reads",
+      "url": "/reference/memory-and-knowledge/#published-analysis-and-source-reads",
+      "level": 4
+    },
+    {
+      "id": "wiki-knowledge-graph",
+      "title": "Wiki Knowledge Graph",
+      "url": "/reference/memory-and-knowledge/#wiki-knowledge-graph",
+      "level": 3
+    },
+    {
+      "id": "mcp-deployment-storage-and-search-behavior",
+      "title": "MCP deployment, storage, and search behavior",
+      "url": "/reference/memory-and-knowledge/#mcp-deployment-storage-and-search-behavior",
+      "level": 3
+    },
+    {
+      "id": "c-1-dreams-sleep-pass",
+      "title": "10c-1. Dreams (Sleep Pass)",
+      "url": "/reference/memory-and-knowledge/#c-1-dreams-sleep-pass",
+      "level": 2
+    },
+    {
+      "id": "c-2-virtual-skill-library",
+      "title": "10c-2. Virtual Skill Library",
+      "url": "/reference/tools-and-permissions/#c-2-virtual-skill-library",
+      "level": 2
+    },
+    {
+      "id": "d-adaptive-routing",
+      "title": "10d. Adaptive Routing",
+      "url": "/reference/tools-and-permissions/#d-adaptive-routing",
+      "level": 2
+    },
+    {
+      "id": "web-interface",
+      "title": "11. Web Interface",
+      "url": "/reference/delegation-and-servers/#web-interface",
+      "level": 2
+    },
+    {
+      "id": "knowledge--persona",
+      "title": "12. Knowledge & Persona",
+      "url": "/reference/session/#knowledge--persona",
+      "level": 2
+    },
+    {
+      "id": "rate-limiting",
+      "title": "13. Rate Limiting",
+      "url": "/reference/models-and-execution/#rate-limiting",
+      "level": 2
+    },
+    {
+      "id": "docker-environment-variables",
+      "title": "14. Docker Environment Variables",
+      "url": "/reference/environment/#docker-environment-variables",
+      "level": 2
+    },
+    {
+      "id": "console-commands-reference",
+      "title": "15. Console Commands Reference",
+      "url": "/reference/commands/#console-commands-reference",
+      "level": 2
+    },
+    {
+      "id": "mode-presets",
+      "title": "16. Mode Presets",
+      "url": "/reference/modes/#mode-presets",
+      "level": 2
+    },
+    {
+      "id": "channels",
+      "title": "Channels",
+      "url": "/reference/output-and-diagnostics/#channels",
+      "level": 2
+    },
+    {
+      "id": "advanced-topics",
+      "title": "Advanced Topics",
+      "url": "/reference/evaluation-and-launchers/#advanced-topics",
+      "level": 2
+    }
+  ]
+}

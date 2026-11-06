@@ -1,0 +1,13 @@
+<aside class="docs-sidebar">
+  <details class="section-menu" open>
+    <summary>Explore the docs</summary>
+    <nav aria-label="Documentation">
+      {% for group in site.data.navigation %}
+      <section>
+        <h2>{{ group.title }}</h2>
+        <ul>{% for item in group.items %}<li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}</ul>
+      </section>
+      {% endfor %}
+    </nav>
+  </details>
+</aside>

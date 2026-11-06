@@ -9,10 +9,12 @@
   function showCopiedState(button) {
     button.innerHTML = ICON_CHECK;
     button.classList.add("is-copied");
+    button.setAttribute("aria-label", "Code copied");
 
     window.setTimeout(function () {
       button.innerHTML = ICON_COPY;
       button.classList.remove("is-copied");
+      button.setAttribute("aria-label", "Copy code to clipboard");
     }, 1600);
   }
 
@@ -33,14 +35,24 @@
 
     button.addEventListener("click", function () {
       var text = code.innerText.replace(/\n$/, "");
+      function selectForCopy() {
+        var selection = window.getSelection();
+        var range = document.createRange();
+        range.selectNodeContents(code);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.setAttribute("aria-label", "Code selected. Press Control or Command C to copy.");
+        button.title = "Code selected. Press Control or Command C to copy.";
+      }
 
       if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        selectForCopy();
         return;
       }
 
       navigator.clipboard.writeText(text).then(function () {
         showCopiedState(button);
-      });
+      }).catch(selectForCopy);
     });
 
     block.appendChild(button);
@@ -48,8 +60,10 @@
 
   function initCodeCopyButtons() {
     document
-      .querySelectorAll(".highlighter-rouge, pre.highlight")
-      .forEach(addCopyButton);
+      .querySelectorAll("pre")
+      .forEach(function (pre) {
+        addCopyButton(pre.closest(".highlighter-rouge") || pre);
+      });
   }
 
   if (document.readyState === "loading") {

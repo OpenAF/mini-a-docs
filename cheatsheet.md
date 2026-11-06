@@ -2,6 +2,8 @@
 layout: page
 title: Cheatsheet
 permalink: /cheatsheet/
+section: Reference
+section_url: /reference/
 ---
 
 Quick reference for mini-a. Bookmark this page.
@@ -65,9 +67,9 @@ mini-a wikidream=true wikiroot=./mywiki
 mini-a wikiquery=true wikiroot=./mywiki onport=8888
 ```
 
-See the [wiki quickstart]({{ '/features#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}).
+See the [wiki quickstart]({{ '/guides/wiki/#quickstart-hydrate-sleep-and-query-a-wiki' | relative_url }}).
 
-See [Advanced web, attachments and local history]({{ '/advanced#web-interface-advanced' | relative_url }}).
+See [Advanced web, attachments and local history]({{ '/guides/web/#web-interface-advanced' | relative_url }}).
 
 ## Console Commands
 
@@ -134,11 +136,9 @@ See [Advanced web, attachments and local history]({{ '/advanced#web-interface-ad
 | `maxcontext` | `0` | Max context tokens; `0` leaves proactive compaction off (set e.g. `50000` for long sessions) |
 | `maxcontent` | - | Alias for `maxcontext` |
 | `contextguard` | `false` | Context and tool-output guardrails when `maxcontext` is unset |
-| `maxtokens` | - | Max output tokens |
 | `deepresearch` | `false` | Enable iterative research/validation cycles |
 | `validationgoal` | - | Quality criteria for deep research |
 | `valgoal` | - | Alias for `validationgoal` |
-| `vmodel` | - | Optional dedicated validation model used in deep-research scoring |
 | `modelval` | - | Runtime override for the validation model (`OAF_VAL_MODEL` format) |
 | `maxcycles` | `3` | Max deep research cycles |
 | `validationthreshold` | `PASS` | Validation verdict/score required to stop |
@@ -198,7 +198,6 @@ See [Advanced web, attachments and local history]({{ '/advanced#web-interface-ad
 | `mcpprogcallbatchmax` | `10` | Max tool calls accepted per bridge batch request |
 | `maxpromptchars` | `120000` | Max accepted prompt size for incoming web prompts |
 | `lccontextlimit` | `0` | Escalate to main model when low-cost model context gets too large |
-| `deescalate` | `3` | Successful steps before returning from main model to low-cost model |
 | `modellock` | `auto` | Select model tier for normal steps: `main`, `lc`, or `auto` (recovery can still use the main model) |
 | `lcjsonretries` | `1` | Extra same-step low-cost retries on invalid reply JSON before main-model fallback (`0` disables) |
 | `lcreplytool` | `false` | Capture-only `submit_reply` MCP tool for LC recovery (OpenAI-compatible and Ollama adapters) |
@@ -340,13 +339,13 @@ mini-a useskills=true skillsautosearch=false \
   goal='Use $local:mini-a-runtime-diagnostics to inspect the available runtime.'
 
 # Preview source-folder mappings; requires a configured writable wiki to apply
-mini-a ingest=true ingestsource=./docs ingestlayout=source ingestdryrun=true
+ojob mini-a-ingest.yaml ingestsource=./docs ingestlayout=source ingestdryrun=true
 
 # From the Mini-A checkout; calls the configured providers
 mini-a eval=true evalfile=evals/skills.yaml evalout=/tmp/skills-eval.json
 ```
 
-See [Supervised Execution]({{ '/supervised' | relative_url }}) and [decision integration]({{ '/advanced#decision-assisted-selection-and-verdict-gates' | relative_url }}).
+See [Supervised Execution]({{ '/supervised' | relative_url }}) and [decision integration]({{ '/advanced/models/#decision-assisted-selection-and-verdict-gates' | relative_url }}).
 
 ```bash
 # Durable, resumable run with a redacted JSONL trace
@@ -394,8 +393,8 @@ Supported frontmatter keys: `name`, `description`, `model`, `capabilities`, `too
 ## File Inclusion
 
 ```bash
-mini-a useutils=true goal='@file.txt Summarize this file'
-mini-a useutils=true goal='@data.csv Analyze it'
+mini-a useutils=true knowledge=file.txt goal='Summarize this file'
+mini-a useutils=true knowledge=data.csv goal='Analyze it'
 ```
 
 ## Custom Commands, Skills, Hooks
@@ -453,7 +452,7 @@ mini-a mode=mypreset goal='your goal here'
 export OAF_MODEL="(type: openai, model: gpt-5-mini, key: '...')"
 export OAF_LC_MODEL="(type: openai, model: gpt-5-nano, key: '...')"
 export OAF_VAL_MODEL="(type: openai, model: gpt-5-mini, key: '...')"
-# Saves 50-70% on token costs
+# Compare per-model usage with /stats; savings vary by task
 ```
 
 ```bash
