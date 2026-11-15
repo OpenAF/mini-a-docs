@@ -222,3 +222,7 @@ Forward `x-mini-a-token` and the stream query string unchanged. `/stream` sends 
 {: #custom-branding }
 
 The shipped Simple and Advanced interfaces share the site's light/dark theme. Custom logos or wording require editing the frontend assets; there is no documented runtime branding parameter.
+
+## More browser workflows
+
+The Advanced **Plugins** screen can inspect, acquire, create, convert and manage [plugins]({{ '/agent-plugins/#manage-installed-plugins' | relative_url }}). Responses have [chart controls and optional artifact downloads]({{ '/guides/output/#visual-output-skill-and-browser-controls' | relative_url }}). Applications can opt into [iframe context and an initial goal handoff]({{ '/guides/automation/#embed-a-browser-conversation' | relative_url }}). For local knowledge-base editing outside chat, use [Wiki Studio]({{ '/guides/wiki-studio/' | relative_url }}).

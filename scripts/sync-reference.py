@@ -26,6 +26,8 @@ def slug(text):
 def inventory(source):
     # Evaluate only the literal registries, in the same way as Mini-A's own
     # parameterCoverage.cjs. Never execute the session or load a model.
+    session_path = "js/session/mini-a-session.js" if (source / "js/session/mini-a-session.js").exists() else "mini-a-session.js"
+    core_path = "js/core/mini-a.js" if (source / "js/core/mini-a.js").exists() else "mini-a.js"
     js = r'''
 const fs = require('fs'), vm = require('vm');
 const s = fs.readFileSync(process.argv[1], 'utf8');
@@ -41,9 +43,9 @@ console.log(JSON.stringify({
 }));
 '''
     registries = json.loads(subprocess.check_output(
-        ["node", "-e", js, str(source / "mini-a-session.js")], text=True))
-    session = (source / "mini-a-session.js").read_text()
-    core = (source / "mini-a.js").read_text()
+        ["node", "-e", js, str(source / session_path)], text=True))
+    session = (source / session_path).read_text()
+    core = (source / core_path).read_text()
     runtime_defaults = {}
     for line_no, line in enumerate(core.splitlines(), 1):
         m = re.search(r'\{ name: "([\w-]+)", type: "(\w+)", default: (.+?) \}', line)
@@ -106,7 +108,7 @@ console.log(JSON.stringify({
         line = prose.get("line")
         source_file = "USAGE.md"
         if not line:
-            source_file = "mini-a-session.js"
+            source_file = session_path
             line = next((i for i, t in enumerate(session.splitlines(), 1) if re.match(r'\s*"?' + re.escape(name) + r'"?\s*:', t)), 1)
         alias = re.search(r"[Aa]lias for\s+`?([\w-]+)", description)
         rows.append({"name": name, "category": category, "group": slug(category), "subgroup": subgroup,
@@ -134,22 +136,24 @@ console.log(JSON.stringify({
                               "description": doc["help"].get("text", ""), "options": doc["help"].get("expects", [])})
     mcps = [str(p.relative_to(source)) for p in sorted((source / "mcps").glob("mcp-*.yaml"))]
     env = {}
-    for path in sorted(source.glob("mini-a*")):
+    environment_paths = set(source.glob("mini-a*")) | set((source / "js").rglob("*.js"))
+    for path in sorted(environment_paths):
         if path.suffix not in [".js", ".yaml"]:
             continue
         for i, line in enumerate(path.read_text().splitlines(), 1):
             for name in re.findall(r'getEnv\(["\x27]([A-Z][A-Z0-9_]+)["\x27]\)', line):
-                env.setdefault(name, {"source": path.name, "line": i})
+                env.setdefault(name, {"source": str(path.relative_to(source)), "line": i})
             for name in re.findall(r'["\x27](OAF_[A-Z0-9_]+)["\x27]', line):
-                env.setdefault(name, {"source": path.name, "line": i})
-    inputs = ["mini-a-session.js", "mini-a.js", "USAGE.md", "mini-a-modes.yaml",
+                env.setdefault(name, {"source": str(path.relative_to(source)), "line": i})
+    inputs = [session_path, core_path, "USAGE.md", "mini-a-modes.yaml",
               "tests/fixtures/parameterCoverage.json"] + HELP_FILES
     inputs += [str(p.relative_to(source)) for p in sorted((source / "utils").glob("*.yaml"))]
     inputs += [str(p.relative_to(source)) for p in sorted(source.glob('mini-a*.js')) if p.name not in inputs]
+    inputs += [str(p.relative_to(source)) for p in sorted((source / "js").rglob("*.js")) if str(p.relative_to(source)) not in inputs]
     inputs += mcps
     features = json.loads((ROOT / '_data/features.json').read_text())
     inputs += sorted({entry['path'] for feature in features for entry in feature['sources']} - set(inputs))
-    return {"parameters": rows, "commands": commands, "modes": modes, "utilities": utilities,
+    return {"runtime_source": core_path, "parameters": rows, "commands": commands, "modes": modes, "utilities": utilities,
             "mcps": mcps, "environment": env, "excluded": exclusions,
             "source_hashes": {p: hashlib.sha256((source / p).read_bytes()).hexdigest() for p in inputs}}
 

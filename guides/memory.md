@@ -251,3 +251,18 @@ var markedCount = agent._globalMemoryManager.sweepStale(30);
 ```
 
 See [Configuration → Working Memory]({{ '/reference/memory-and-knowledge/#b-working-memory' | relative_url }}) for the full parameter reference.
+
+## Optional embeddings
+
+Set `OAF_EMBED_MODEL` to an independent embedding configuration to add hybrid retrieval to **already enabled** history and skill discovery. This requires an OpenAF runtime supporting `$gpt(chatConfig, embeddingConfig)`; unsupported runtimes retain lexical search.
+
+```sh
+export OAF_EMBED_MODEL='(type: ollama, model: embeddinggemma-2)'
+mini-a usehistory=true historyvm=true useskills=true
+```
+
+Embeddings do not enable history or skills. History remains scoped to the active conversation branch and is recalled when requested. Use `historyembeddings=off` or `skillsembeddings=off` to disable an integration; history search `mode=exact` retains prior matching behavior. Explicit skill requests are unchanged.
+
+`embeddingmaxcalls=9` bounds each search to eight missing content vectors plus a query vector. Cold searches report partial semantic coverage and progressively fill the cache. Failures preserve lexical results; three consecutive failures trigger a 60-second cooldown. Text eligible for embedding is sent to the configured provider. Vectors are cached at `<conversation>.historyvm/embeddings.db` and `~/.mini-a/cache/skill-embeddings.db`; stop Mini-A before deleting caches to rebuild them.
+
+`/stats`, JSON exports and Advanced Statistics report calls, cache hits, failures, time and provider-reported usage separately from generative tokens. Missing usage is shown as unavailable. Wiki embeddings remain an evaluation facility and are **not enabled in ordinary wiki ingestion/search**; configuring this model does not switch wiki retrieval to vectors.

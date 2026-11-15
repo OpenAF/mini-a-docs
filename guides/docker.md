@@ -48,3 +48,35 @@ services:
 ```
 
 Docker containers provide a natural sandbox for shell execution — you can enable `useshell=true` inside the container without exposing your host system.
+
+## Serve wikis and skills
+
+Run separate MCP services when several clients share read-only knowledge. Use `mcps/mcp-wiki.yaml` for wiki mounts and `mcps/mcp-skills.yaml` for a skill library. Build retrieval indexes and graphs on a writable host **before** mounting them read-only; readers cannot repair missing artifacts. Stop readers during rebuilds and restart afterward so cached generations are released.
+
+A minimal single-library service, with a prebuilt wiki at `/srv/wikis/skills`:
+
+```yaml
+services:
+  skills:
+    image: openaf/ojobrt:edge-t8
+    command:
+      - onport=12347
+      - wikibackend=fs
+      - wikiroot=/wikis/skills
+      - wikiretrievalv2=true
+    ports:
+      - "127.0.0.1:12347:12347"
+    volumes:
+      - /srv/wikis/skills:/wikis/skills:ro
+    environment:
+      OPACKS: mini-a,Lucene,oJob-common
+      OJOB: /openaf/mini-a/mcps/mcp-skills.yaml
+      OJOB_MCP_MODERN: "true"
+      OJOB_MCP_AUTH_TOKEN: ${SKILLS_MCP_TOKEN:?Set SKILLS_MCP_TOKEN}
+```
+
+Set the token in your environment or a private `.env` file. Connect a host MCP client to `http://localhost:12347/mcp` using bearer authentication; another Compose service uses `http://skills:12347/mcp`. For untrusted clients select the bounded `mcp-skills-safe.yaml` or `mcp-wiki-safe.yaml` descriptor.
+
+For several wikis, configure `wikimounts` and omit `wikiroot` to expose a generated catalog. `context` lists the mounts; `wiki` narrows selection. `usewikigraph`, `wikigraphmounts` and `wikigraphcross` can provide bounded cross-wiki hints without writing mounts. Use `toolPrefix` where clients already have generic search/read tools. Keep build-time lexical settings aligned with serving configuration.
+
+The [full container guide](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/WIKI-CONTAINERS.md) covers multiple mounts, graphs, skill libraries and a client container. For agents that execute delegated work, follow [worker registration]({{ '/advanced/delegation/#register-workers-step-by-step' | relative_url }}) and set an advertised `workerurl` reachable by the main.

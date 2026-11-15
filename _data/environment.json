@@ -70,5 +70,21 @@
   {
     "name": "OAF_DECIDE_MODEL",
     "description": "Optional structured decision model. Use `modeldec=` to override it for a run."
+  },
+  {
+    "name": "OAF_EMBED_MODEL",
+    "description": "Independent embedding-provider configuration for enabled history/skill retrieval. Does not enable those features or ordinary wiki vector retrieval."
+  },
+  {
+    "name": "STUDIO_TOKEN",
+    "description": "Trusted stable Wiki Studio bearer token, at least 32 high-entropy characters. Omit to generate a process-scoped token."
+  },
+  {
+    "name": "MINIA_ARTIFACT_WORKER_TOKEN",
+    "description": "Shared private artifact-worker authentication secret, at least 32 characters; required when using isolated Web artifact generation."
+  },
+  {
+    "name": "MINIA_ARTIFACT_LIBS",
+    "description": "Trusted validator library paths inside the immutable /openaf artifact-worker runtime."
   }
 ]

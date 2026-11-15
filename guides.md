@@ -31,6 +31,7 @@ You do not need every feature to get useful work done. Start with one model and 
 <div class="doc-card"><h2><a href="{{ '/guides/docker/' | relative_url }}">Run with Docker</a></h2><p>Use a container for a first run or a persistent Web setup.</p></div>
 <div class="doc-card"><h2><a href="{{ '/guides/output/' | relative_url }}">Save, stream, and inspect results</a></h2><p>Choose output formats, visualizations, and usage diagnostics.</p></div>
 <div class="doc-card"><h2><a href="{{ '/guides/troubleshooting/' | relative_url }}">Troubleshoot a run</a></h2><p>Find the failing layer before changing models or adding permissions.</p></div>
+<div class="doc-card"><h2><a href="{{ '/guides/wiki-studio/' | relative_url }}">Manage wikis in Wiki Studio</a></h2><p>Browse, edit, import and maintain local wikis without starting a chat.</p></div>
 </div>
 
 ## More examples

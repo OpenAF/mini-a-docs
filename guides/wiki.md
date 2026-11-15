@@ -324,3 +324,7 @@ Read-only V2 readers default to `wikiretrievalconfig='(readPolicy: auto)'`: each
 Control pages (`AGENTS.md`, `index.md`, `log.md`, including section-local copies) stay excluded from passage search. Explicit open/navigate/read/grep uses bounded source reads with section/range selection, mount routing and revision-checked continuations. Ordinary content pages still need valid V2 serving bindings; corrupt artifacts remain errors. Published outline, frontmatter metadata, title and description are checked against the source page. `page-metadata-binding-failure` reports the page and differing field names without exposing metadata values; repair with an explicit writable rebuild rather than a read-time migration.
 
 Use `nativeScore` for engine relevance and `rankScore` for final ranking when supplied. The compatibility `score` varies by result path and is not a probability; scan fallback has no native lexical relevance.
+
+## Manage knowledge in a browser
+
+Use [Wiki Studio]({{ '/guides/wiki-studio/' | relative_url }}) for a separate local workspace with page editing, source previews, graph builds, background jobs and recovery snapshots. Browsing, raw editing and structural graphs need no model. The [graph and folder maintenance guide]({{ '/advanced/wiki-maintenance/#graph-builds' | relative_url }}) covers the shared engine operations.

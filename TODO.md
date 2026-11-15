@@ -96,3 +96,11 @@ Captured from the real sibling Advanced console in Chrome at its existing viewpo
 - [ ] Renew Simple chat and Advanced overview/settings/history screenshots from main `c4470ab`.
 
 The actual pinned-main Web interface was started with temporary history/settings and a deterministic loopback provider. Simple chat returned the public release checklist and Advanced opened successfully. In-app image capture returned blank frames, including full-page capture. Native capture was blocked because the Mac was locked; an unlock was requested. No blank or fabricated replacements were added. The October S25–S30 examples are retained with their original provenance. They now appear in `guides/web.md`; terminal demonstrations moved with their topic guides and no longer autoplay.
+
+## November 15, 2026 — Wiki Studio captures
+
+- Added `s28-wiki-studio-pages.png` and `s29-wiki-studio-import.png` to the new Wiki Studio guide.
+- Real Google Chrome window captures from a clean archive of main `70431e30f09c98a7a79b6549f7f0750d33a8b194`, with original PNG bytes retained. Later docs inventory uses `21bd5bb9d46f63e27597671c9f82a23b56c6456a`; that commit does not change Studio UI files.
+- Demo listener: loopback port 18890; state and public illustrative handbook under `/private/tmp/mini-a-docs-demo`. Model slots were unset; no personal wiki or conversation was used. Token entered through the sign-in form and excluded from captures.
+- Pages capture verifies explorer/reading preview; Import capture shows the empty guided upload form. No import completion, model quality, graph rendering or remote deployment is claimed.
+- Historical screenshots remain unchanged; these captures add the new standalone application.

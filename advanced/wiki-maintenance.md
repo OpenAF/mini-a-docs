@@ -417,3 +417,61 @@ ojob utils/wikiGraph.yaml dir=/path/to/wiki output=/tmp/atlas.html title="Team w
 ```
 
 The exporter uses an existing `.mini-a-wiki-graph/graph.json` or scans Markdown links without creating indexes; it needs no model or server. `utils/indexStats.yaml` also accepts V2 serving-only roots and reports pointers, parser/schema versions, contracts, artifact sizes, lineage and persisted telemetry. These are offline snapshots: a present manifest does not prove integrity or compatibility, and missing telemetry does not mean zero queries.
+
+## Graph builds
+
+Wiki Manager, Studio, `/graph build`, MCP `graph_build` and `utils/wikiOps.yaml operation=graph.build` share one build contract. Ordinary builds do not edit Markdown.
+
+| Choice | Effect |
+| --- | --- |
+| `extraction=structural` | Default; links and structure, no model calls |
+| `extraction=semantic modelHelp=off` | Deterministic section-level concept discovery, no model calls |
+| `extraction=semantic modelHelp=auto` | Bounded model-assisted relationships grounded in source quotes |
+| `strategy=incremental` | Default; changed/missing work, reusing valid section evidence |
+| `strategy=full` | Reconstruct structure while retaining valid enrichment |
+| `strategy=resume` | Continue unfinished semantic work; rejects stale options |
+| `retryFailed=true` | Retry deferred semantic sections while preserving successes |
+| `force=true` | Ignore successful semantic checkpoints and reset failures |
+
+```sh
+# Build deterministic semantics without a model.
+ojob utils/wikiOps.yaml operation=graph.build wikiroot=/path/to/wiki \
+  usewikigraph=true wikiaccess=rw confirm=true \
+  params='{"extraction":"semantic","modelHelp":"off"}'
+
+# Resume enrichment with a bounded per-run budget.
+ojob utils/wikiOps.yaml operation=graph.build wikiroot=/path/to/wiki \
+  usewikigraph=true wikiaccess=rw confirm=true \
+  params='{"extraction":"semantic","modelHelp":"auto","strategy":"resume","maxCalls":25}'
+```
+
+Built-in budgets are 100 calls, 200,000 estimated total tokens and 10 minutes. `preset=small` uses 20 / 40,000 / 2; `large` uses 500 / 1,000,000 / 30. There is no unlimited mode. Explicit run options override saved wiki defaults, then built-ins. Save preferences with `graph.defaults` or the manager; strategy, force and retries are per-run actions. Legacy `semantic=true` maps to semantic extraction with automatic help; explicit extraction/help wins.
+
+Automatic help tries LC, then main; optional Decide classification shares the budget and does not establish evidence. Progress includes completed, cached, pending and failed sections, calls and estimated tokens. Completed sections are checkpointed. After two failed cycles with unchanged inputs, sections are deferred: a `retry-required` build needs explicit `retryFailed=true`, rather than another ordinary resume. Cancellation preserves completed work and stops further scheduling; in-flight calls use provider timeouts. See the [full build contract](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/GRAPH-BUILDS.md).
+
+### Fully rebuild graph and index
+
+For a complete reconstruction from existing Markdown, choose **Fully rebuild graph and index** in Wiki Manager → **Indexes & storage**, or use:
+
+```sh
+ojob utils/wikiDream.yaml wikiroot=/path/to/wiki \
+  dreamwikimode=rebuild mode=none semantic=false compact=false
+```
+
+This is an expensive, explicit operation for a writable filesystem wiki. Stop external readers/writers first. The wrapper takes a pre-dream backup, republishes the full index, then reconstructs the graph without changing source pages. `dryrun=true` previews it. Repeat to resume; an interrupted index phase restarts, and changed content invalidates an index checkpoint. `semantic=true` permits model enrichment under graph budgets; it defaults off here.
+
+## Folder transactions and recovery
+
+Wiki Manager's **Browse & organize** supports marked page/folder moves and deletes, page renaming and new folders. Multi-item selections use one previewed, snapshotted transaction. **Move/rename folder** and **Delete folder** cover the entire tree, including attachments and empty directories. These require a local writable primary wiki; mounts, symlinks, root operations and existing destinations are rejected.
+
+```sh
+ojob utils/wikiOps.yaml operation=wiki.folderPreview wikiroot=/path/to/wiki \
+  params='{"from":"guides","to":"archive/guides"}'
+ojob utils/wikiOps.yaml operation=wiki.folderMove wikiroot=/path/to/wiki \
+  wikiaccess=rw confirm=true \
+  params='{"from":"guides","to":"archive/guides","expectedRevision":"<preview revision>"}'
+```
+
+The destination parent must exist. Moves update links, relative attachment references and ingestion ownership; no overwrite or merge occurs. For deletion, omit `to` in the preview and use `wiki.folderDelete` with its revision and `confirmation` equal to the source path. Marked selection deletion instead requires `delete N items`. Re-preview after a revision conflict.
+
+Failed/interrupted folder work keeps `.mini-a-wiki-folders/pending.json` and blocks writers. Stop other readers and choose **Restore pending folder snapshot**, entering the exact recovery ID. `wiki.folderRestore` is the noninteractive equivalent. This restores the entire wiki, including attachments, ownership and indexes; reopen afterward. Verified snapshots live beside the wiki under `<wikiroot>.mini-a-folder-recovery/<recovery-id>` and remain after success or rollback. Retain unresolved journals and snapshots.

@@ -211,3 +211,9 @@ Materializing a remote skill into a portable local `SKILL.md` or Agent Plugin, s
 - [Agent Plugins]({{ '/agent-plugins' | relative_url }}) for portable skill and MCP bundles
 - [MCP Catalog → mcp-skills]({{ '/mcp-catalog#mcp-skills' | relative_url }})
 - [Configuration → Virtual Skill Library]({{ '/reference/tools-and-permissions/#c-2-virtual-skill-library' | relative_url }})
+
+## Bundled skills and semantic discovery
+
+With both `useskills=true` and `useskillswiki=true`, automatic selection prefers an eligible bundled Mini-A skill over wiki candidates of the exact same name. Activity reports the collision and local winner. Custom local/plugin behavior and differently named wiki candidates are unchanged. Explicit `$wiki:path.md` still loads that source; `$name` remains ambiguous when both sources match.
+
+Optional `OAF_EMBED_MODEL` improves candidate discovery within enabled skill sources, subject to the existing selection, permission and context budgets. It does not enable skills automatically. `skillsembeddings=off` keeps lexical discovery; failures retain lexical results. See [embedding limits and caches]({{ '/guides/memory/#optional-embeddings' | relative_url }}) and [container serving]({{ '/guides/docker/#serve-wikis-and-skills' | relative_url }}).

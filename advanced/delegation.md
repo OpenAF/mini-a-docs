@@ -379,3 +379,39 @@ The `limits` keys default to the ceilings below, and configurations may lower th
 | `stateEntries` | 128, including deletion tombstones |
 
 Nothing is evicted silently: small limits return `too_large` or `full`. Communication receipt does not reset task activity, and communication-only tool success does not reset the no-progress budget. `getMetrics().communication` and `metricsch` snapshots report accepted operations, rejections by reason, deliveries, conflicts, bytes, queue depth, and estimated context tokens. `auditch` receives `comms` events with identities, message IDs, and byte counts but no payloads. Explicit full model or debug traces can still contain messages, because they are part of model context. Communication is not an automatic quality or speed gain: compare identical isolated and communicating runs with [evaluation suites]({{ '/advanced/reliability/#evaluation-suites' | relative_url }}) before enabling it broadly.
+
+## Deliverable repair and result acceptance
+
+For automatic read-only or explicitly idempotent tasks, `delegationmaxrepairs=2` permits targeted repairs of incomplete deliverables. This is separate from `delegationmaxretries`, which bounds execution attempts. Repairs use the main model unless a model lock applies; potentially mutating work is not automatically replayed as a repair.
+
+A child's `status=completed` means it returned. Check its additive `outcome` and `acceptance` (`pending`, `accepted`, `rejected`) before treating it as successful. Dependent tasks require accepted results. Artifact fingerprints are checked before dependent execution and final acceptance; changed evidence requires a fresh check.
+
+## Register workers step by step
+
+Each worker needs its own model configuration and the permissions/tools for its role. Start with a static worker list before adding dynamic registration:
+
+```sh
+# Worker terminal (model configured in its environment)
+mini-a workermode=true onport=8081 apitoken=TASK_TOKEN \
+  workername=calc-worker workerspecialties=math
+
+# Main terminal (its own model configured)
+mini-a usedelegation=true usetools=true apitoken=TASK_TOKEN \
+  workers=http://localhost:8081 \
+  goal="Delegate to the remote worker: calculate 17 times 23."
+```
+
+For registration, keep the main session running with `workerreg=12345 workerregtoken=REGISTRATION_TOKEN`. Start the worker with the same task token and:
+
+```sh
+mini-a workermode=true onport=8081 apitoken=TASK_TOKEN \
+  workername=calc-worker workerspecialties=math \
+  workerregurl=http://main-host:12345 workerregtoken=REGISTRATION_TOKEN \
+  workerreginterval=30000 workerurl=http://worker-host:8081
+```
+
+These tokens are placeholders; supply real credentials securely. The main's `apitoken` authenticates task calls to the worker. The separate `workerregtoken` authenticates worker heartbeats to the main. Matching registration credentials do not imply task credentials match.
+
+`workerurl` is the **base URL the main must reach**, advertised in registration and the agent card. Its default uses the worker's own host address and `onport`, which can be unreachable outside a container. Use a Compose service name, published host port, or per-worker Kubernetes address as appropriate; do not advertise `localhost` to a main in another container. Each advertised address must identify the same worker throughout task polling.
+
+Inspect `/.well-known/agent.json` and `/healthz`, then the registration server's authenticated `/worker-list`. Confirm logs actually route to the worker: a main answering locally does not prove remote delegation. Keep `workerevictionttl` around two to three heartbeat intervals. Clean shutdown deregisters; missed heartbeats evict dynamic entries, while static entries remain. See the [process, Docker Compose and Kubernetes walkthrough](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/WORKERS-QUICKSTART.md) for complete deployments.

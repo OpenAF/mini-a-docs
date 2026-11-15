@@ -19,7 +19,7 @@
     </dl>
     {{ option.description | markdownify }}
     <a class="source-link" href="https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/{{ option.source }}#L{{ option.line }}">Source definition</a>
-    {% if option.runtime_default_line %} · <a class="source-link" href="https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/mini-a.js#L{{ option.runtime_default_line }}">Runtime default</a>{% endif %}
+    {% if option.runtime_default_line %} · <a class="source-link" href="https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/{{ site.data.reference.runtime_source | default: "mini-a.js" }}#L{{ option.runtime_default_line }}">Runtime default</a>{% endif %}
   </section>
   {% endfor %}
 </section>

@@ -11,6 +11,20 @@ toc: false
 
 ## Recent Updates
 
+### November 15, 2026 — Wiki Studio, graph builds, plugins and browser integrations
+
+Synchronized from pinned `c4470ab` through locally recorded Mini-A main `21bd5bb`. Uncommitted sibling changes are excluded.
+
+- **[Wiki Studio]({{ '/guides/wiki-studio/' | relative_url }}):** standalone local browser workspace for pages, source previews/imports, index/graph search, background activity, snapshots and recovery. Model-free browsing/editing and collapsed Advanced tuning keep the first workflow small.
+- **[Graphs and folders]({{ '/advanced/wiki-maintenance/#graph-builds' | relative_url }}):** structural/semantic builds with budgets, saved defaults, incremental evidence, resume and explicit failed-section retry; full graph/index rebuild and transactional folder operations include recovery.
+- **[Plugin management]({{ '/agent-plugins/#manage-installed-plugins' | relative_url }}):** inspect, create, convert/export and explicitly enable installations; acquire public packages at fixed revisions without executing downloads.
+- **[Optional embeddings]({{ '/guides/memory/#optional-embeddings' | relative_url }}):** hybrid enabled-history/skill retrieval with persistent caches, bounded calls, usage reporting and lexical fallback. Ordinary wiki search remains lexical/graph-based.
+- **[Visual output and artifacts]({{ '/guides/output/#visual-output-skill-and-browser-controls' | relative_url }}):** focused bundled authoring references, richer console charts, browser chart actions and an opt-in isolated Linux download worker.
+- **[Embedding]({{ '/guides/automation/#embed-a-browser-conversation' | relative_url }}):** allowlisted iframe context and same-origin initial goal handoff. **[MCP]({{ '/advanced/mcp/#caching-and-dispatch-safety' | relative_url }}):** explicit cache declarations, mutation invalidation, safe retry boundaries and generic remote OAuth2 guidance.
+- **[Container serving]({{ "/guides/docker/#serve-wikis-and-skills" | relative_url }}):** read-only wiki/skill MCP services, prebuilt retrieval artifacts and safe client descriptors.
+- **[Delegation]({{ '/advanced/delegation/#deliverable-repair-and-result-acceptance' | relative_url }}):** bounded targeted deliverable repair separate from execution retry, with accepted evidence required by dependent tasks. Internal modules moved under `js/`; public library loading remains through `mini-a.js`.
+
+
 ### November 1, 2026 — Wiki lifecycle commands, reliable orchestration and shell guard
 
 Documentation synchronized from `5ee9492` through Mini-A source commit `c38a410`.

@@ -70,13 +70,13 @@ mini-a mcp="[(type: remote, url: 'http://tools1:3000/mcp'), (type: remote, url: 
 ### Dynamic MCPs
 {: #dynamic-mcps }
 
-Enable dynamic MCP discovery to let the agent find and load MCP servers at runtime based on the task at hand:
+Enable dynamic tool selection to narrow the tools exposed from configured MCP connections for the current task:
 
 ```bash
-mini-a mcpdynamic=true
+mini-a usetools=true mcpdynamic=true
 ```
 
-When enabled, mini-a inspects the available MCP registry and loads servers that match the tools needed for the current goal. This avoids loading unnecessary servers upfront.
+The configured connections still initialize and list their tools. Selection reduces the catalog presented to the model; it does not discover arbitrary new servers or defer all networking. Valid empty selections and dispatch fallbacks follow the rules below.
 
 ### Session preparation and lazy loading
 {: #session-preparation-and-lazy-loading }
@@ -121,3 +121,26 @@ OAF_FLAGS="(MCPSERVER: (answerInTOON: true))" ojob mcps/mcp-time.yaml onport=888
 Combined with `mcp-pass`, this turns a container into a drop-in gateway that converts existing MCPs' JSON output to TOON. See [Deploying MCP Servers in Docker & Kubernetes]({{ '/mcp-catalog' | relative_url }}#deploying-mcp-servers-in-docker--kubernetes) for Docker and Kubernetes recipes.
 
 <img src="{{ '/assets/images/screenshots/s15-mcp-proxy-diagram.svg' | relative_url }}" alt="MCP proxy aggregation diagram showing multiple MCP servers collapsed into a single proxy-dispatch tool" style="border-radius:8px; border:1px solid rgba(160,174,192,0.3); width:100%;">
+
+## Caching and dispatch safety
+
+Tool results are cached only with an explicit boolean `cacheable: true` or `deterministic: true` annotation/metadata. False overrides true, and writable tools are never cached. Read-only/idempotent hints alone do not justify caching live data. `toolcachettl` supplies the default lifetime; per-tool TTL and `cacheKeyFields` can refine it.
+
+Cache identity includes root session, client/catalog generation, tool and arguments. Delegated children sharing clients share invalidation. Mutations and shell execution invalidate the session family before and after execution; reads bypass caching while mutations are active.
+
+Automatic transient retries require explicit read-only/idempotent declarations, or initialization failure before dispatch. A potentially mutating call that loses its response reports `outcome: "unknown"`, `retryable: false`; inspect remote state before repeating it. The proxy applies these rules to the resolved downstream tool, with its outer dispatch uncached and single-attempt.
+
+Dynamic selection (`usetools=true mcpdynamic=true`) accepts a valid empty model selection as no task-specific tools needed. Invalid/failed selection continues through fallback stages. Configured transport/coordination tools such as `proxy-dispatch`, `execution-task` and `subtask-status` remain available for follow-up work.
+
+## OAuth2 for remote MCP servers
+
+Remote `mcp=` entries pass their `auth` map to OpenAF's `$mcp` client. Use a runtime containing generic OAuth2 callback/token-store support. For interactive authorization-code login, configure registered client/provider values:
+
+```sh
+mini-a usetools=true goal="List available remote tools" \
+  mcp="(type: remote, url: 'https://mcp.example.com/mcp', auth: (type: oauth2, grantType: authorization_code, clientId: 'YOUR_CLIENT_ID', authURL: 'https://identity.example.com/authorize', tokenURL: 'https://identity.example.com/token', redirectURI: 'http://127.0.0.1:12798/', scope: 'mcp:read', callback: true, interactive: true, tokenStore: (type: sec, profile: example-mcp)))"
+```
+
+Run on the machine receiving the exact registered loopback callback. The listener validates state/PKCE. Protected `tokenStore` persistence is opt-in; without it tokens live only in the client. Subsequent unattended runs can use the same store with `interactive: false`, which fails if a fresh login is needed. Client credentials use `grantType: client_credentials` with provider/client credentials supplied securely. Discovery can fill omitted endpoints where provider metadata supports it.
+
+Use `mini-a mcptest=true mcp="..."` with the same configuration to inspect the connection. Plugin `mcp.json` imports currently handle bearer headers only; configure generic OAuth2 directly through `mcp=`. WorkIQ retains its dedicated workflow in the [MCP catalog]({{ '/mcp-catalog/#mcp-workiq' | relative_url }}).

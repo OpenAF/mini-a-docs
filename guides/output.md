@@ -113,3 +113,24 @@ Five display levels are supported, each with a distinct color and icon: `info` (
 mini-a goal="analyze project and report findings" useutils=true
 # Agent emits real-time status updates as it works
 ```
+
+## Visual-output skill and browser controls
+
+Enable `useskills=true` plus the renderer your response needs: `usecharts=true`, `usediagrams=true` (alias `usemermaid=true`), `usemath=true` or `usemaps=true`. The bundled `mini-a-visual-output` skill supplies instructions and focused references; it does not enable renderers itself.
+
+```sh
+mini-a useskills=true skillsautosearch=false usecharts=true \
+  goal='Use $local:mini-a-visual-output. Plot these supplied order counts: North 12, South 18.'
+```
+
+Chart/map fences contain static JSON, Mermaid fences contain diagram syntax, and math uses `$...$` or `$$...$$` outside fences. Keep a complete display equation on one source line with blank lines around it. Use supplied/retrieved data; label illustrative data. Console transcripts retain source text; `useasciiviz=true` renders `oafPrintChart` fences separately, including pie, donut, stacked columns, diverging bars, treemap and dashboard types. `/last md` and saved Markdown retain original JSON.
+
+In Web responses, **⋯ Chart actions** offers zoom, reset, PNG download and full screen. Tooltips and legend toggles remain active; PNG captures the full current canvas, with transparency unless the chart paints a background. Mermaid has pan/zoom and full-screen controls. Close viewers with × or Escape. Rich rendering uses CDN assets and maps use OpenStreetMap tiles; local instructions do not guarantee offline rendering. Keep a table or readable text fallback.
+
+## Downloadable web artifacts
+
+`webartifacts=true` enables generated-file downloads through a separate private worker configured by `artifactworkerurl` (ending in `/artifact-worker`). `artifactdir` holds private output with a 24-hour expiry. This is a Web-only opt-in, separate from ordinary `outfile=`.
+
+The worker job is `mini-a-artifact-worker.yaml`. It requires Linux, a shared `MINIA_ARTIFACT_WORKER_TOKEN` of at least 32 characters, usable bubblewrap isolation, cgroup limits (at most 512 MiB RAM, zero swap, 128 processes and one CPU), and `/jobs` on tmpfs capped at 128 MiB. Startup runs a real sandbox probe and refuses missing isolation. This is not a native macOS worker.
+
+Available formats depend on installed validators/converters: text, Markdown, CSV, JSON, PNG/JPEG/SVG; DOCX needs `mdconvert`, XLSX/PPTX need `plugin-XLS`, and PDF also needs PDFBox. Generation produces candidates in a networkless sandbox; publishing selected candidate IDs makes validated files available to the conversation. A requested extension alone does not prove a valid document. See the [pinned worker](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/mini-a-artifact-worker.yaml) and [broker implementation](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/js/web/mini-a-web-artifacts.js) for deployment.

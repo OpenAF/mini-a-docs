@@ -32,3 +32,12 @@ OpenAF ran the source archive, with temporary home/history/output paths. Inherit
 ## Upstream baseline issue
 
 The unchanged main source's `node tests/parameterCoverage.cjs` fails at `wikihydrate missing job help`. This is separate from the docs inventory check, which includes that console launcher flag and labels applicability from actual help. No sibling implementation or test was modified.
+
+## Documentation sync — November 15, 2026
+
+- Source: clean archive of locally recorded main `21bd5bb9d46f63e27597671c9f82a23b56c6456a`, compared with previous inventory `c4470ab78c81a1f3ff7bc7e3191251cdcad4fadd`. Remote Git verification was unavailable; this is a local-main snapshot, not confirmation of the latest hosted revision.
+- Inventory: 463 public parameters, 33 command families, 35 MCP descriptors, 13 modes and 8 utility jobs. Extractor now follows internal `js/` modules for definitions, defaults, environment reads and fingerprints, and retains facade loading compatibility. Runtime-default links target the actual implementation.
+- Root and `/docs-preview` builds and rendered validation passed: 57 HTML pages, 463 options, 1,248 search entries. Local links/assets/fragments, legacy anchors, categories and MCP coverage passed. Search regression and `git diff --check` passed.
+- Ruby 3.3 with repository-local gems was used. Existing eventmachine/http_parser native extensions were rebuilt; dependency versions and lockfile were unchanged. Pinned PyYAML was installed into a temporary environment.
+- Chrome inspection verified Studio Pages/reading preview and Add source form, then the generated guide's navigation and embedded screenshot layout. Original screenshots and provenance are tracked in `TODO.md`. Screenshot source `70431e3` predates `21bd5bb`, which does not change Studio UI modules/assets.
+- No live model, artifact-worker deployment, remote worker/container deployment, complete import, mobile browser acceptance or hosted CI/Pages run was exercised. Temporary demo/preview servers were stopped after inspection.
