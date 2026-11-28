@@ -57,10 +57,16 @@ console.log(JSON.stringify({
                 pass  # Conditional expressions need a reviewed description.
     usage = (source / "USAGE.md").read_text()
     helps = {}
+    job_help_lines = {}
     for name, label in zip(HELP_FILES, LABELS):
-        doc = yaml.safe_load((source / name).read_text())
+        job_text = (source / name).read_text()
+        doc = yaml.safe_load(job_text)
         help_ = doc.get("help") or next(j["help"] for j in doc["jobs"] if "help" in j)
         helps[label] = {r["name"]: r for r in help_["expects"]}
+        for i, text in enumerate(job_text.splitlines(), 1):
+            match = re.match(r'^\s*- name\s*:\s*([\w-]+)\s*$', text)
+            if match and match[1] in helps[label]:
+                job_help_lines.setdefault(match[1], (name, i))
     public = set(registries["definitions"]) | {n for n in registries["primary"] if not n.startswith("-")}
     public.update(n for h in helps.values() for n in h)
     categories = {n: (g["category"], g["subcategory"]) for g in registries["groups"] for n in g["names"]}
@@ -109,7 +115,9 @@ console.log(JSON.stringify({
         source_file = "USAGE.md"
         if not line:
             source_file = session_path
-            line = next((i for i, t in enumerate(session.splitlines(), 1) if re.match(r'\s*"?' + re.escape(name) + r'"?\s*:', t)), 1)
+            line = next((i for i, t in enumerate(session.splitlines(), 1) if re.match(r'\s*"?' + re.escape(name) + r'"?\s*:', t)), None)
+            if line is None:
+                source_file, line = job_help_lines[name]
         alias = re.search(r"[Aa]lias for\s+`?([\w-]+)", description)
         rows.append({"name": name, "category": category, "group": slug(category), "subgroup": subgroup,
                      "type": prose.get("type") or definition.get("type", "string"),

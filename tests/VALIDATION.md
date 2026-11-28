@@ -41,3 +41,12 @@ The unchanged main source's `node tests/parameterCoverage.cjs` fails at `wikihyd
 - Ruby 3.3 with repository-local gems was used. Existing eventmachine/http_parser native extensions were rebuilt; dependency versions and lockfile were unchanged. Pinned PyYAML was installed into a temporary environment.
 - Chrome inspection verified Studio Pages/reading preview and Add source form, then the generated guide's navigation and embedded screenshot layout. Original screenshots and provenance are tracked in `TODO.md`. Screenshot source `70431e3` predates `21bd5bb`, which does not change Studio UI modules/assets.
 - No live model, artifact-worker deployment, remote worker/container deployment, complete import, mobile browser acceptance or hosted CI/Pages run was exercised. Temporary demo/preview servers were stopped after inspection.
+
+## Documentation sync — November 28, 2026
+
+- Compared the previous site pin `21bd5bb` with the sibling Mini-A main. A read-only remote check and a temporary clone verified public main `ce842e3517231939df8301713f918856051e1133`. Its tracked difference from sibling `a1568a5` was package metadata.
+- Reference regeneration and its reproducibility check covered 482 public options, 33 command families, 35 MCP descriptors, 13 modes and 8 wiki utilities. The Office job options link to their ingestion YAML declarations.
+- Production Jekyll builds and rendered validation passed at the root and at `/docs-preview`: 57 HTML pages, 482 options and 1,274 search entries. Search regression tests passed. Chrome loaded all 12 product images across the Studio, Web, output and interface guides at 390px and 1440px without horizontal overflow.
+- Reindexed the public Team Handbook sample. Its loopback MCP server returned the navigation guide via `context`, found the scheduler runbook via `search` and returned its retry instructions via `read`. A read-only graph upgrade preview inspected four pages with zero model calls.
+- Captured the actual Studio pages, upload and projected MCP result, and the Simple and Advanced web views listed in `TODO.md`. An isolated demo provider supplied the release checklist and diagram. Chrome downloaded PNGs of the same diagram at 792×234 and 1,584×468 using the 2× and 4× controls.
+- The noninteractive report-preview command exited successfully and reported which capabilities this runtime supports. It reported tasks and server skills unavailable, so those workflows are documented from source. No external model or hosted Pages deployment was exercised.

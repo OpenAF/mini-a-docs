@@ -449,6 +449,28 @@ Built-in budgets are 100 calls, 200,000 estimated total tokens and 10 minutes. `
 
 Automatic help tries LC, then main; optional Decide classification shares the budget and does not establish evidence. Progress includes completed, cached, pending and failed sections, calls and estimated tokens. Completed sections are checkpointed. After two failed cycles with unchanged inputs, sections are deferred: a `retry-required` build needs explicit `retryFailed=true`, rather than another ordinary resume. Cancellation preserves completed work and stops further scheduling; in-flight calls use provider timeouts. See the [full build contract](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/GRAPH-BUILDS.md).
 
+### Reconcile and upgrade a graph
+
+Use reconciliation when related pages are hard to find because their authors used different links or left a title unlinked. The default `wikigraphreconcile=lexical` finds candidates from the primary wiki and records relationships supported by the page text. For example, a unique title or alias mentioned verbatim can create a `MENTIONS_PAGE` edge. It ranks below an explicit link. The original Markdown stays intact.
+
+On a local writable wiki of up to 200 pages, a single edit, move or delete can trigger a short reconciliation when the settings are lexical and model-free. Larger wikis and model-assisted work queue changes for a build. Set `wikigraphautoreconcile=false` to defer this work, or `wikigraphimplicitlinks=false` to remove implicit mentions at the next reconciliation. Hybrid reconciliation uses `OAF_EMBED_MODEL` to rerank candidates. Model validation is a separate opt-in, `wikigraphreconcilellm=auto`. Ordinary searches call neither provider.
+
+To upgrade an existing graph from its current wiki pages, start with a read-only preview. Run these commands from the Mini-A checkout with the path to your wiki.
+
+```sh
+ojob utils/wikiOps.yaml operation=graph.upgrade wikiroot=/path/to/wiki \
+  usewikigraph=true wikiaccess=ro params='{"preview":true,"reconcile":"lexical"}'
+```
+
+In Studio, open **Maintenance → Rebuild graph → Advanced options** and choose **Preview graph upgrade** to estimate the work. Under **Pages → Graph → Build or update graph**, **Inspect meaningful connectivity** distinguishes pages connected by content from pages that only share a folder. When ready, select the expensive staged upgrade and choose **Upgrade complete graph**. The CLI equivalent requires both write confirmation and an explicit expensive-operation confirmation.
+
+```sh
+ojob utils/wikiOps.yaml operation=graph.upgrade wikiroot=/path/to/wiki \
+  usewikigraph=true wikiaccess=rw confirm=true params='{"confirmExpensive":true,"reconcile":"lexical"}'
+```
+
+The previous graph serves readers until its replacement passes verification. If a budget runs out or the process stops, choose **Resume graph upgrade** or run `operation=graph.resume` with the same confirmations. Resume reuses completed work and the saved settings. Keep the journal and staging directory while the upgrade is pending. The [graph upgrade manual](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/docs/WIKI-GRAPH-V2.md#preview-upgrade-and-recovery) covers rollback and conflicting edits.
+
 ### Fully rebuild graph and index
 
 For a complete reconstruction from existing Markdown, choose **Fully rebuild graph and index** in Wiki Manager → **Indexes & storage**, or use:

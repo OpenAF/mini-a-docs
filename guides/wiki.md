@@ -83,7 +83,7 @@ The fastest way to get a searchable wiki from a folder of documents takes three 
 {: #before-you-start }
 
 1. **Set a model.** Run `export OAF_MODEL="(type: openai, model: gpt-5, key: '...')"`, or pass `model=...` or `mode=<preset>` to any command below. You can skip the model during hydration with `ingestmode=raw`. Sleeping and querying always need one.
-2. **Choose two paths.** `source` is the folder you want to learn from (Markdown, text, HTML, Office, PDF and images are supported). `wikiroot` is where the wiki will live. Hydrate creates `wikiroot` if it doesn't exist.
+2. **Choose two paths.** `source` is the folder you want to learn from (Markdown, text, HTML, Office, RTF, PDF and images are supported). `wikiroot` is where the wiki will live. Hydrate creates `wikiroot` if it doesn't exist.
 3. **Stop other users of the wiki.** Close other readers and writers before you hydrate or dream. Both operations finish by compacting the serving index offline.
 
 Every command has two spellings, and both take the same arguments: the installed `mini-a` command (or `opack exec mini-a`), and the job file itself (`ojob utils/<job>.yaml`). You can also write `--wiki-hydrate`, `--wiki-dream` and `--wiki-query` in place of the `key=true` forms.
@@ -234,7 +234,7 @@ Repeated ingestion is a non-destructive **upsert**: sources that disappear are r
 ojob mini-a-ingest.yaml ingestsource=./docs wikiroot=./wiki ingestmode=normalize ingestprune=true ingestdryrun=true
 ```
 
-Office/PDF extraction, image descriptions and passive structured-file ingestion are also supported. Use `/ingest recovery` to inspect interrupted work, then explicitly resume, discard, or start an independent ingestion of disjoint pages. See [Configuration → Wiki ingestion]({{ '/reference/memory-and-knowledge/#wiki-ingestion' | relative_url }}) for the `ingest*` options, manifest, recovery, and single-writer limits.
+Office, RTF and PDF extraction, image descriptions and passive structured-file ingestion are also supported. Use `/ingest recovery` to inspect interrupted work, then explicitly resume, discard, or start an independent ingestion of disjoint pages. See [Configuration → Wiki ingestion]({{ '/reference/memory-and-knowledge/#wiki-ingestion' | relative_url }}) for the `ingest*` options, manifest, recovery, and single-writer limits.
 
 ### Wiki Console Commands
 {: #wiki-console-commands }
@@ -328,3 +328,27 @@ Use `nativeScore` for engine relevance and `rankScore` for final ranking when su
 ## Manage knowledge in a browser
 
 Use [Wiki Studio]({{ '/guides/wiki-studio/' | relative_url }}) for a separate local workspace with page editing, source previews, graph builds, background jobs and recovery snapshots. Browsing, raw editing and structural graphs need no model. The [graph and folder maintenance guide]({{ '/advanced/wiki-maintenance/#graph-builds' | relative_url }}) covers the shared engine operations.
+
+## Share a wiki with an MCP client
+
+Try the bundled Team Handbook to give a client a searchable wiki and a guide to the team's terminology. From a Mini-A checkout with OpenAF and oJob-common installed, copy the public sample and build its search index once.
+
+```sh
+handbook=$(mktemp -d)
+cp -R examples/wiki-mcp-starter/wiki/. "$handbook/"
+ojob utils/wikiOps.yaml operation=wiki.reindex "wikiroot=$handbook" wikiaccess=rw confirm=true
+ojob mcps/mcp-wiki.yaml "wikiroot=$handbook" 'label=Team Handbook' \
+  wikiguide=team-handbook-guide/ modern=true host=127.0.0.1 onport=8888
+```
+
+In a second terminal, connect Mini-A. Ask **Where do I check a delayed dispatch?** The guide supplies the team's term *scheduler*, and the answer should cite `operations/scheduler.md`.
+
+```sh
+mini-a useskills=true "mcp=(type: remote, url: 'http://127.0.0.1:8888/mcp')"
+```
+
+A client can call `context` and read the returned `guidePath`. A skills-capable client can also discover the handbook guide and its references. To publish your own, point `wikiguide` at a folder **with a trailing slash**, give its `SKILL.md` a unique name and description, and include only files meant for readers. A path to a single Markdown file supplies a guide page. Skill publication needs modern Skills support in OpenAF and oJob-common. Reindex after editing V2 content and restart the MCP server after changing a published skill. [Client configurations for VS Code, Claude, Codex and OpenCode](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/mcps/README.md#client-configuration-examples).
+
+To use the running server in **VS Code**, open the Command Palette, choose **MCP: Add Server**, select **HTTP** and enter `http://127.0.0.1:8888/mcp`. In **Claude Code**, run `claude mcp add --transport http team-wiki http://127.0.0.1:8888/mcp` and check the connection with `/mcp`. In either client, try the same delayed-dispatch question.
+
+For a server with several mounts, each mount can have its own `wikiguide`. Set `wikimountshint=true` to include a short mount directory in the agent prompt and supported MCP tool descriptions. It lists up to `wikimountshintmax` mounts (12 by default). Restricted readers omit mount hints and wiki-specific skill resources.

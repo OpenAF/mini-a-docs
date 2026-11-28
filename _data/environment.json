@@ -73,7 +73,11 @@
   },
   {
     "name": "OAF_EMBED_MODEL",
-    "description": "Independent embedding-provider configuration for enabled history/skill retrieval. Does not enable those features or ordinary wiki vector retrieval."
+    "description": "Embedding provider for enabled history and skill retrieval and optional hybrid wiki graph reconciliation. Ordinary wiki search remains lexical."
+  },
+  {
+    "name": "OJOB_MCP_MODERN",
+    "description": "Set true on the wiki MCP server to enable modern protocol features, including skill publication when supported by OpenAF and oJob-common."
   },
   {
     "name": "STUDIO_TOKEN",

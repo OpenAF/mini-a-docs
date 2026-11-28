@@ -75,8 +75,8 @@ Wiki panels provide breadcrumbs, page/section links, Markdown/raw reading and li
 Each destination has **Previous results** and **Older results** for timestamped snapshots. Selecting a result loads it from the journal without repeating the command. A command selects its pane once when accepted; progress, reconnect and completion preserve your selected pane. `/cls` clears the visible activity but retains stored events and results. `/clear` resets current answer state and metrics; `/rewind` refreshes the previous answer/transcript while retaining subtask cancellation behavior.
 
 <figure>
-  <img src="{{ '/assets/images/screenshots/s25-advanced-overview.png' | relative_url }}" alt="Advanced overview with a demo answer and filtered Live activity" loading="lazy" style="border-radius:8px; border:1px solid rgba(160,174,192,0.3);">
-  <figcaption>Demo: a harmless release-checklist answer beside Live activity, filtered to model events.</figcaption>
+  <img src="{{ '/assets/images/screenshots/s25-advanced-overview.png' | relative_url }}" alt="Advanced view with a release checklist and the events that produced the answer" loading="lazy" style="border-radius:8px; border:1px solid rgba(160,174,192,0.3);">
+  <figcaption>Live activity shows when the model received the goal, returned an answer and completed the run. The conversation uses a local demo provider.</figcaption>
 </figure>
 
 ### Settings and structured data editor
@@ -102,6 +102,8 @@ Both views have an expand icon at the prompt's top right, including on mobile. D
 
 ### Browser input dialogs
 {: #browser-input-dialogs }
+
+An MCP server can request a form response or ask you to visit a URL during a tool call. Review the destination and choose how to proceed in the current interactive session. [MCP tasks and input requests]({{ '/advanced/mcp/#tasks-input-requests-and-skills' | relative_url }}).
 
 The input-dialog, Prompt workspace and Browser storage screenshots below use isolated sessions, public sample data and deterministic local demo responses. They illustrate the interface; no external model provider was called.
 
@@ -169,6 +171,11 @@ Progress/errors name the file. If any file fails processing, no goal runs from p
 - **Ingest** has separate **Preview ingestion** and **Ingest source** actions, progress and recovery inspection. **Absorb** leads with saved-plan and recovery status. **Dream** defaults its maintenance form to a dry run and summarizes findings before showing full data.
 - **Context** shows message/token totals and a role-composition table. **Debug** records offer **Copy payload** and **Download record**. **Answer** puts the reader, copy and download first.
 
+<figure>
+  <img src="{{ '/assets/images/screenshots/advanced-history.png' | relative_url }}" alt="Advanced History with Browser storage selected, a search box and a saved release checklist conversation" loading="lazy">
+  <figcaption>With Browser storage selected, History lists the conversations saved in this browser. Select a title to preview it before switching.</figcaption>
+</figure>
+
 Workflow form values survive pane changes within a conversation; a reload or conversation switch clears them. Completed commands scroll their result into view once, without stealing focus.
 
 ### Conversations, reconnect and storage
@@ -224,5 +231,7 @@ Forward `x-mini-a-token` and the stream query string unchanged. `/stream` sends 
 The shipped Simple and Advanced interfaces share the site's light/dark theme. Custom logos or wording require editing the frontend assets; there is no documented runtime branding parameter.
 
 ## More browser workflows
+
+Use a diagram's **⋯** menu to export its SVG or choose a PNG size at the current zoom. [Diagram export controls]({{ '/guides/output/#visual-output-skill-and-browser-controls' | relative_url }}).
 
 The Advanced **Plugins** screen can inspect, acquire, create, convert and manage [plugins]({{ '/agent-plugins/#manage-installed-plugins' | relative_url }}). Responses have [chart controls and optional artifact downloads]({{ '/guides/output/#visual-output-skill-and-browser-controls' | relative_url }}). Applications can opt into [iframe context and an initial goal handoff]({{ '/guides/automation/#embed-a-browser-conversation' | relative_url }}). For local knowledge-base editing outside chat, use [Wiki Studio]({{ '/guides/wiki-studio/' | relative_url }}).

@@ -11,6 +11,16 @@ toc: false
 
 ## Recent Updates
 
+### November 28, 2026 — Wiki imports, graph upgrades and MCP workflows
+
+This update covers Mini-A main from `21bd5bb` through `ce842e3`.
+
+- **Wiki Studio** can split large Office documents into searchable pages, import selected fields from a live MCP result and run behind a host-bound Docker port. The updated guide shows the current Pages and Import screens. [Wiki Studio guide]({{ '/guides/wiki-studio/' | relative_url }}).
+- **Wiki graphs** can connect grounded mentions across existing pages without a model. Preview a complete graph upgrade, check connectivity and resume a partial build from its checkpoint. [Graph maintenance]({{ '/advanced/wiki-maintenance/#reconcile-and-upgrade-a-graph' | relative_url }}).
+- **MCP sessions** can follow long-running tasks, ask for user input and load approved server skills. The tester also offers a noninteractive capability report. [MCP workflows]({{ '/advanced/mcp/#tasks-input-requests-and-skills' | relative_url }}).
+- **Wiki sharing** includes a runnable handbook that clients can search using the team's own terminology. [Serve the starter wiki]({{ '/guides/wiki/#share-a-wiki-with-an-mcp-client' | relative_url }}).
+- **Diagram downloads** offer transparent 2× and 4× PNGs at the current zoom and scalable SVGs, in both web views. [Browser export controls]({{ '/guides/output/#visual-output-skill-and-browser-controls' | relative_url }}).
+
 ### November 15, 2026 — Wiki Studio, graph builds, plugins and browser integrations
 
 Synchronized from pinned `c4470ab` through locally recorded Mini-A main `21bd5bb`. Uncommitted sibling changes are excluded.

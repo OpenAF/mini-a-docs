@@ -127,6 +127,13 @@ Chart/map fences contain static JSON, Mermaid fences contain diagram syntax, and
 
 In Web responses, **⋯ Chart actions** offers zoom, reset, PNG download and full screen. Tooltips and legend toggles remain active; PNG captures the full current canvas, with transparency unless the chart paints a background. Mermaid has pan/zoom and full-screen controls. Close viewers with × or Escape. Rich rendering uses CDN assets and maps use OpenStreetMap tiles; local instructions do not guarantee offline rendering. Keep a table or readable text fallback.
 
+For an SVG or Mermaid diagram in Simple or Advanced Web, open the diagram's **⋯** menu. Choose SVG for a scalable copy or PNG for a transparent image at **2× or 4×** the displayed width. Zoom changes PNG dimensions. Panning still exports the complete diagram. Large exports are capped at 8,192 pixels per side and about 16 megapixels overall. Diagram downloads run in the browser.
+
+<figure>
+  <img src="{{ '/assets/images/screenshots/web-diagram-exports.png' | relative_url }}" alt="The SVG actions menu beside a release diagram offers Download SVG, Download PNG (2×) and Download PNG (4×)" loading="lazy">
+  <figcaption>Open the menu at the top right of the diagram to select the export format and resolution.</figcaption>
+</figure>
+
 ## Downloadable web artifacts
 
 `webartifacts=true` enables generated-file downloads through a separate private worker configured by `artifactworkerurl` (ending in `/artifact-worker`). `artifactdir` holds private output with a 24-hour expiry. This is a Web-only opt-in, separate from ordinary `outfile=`.

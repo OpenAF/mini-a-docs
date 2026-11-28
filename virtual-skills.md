@@ -158,6 +158,8 @@ A search result is never treated as trusted instructions before it is explicitly
 
 ## Publishing the library over MCP
 
+To give clients a navigation skill alongside ordinary wiki pages, see [share a wiki with an MCP client]({{ '/guides/wiki/#share-a-wiki-with-an-mcp-client' | relative_url }}). To use an external server's published skills inside Mini-A, enable `useskills=true`, discover the qualified skill ID and approve its manifest. [Use MCP tasks and skills]({{ '/advanced/mcp/#tasks-input-requests-and-skills' | relative_url }}).
+
 `mcp-skills` publishes the library to any MCP client (Codex, Claude Code, OpenCode, or any other), with the same small tool set regardless of corpus size:
 
 ```bash

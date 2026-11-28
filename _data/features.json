@@ -388,5 +388,50 @@
         "path": "docs/WORKERS-QUICKSTART.md"
       }
     ]
+  },
+  {
+    "name": "Import an MCP tool result",
+    "url": "/guides/wiki-studio/#import-an-mcp-tool-result",
+    "sources": [
+      {
+        "path": "docs/WIKI-STUDIO.md"
+      },
+      {
+        "path": "js/studio/wiki-studio-mcp.js"
+      }
+    ]
+  },
+  {
+    "name": "Reconcile and upgrade an existing wiki graph",
+    "url": "/advanced/wiki-maintenance/#reconcile-and-upgrade-a-graph",
+    "sources": [
+      {
+        "path": "docs/WIKI-GRAPH-V2.md"
+      }
+    ]
+  },
+  {
+    "name": "Share a wiki and its navigation skill",
+    "url": "/guides/wiki/#share-a-wiki-with-an-mcp-client",
+    "sources": [
+      {
+        "path": "docs/WIKI.md"
+      },
+      {
+        "path": "examples/wiki-mcp-starter/README.md"
+      }
+    ]
+  },
+  {
+    "name": "Use MCP tasks, input requests and skills",
+    "url": "/advanced/mcp/#tasks-input-requests-and-skills",
+    "sources": [
+      {
+        "path": "USAGE.md"
+      },
+      {
+        "path": "examples/mcp-report-preview.yaml"
+      }
+    ]
   }
 ]

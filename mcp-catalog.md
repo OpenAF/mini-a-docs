@@ -670,6 +670,8 @@ ojob mcps/mcp-wiki.yaml onport=8990 wikiroot=/shared/wiki label=TeamWiki
 
 **Retrieval v2.** With `wikiretrievalv2=true` (the default) and a compatible build from `mcp-wiki-ops` `reindex`, search uses the passage engine and results carry `nativeScore`, `rankScore`, and `retrievalMethod`. See [Features → Wiki retrieval v2]({{ '/guides/wiki/#wiki-retrieval-v2-and-bounded-retrieval' | relative_url }}).
 
+For a first read-only endpoint with a searchable handbook and a discoverable navigation skill, follow [Share a wiki with an MCP client]({{ '/guides/wiki/#share-a-wiki-with-an-mcp-client' | relative_url }}). The restricted reader supplies a generic search-and-read skill. Wiki-specific guides and resources belong on the unrestricted reader.
+
 ### mcp-wiki-safe
 
 `mcp-wiki-safe` is a read-only companion endpoint for an untrusted MCP client without direct backend access. It publishes only `search` and `read`: search returns bounded metadata and opaque, short-lived references; read consumes a reference once to return a bounded excerpt. This makes browsing and inventory collection difficult, but it is not DRM: clients can retain any text they are shown.

@@ -132,6 +132,22 @@ Automatic transient retries require explicit read-only/idempotent declarations, 
 
 Dynamic selection (`usetools=true mcpdynamic=true`) accepts a valid empty model selection as no task-specific tools needed. Invalid/failed selection continues through fallback stages. Configured transport/coordination tools such as `proxy-dispatch`, `execution-task` and `subtask-status` remain available for follow-up work.
 
+## Tasks, input requests and skills
+
+Mini-A negotiates features with each external MCP server. The interactive tester's **Show capabilities** explains what a connection supports. Tasks and skills need an OpenAF runtime with `getTask` and `listSkills` respectively. Interactive input needs `onElicitationRequest`, and URL requests need protocol revision `2025-11-25` or later.
+
+- **Tasks.** A long-running call can return a handle. Mini-A shows progress and prints a run ID. Stop requests cancellation. To recover after interruption, use `resumerun=<id>` with the original MCP connection and run root so Mini-A can check the existing task.
+- **Input requests.** In console, TUI and web sessions, review the form or the destination of a URL request before continuing. Unattended workers omit this capability.
+- **Skills.** Enable `useskills=true` and use `/skills remote` to find the server-qualified ID. Put `$mcp:<server-id>:<skill-id>` in your goal to request it. Review the source and manifest before approving. Browser approvals belong to the current session. Local approvals belong to the operating-system user.
+
+To try all three from the Mini-A checkout, use the bundled report example with an OpenAF and oJob-common that support modern MCP workflows and skills.
+
+```sh
+mini-a 'mcp=[(id: report, type: stdio, cmd: "ojob examples/mcp-report-preview.yaml")]' useskills=true
+```
+
+Enter `$report-preview Generate a preview`. Approve the skill and choose a format when the server asks. Each running endpoint needs its own writable copy of the example because it stores task state beside the YAML.
+
 ## OAuth2 for remote MCP servers
 
 Remote `mcp=` entries pass their `auth` map to OpenAF's `$mcp` client. Use a runtime containing generic OAuth2 callback/token-store support. For interactive authorization-code login, configure registered client/provider values:

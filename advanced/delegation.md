@@ -386,6 +386,8 @@ For automatic read-only or explicitly idempotent tasks, `delegationmaxrepairs=2`
 
 A child's `status=completed` means it returned. Check its additive `outcome` and `acceptance` (`pending`, `accepted`, `rejected`) before treating it as successful. Dependent tasks require accepted results. Artifact fingerprints are checked before dependent execution and final acceptance; changed evidence requires a fresh check.
 
+When a final answer needs evidence from a particular source, Mini-A keeps the relevant read passages across status polls. If the evidence is missing, the parent can seek it and retry acceptance within the repair budget. If that budget runs out, the partial response retains the original deliverable and identifies the missing evidence.
+
 ## Register workers step by step
 
 Each worker needs its own model configuration and the permissions/tools for its role. Start with a static worker list before adding dynamic registration:

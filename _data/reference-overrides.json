@@ -1,4 +1,22 @@
 {
+  "maxstagebytes": {
+    "type": "number",
+    "category": "Memory and knowledge",
+    "group": "memory-and-knowledge",
+    "subgroup": "Ingestion and absorption"
+  },
+  "officeparts": {
+    "default": "auto",
+    "category": "Memory and knowledge",
+    "group": "memory-and-knowledge",
+    "subgroup": "Ingestion and absorption"
+  },
+  "wikigraphreconcile": {
+    "default": "lexical"
+  },
+  "wikigraphreconcilemaxdf": {
+    "default": "0.2"
+  },
   "wikigraphfalkorport": {
     "description": "TCP port of the external FalkorDB server used for wiki graph queries."
   },

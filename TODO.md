@@ -93,7 +93,7 @@ Captured from the real sibling Advanced console in Chrome at its existing viewpo
 - [x] Run isolated main-branch CLI examples, including a provider-side check that sample notes reached the request, and wiki hydration dry-run.
 - [x] Preserve the Toolkit links and the public page/anchor URLs.
 - [x] Remove the old S22 recording from the rewritten CI example because it used an unsupported helper.
-- [ ] Renew Simple chat and Advanced overview/settings/history screenshots from main `c4470ab`.
+- [x] Renew Simple chat and Advanced overview/settings/history screenshots (completed against November 28 main below).
 
 The actual pinned-main Web interface was started with temporary history/settings and a deterministic loopback provider. Simple chat returned the public release checklist and Advanced opened successfully. In-app image capture returned blank frames, including full-page capture. Native capture was blocked because the Mac was locked; an unlock was requested. No blank or fabricated replacements were added. The October S25–S30 examples are retained with their original provenance. They now appear in `guides/web.md`; terminal demonstrations moved with their topic guides and no longer autoplay.
 
@@ -104,3 +104,10 @@ The actual pinned-main Web interface was started with temporary history/settings
 - Demo listener: loopback port 18890; state and public illustrative handbook under `/private/tmp/mini-a-docs-demo`. Model slots were unset; no personal wiki or conversation was used. Token entered through the sign-in form and excluded from captures.
 - Pages capture verifies explorer/reading preview; Import capture shows the empty guided upload form. No import completion, model quality, graph rendering or remote deployment is claimed.
 - Historical screenshots remain unchanged; these captures add the new standalone application.
+
+## November 28, 2026 — Studio, Web and MCP tester
+
+- Replaced the Studio Pages and Add source screenshots with captures of the public Team Handbook starter. Added the MCP field selection and Markdown preview from a real local math tool call with the input 42.
+- Refreshed the Simple conversation sidebar, Advanced Live activity and structured Settings editor. Added the Advanced History pane with Browser storage selected and the SVG actions menu with both PNG resolutions. The older Statistics, Prompt workspace, Browser storage preset and question-tool examples still illustrate their respective controls.
+- Re-recorded the interactive MCP tester connecting to the bundled time server, reporting negotiated capabilities and listing its tools. Feature availability in the recording reflects the local runtime.
+- Capture source was public main `ce842e3517231939df8301713f918856051e1133`. Chrome used temporary profiles and loopback demo servers. The Web conversation used a deterministic local provider. Studio used no model. The Settings value was an unapplied draft. The browser captures exclude browser chrome and credentials.

@@ -89,6 +89,12 @@ When a restrictive tool policy is active, pass proxy call arguments inline, beca
 
 To try an MCP server before wiring it into a goal, run the interactive tester with `mini-a mcptest=true mcp="(cmd: 'ojob mcps/mcp-time.yaml')"`. It lists tools, calls them through guided prompts, and its **Show mcp= parameter string** option prints the active connection as a SLON string that you can paste straight into `mini-a mcp="..."`.
 
+Choose **Show capabilities** to inspect the negotiated protocol and available tasks, input requests, skills, resources and prompts. For a script or CI check, run the following from a Mini-A checkout. It checks one connection, verifies advertised skill manifests and exits nonzero on failure. See [tasks, input requests and skills]({{ '/advanced/mcp/#tasks-input-requests-and-skills' | relative_url }}) to try the example interactively.
+
+```sh
+mini-a mcptest=true mcptestreport=true mcp="(cmd: 'ojob examples/mcp-report-preview.yaml')"
+```
+
 <div id="player-s9" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
 <script>AsciinemaPlayer.create("{{ '/assets/images/screenshots/s9-mcp-test-console.cast' | relative_url }}", document.getElementById('player-s9'), { cols: 127, rows: 24, autoPlay: false, loop: false, fit: 'width' });</script>
 
