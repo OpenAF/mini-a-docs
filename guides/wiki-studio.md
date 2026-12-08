@@ -33,12 +33,16 @@ In Docker, mount a parent folder at `/data`, pass `studioallowroots='["/data"]' 
 3. Choose **Edit** for raw Markdown. Saves check the revision; a conflict preserves your draft for comparison. Frontmatter comments and newline style survive saves. The preview is deliberately limited: HTML is text, images are not embedded, and it is not a full Markdown renderer.
 4. Open **Page actions** to move, rename or delete the current page. To repair a registration whose folder moved, use **Change root** on the initial wiki list. You can also unregister it there and keep the files on disk.
 
-Under **Pages → Advanced options**, choose **Index**, **Graph** or **Combined** for one wiki or across registered wikis. Graph search needs an enabled graph and a built snapshot. Combined merges the two rankings. Check coverage warnings before interpreting an empty result. Graph and combined searches return up to 200 ranked pages per wiki, and all-wiki searches cover up to 20 wikis.
+In **Pages**, choose **Index**, **Graph** or **Combined** beside the search box. To include all registered wikis, change **Search in** under **Advanced options**. Graph search needs an enabled graph and a built snapshot. Combined merges the two rankings. Check coverage warnings before interpreting an empty result. Graph and combined searches return up to 200 ranked pages per wiki, and all-wiki searches cover up to 20 wikis.
 
 <figure>
-  <img src="{{ '/assets/images/screenshots/s28-wiki-studio-pages.png' | relative_url }}" alt="Wiki Studio Pages view with a folder explorer, selected handbook page and reading preview" loading="lazy">
-  <figcaption>The Team Handbook starter opens at its index. Use the Explorer or follow the scheduler runbook link in the reader.</figcaption>
+  <a href="{{ '/assets/images/screenshots/s28-wiki-studio-pages.png' | relative_url }}"><img src="{{ '/assets/images/screenshots/s28-wiki-studio-pages.png' | relative_url }}" alt="The Team Handbook index beside the page explorer, with Search mode and Browse wiki in the toolbar" loading="lazy" width="1280" height="775"></a>
+  <figcaption>Use the Explorer or the links in the Team Handbook index to open a page. Use Browse wiki to open the reader in a separate tab.</figcaption>
 </figure>
+
+Choose **Browse wiki** to read the wiki in a separate tab. Follow folders and breadcrumbs from `/browse`, or link directly to `/browse?wiki=<id>`. Set `studiobrowseuri` to change the route. Opening a link directly or reloading it requires the Studio token.
+
+For work across several pages, mark files or folders and select **Work with pages…**. Compare two folders to identify additions, edits and moves, build a linked folder index, or review identical pages and choose which copy to keep. **Consolidate pages** uses the main model to draft a new page with links to the originals. Review the draft before saving or archiving anything.
 
 ## Import documents with a preview
 
@@ -49,15 +53,20 @@ The source library retains revisions for later incremental updates. **Ad-hoc imp
 **Advanced options** starts closed. Open it for file/chunk limits, concurrency, model call/token budgets and workflow-specific defaults. **Save defaults for this wiki** persists tuning, not credentials, approvals or source choices. Force reprocessing remains a per-run choice.
 
 <figure>
-  <img src="{{ '/assets/images/screenshots/s29-wiki-studio-import.png' | relative_url }}" alt="Wiki Studio Add source form showing source method, ad-hoc import, source name and file upload controls" loading="lazy">
-  <figcaption>Choose Files or ZIP to upload documents. Advanced options holds the processing limits for this import.</figcaption>
+  <a href="{{ '/assets/images/screenshots/s29-wiki-studio-import.png' | relative_url }}"><img src="{{ '/assets/images/screenshots/s29-wiki-studio-import.png' | relative_url }}" alt="Wiki Studio import preview with the Folder indexes policy, proposed page paths and Import into wiki button" loading="lazy" width="1050" height="915"></a>
+  <figcaption>Review the proposed pages before you import. In this example, Studio preserves the supplied folder index and its links.</figcaption>
 </figure>
 
 ### Import a large Office document
 
 Upload Word, Excel or PowerPoint files up to **128 MiB per file** by default. Other files, including PDF and RTF, default to **8 MiB each**. The default batch limit is **256 MiB**, and a ZIP upload has its own **20 MiB** archive limit. Office, RTF and PDF extraction uses the Tika oPack on the Studio server. Scanned PDFs need a separate OCR step.
 
-Leave **Office extraction** on `auto` to split Office files above 8 MiB, or files whose ordinary extraction reaches its text limit. Preview shows the proposed index and searchable child pages with their source locations. Choose `always` to get parts for a smaller file. Structured extraction needs JDK 17 or newer and Tika 4. A preview and its matching import reuse completed extraction.
+New Studio imports group the whole Office document by default. In **Preview and import → Choose Office content…**, select worksheets, Word headings or slide ranges to create searchable groups. Studio remembers the selection for later imports. Review positional selections when a document changes. The structured reader needs Java 17 or newer and Tika oPack version 20261130 or newer. Selecting dividers requires version 20261201 or newer. For printed Word page ranges, configure a local LibreOffice Writer image with `STUDIO_OFFICE_RENDER_IMAGE`, then use **Rendered pages** to check pagination. Run `opack update Tika` if Studio reports the reader missing.
+
+<figure>
+  <a href="{{ '/assets/images/screenshots/wiki-studio-office-content.png' | relative_url }}"><img src="{{ '/assets/images/screenshots/wiki-studio-office-content.png' | relative_url }}" alt="Office content picker for Quarterly plan.xlsx with Budget selected and Schedule cleared" loading="lazy" width="1050" height="670"></a>
+  <figcaption>Select the worksheets you want, then choose Preview changes to review the resulting wiki pages.</figcaption>
+</figure>
 
 Studio defaults to **Normalize** when there is no main model. If a mixed upload includes images that need a vision model, review the skipped files and choose **Import eligible files**. Studio keeps a partially imported ad-hoc source available to retry. Clear **File size override (bytes)** to inherit the server's per-format limits. Operators can change the ceilings with `studiomaxsourcebytes`, `studiomaxofficesourcebytes`, `studiomaxbatchbytes` and `studiomaxstagebytes`. An explicit general per-file ceiling also applies to Office unless an Office-specific ceiling is set.
 
@@ -83,6 +92,8 @@ Choose a document node in **Pages → Graph** and select **Open page** to read i
 ## Organize and recover safely
 
 Mark pages or folders, then move or delete the selection after reviewing its preview. Recursive folder operations include attachments, nested and empty directories. Moves reject existing destinations and update links and ownership. Deletion requires an explicit confirmation and leaves incoming links for lint to report. See [folder transactions]({{ '/advanced/wiki-maintenance/#folder-transactions-and-recovery' | relative_url }}).
+
+Snapshots allow 1 GiB of uncompressed hidden wiki files by default, including graph state and indexes. If Studio reports a higher total, set `studiomaxbackupinternalbytes` to cover it before creating, verifying or restoring a snapshot.
 
 **Activity** identifies queued/running work and provides cancellation, processing logs and results. Cancellation stops new work; model calls already in flight may finish. Snapshots, restore and pending recovery are under **Maintenance**. Restore rolls back the whole wiki, so review its snapshot and confirmation carefully. History/snapshot cleanup offers previews and protects recovery resources; it does not remove wiki pages.
 

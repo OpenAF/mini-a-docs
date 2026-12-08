@@ -235,3 +235,12 @@ The shipped Simple and Advanced interfaces share the site's light/dark theme. Cu
 Use a diagram's **⋯** menu to export its SVG or choose a PNG size at the current zoom. [Diagram export controls]({{ '/guides/output/#visual-output-skill-and-browser-controls' | relative_url }}).
 
 The Advanced **Plugins** screen can inspect, acquire, create, convert and manage [plugins]({{ '/agent-plugins/#manage-installed-plugins' | relative_url }}). Responses have [chart controls and optional artifact downloads]({{ '/guides/output/#visual-output-skill-and-browser-controls' | relative_url }}). Applications can opt into [iframe context and an initial goal handoff]({{ '/guides/automation/#embed-a-browser-conversation' | relative_url }}). For local knowledge-base editing outside chat, use [Wiki Studio]({{ '/guides/wiki-studio/' | relative_url }}).
+
+## Inspect a conversation’s call flow
+
+Open **Advanced → Call flow** to follow model requests and MCP calls. **Events and timestamps** lists the exchanges in order. **Call measurements** shows call status, token counts, and bytes sent and received. The view retains the latest 128 calls per conversation, including failed attempts. A dash indicates a missing measurement. Byte labels distinguish provider measurements from local payload sizes and exclude HTTP headers. For a compatible OpenAI endpoint, set `streamUsage: true` in the model configuration to request streaming token counts.
+
+<figure>
+  <a href="{{ '/assets/images/screenshots/web-call-flow.png' | relative_url }}"><img src="{{ '/assets/images/screenshots/web-call-flow.png' | relative_url }}" alt="Advanced Call flow sequence diagram and measurement table for model requests and an MCP tool call" loading="lazy" width="1140" height="1190"></a>
+  <figcaption>A local demo model calls a sample MCP server before answering. The table lists token and byte measurements alongside each call.</figcaption>
+</figure>

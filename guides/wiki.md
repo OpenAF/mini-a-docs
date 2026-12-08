@@ -352,3 +352,25 @@ A client can call `context` and read the returned `guidePath`. A skills-capable 
 To use the running server in **VS Code**, open the Command Palette, choose **MCP: Add Server**, select **HTTP** and enter `http://127.0.0.1:8888/mcp`. In **Claude Code**, run `claude mcp add --transport http team-wiki http://127.0.0.1:8888/mcp` and check the connection with `/mcp`. In either client, try the same delayed-dispatch question.
 
 For a server with several mounts, each mount can have its own `wikiguide`. Set `wikimountshint=true` to include a short mount directory in the agent prompt and supported MCP tool descriptions. It lists up to `wikimountshintmax` mounts (12 by default). Restricted readers omit mount hints and wiki-specific skill resources.
+
+## Import captions, tool results and remote folders
+
+A YouTube URL imports available captions. Use `/ingest "<youtube-video-url>" lang=pt` for Portuguese captions. To import an MCP result, choose a connection configured at launch. For example, with the math server registered as `math`, preview the call in the console:
+
+```text
+/ingest math type=mcp tool=calculate args='{"operation":"add","values":[10,5]}' dryrun
+```
+
+The preview validates the arguments. Removing `dryrun` invokes the tool and imports its result. Check the connected system after a timeout before repeating a call.
+
+In Studio, choose **S3 bucket** or **oJob Browse API** under **Add source**. From the standalone ingestion job, pass `ingestsource=s3://bucket/prefix/` for S3, or `ingesttype=s3browse` with the Browse API URL and `ingestbrowsemount`. Set `ingestexcluderegex` to filter source-relative paths before download. Direct S3 supports the AWS credential chain. Browse imports keep pages missing from a listing because the route can hide objects.
+
+Use `ingestsourcelinks` to map ingested files to their reader-facing browser URL. Unrestricted wiki MCP results can then cite the original file through `sourceUrl`. To change the browser mapping after import, set `OAF_MINI_A_WIKI_SOURCE_LINKS` on the serving MCP process, keyed by the import’s `source_mapping_id`.
+
+For AsciiDoc collections, install the Asciidoc and mdconvert oPacks. Upload the folder or ZIP with relative paths intact so includes resolve. Changes to included files trigger reprocessing of their parent document. A missing required include or a cycle leaves the previous wiki page available.
+
+### Keep authored folder indexes
+
+By default, an imported `index.md` becomes its folder’s landing page with its Markdown and links intact. Preview link warnings if you flatten other pages. Choose **Folder indexes** in Studio or pass `indexpolicy=manage` to `/ingest` for Mini-A to generate navigation and treat incoming indexes as ordinary pages. The job option is `ingestindexpolicy`.
+
+If a source would replace an existing index, review the source and destination and select **Replace existing index** in Studio. In the console, run a dry run and pass `replaceindex=<preview-id>` to approve that revision pair. A changed revision requires a fresh preview. The previous index is backed up.

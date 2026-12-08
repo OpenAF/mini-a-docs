@@ -68,7 +68,7 @@ When many tools are active, `mcpproxy=true` can collapse them into a single `pro
 ```bash
 mini-a goal="compare release dates across APIs" \
   usetools=true mcpproxy=true \
-  mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-fin.yaml')]" \
+  mcp="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-fin.yaml')]" \
   useutils=true
 ```
 
@@ -78,7 +78,7 @@ mini-a can optionally start a localhost bridge that lets generated scripts list/
 
 ```bash
 mini-a useshell=true usetools=true mcpprogcall=true \
-  mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-web.yaml')]"
+  mcp="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-web.yaml')]"
 ```
 
 Useful controls include `mcpprogcallport`, `mcpprogcallmaxbytes`, `mcpprogcallresultttl`, `mcpprogcalltools`, and `mcpprogcallbatchmax`.
@@ -178,3 +178,18 @@ mini-a usetools=true
 | `shellallowpipes` | Allow shell pipes/redirection/control operators | `false` |
 
 All three can be combined. When the agent receives a goal, it selects the appropriate tool type based on the task.
+
+## Test an MCP server in the browser
+
+```bash
+mini-a mcptest=true onport=8888 mcp="(cmd: 'ojob mcps/mcp-time.yaml')"
+```
+
+Choose the connection, open a tool under **Requests**, fill in its arguments and select **Send**. Expand **Optional arguments** to include values such as zero or false. **Sent arguments** shows what reached the server. You can also enter an HTTP MCP URL in the browser. Local jobs and commands come from the launch configuration.
+
+Open **Flow** to follow a request or **History → Stats** for tool coverage, outcomes and time to first reply. **Tokens** estimates the size of the original result and compares alternative encodings. To connect manually, launch with `openbrowser=false` and enter the printed access token.
+
+<figure>
+  <a href="{{ '/assets/images/screenshots/mcp-browser-tester.png' | relative_url }}"><img src="{{ '/assets/images/screenshots/mcp-browser-tester.png' | relative_url }}" alt="MCP Tester with Sent arguments expanded above a completed timezone conversion response" loading="lazy" width="1230" height="850"></a>
+  <figcaption>Expand Sent arguments to verify the exact values used in the conversion from Lisbon to New York.</figcaption>
+</figure>

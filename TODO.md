@@ -111,3 +111,9 @@ The actual pinned-main Web interface was started with temporary history/settings
 - Refreshed the Simple conversation sidebar, Advanced Live activity and structured Settings editor. Added the Advanced History pane with Browser storage selected and the SVG actions menu with both PNG resolutions. The older Statistics, Prompt workspace, Browser storage preset and question-tool examples still illustrate their respective controls.
 - Re-recorded the interactive MCP tester connecting to the bundled time server, reporting negotiated capabilities and listing its tools. Feature availability in the recording reflects the local runtime.
 - Capture source was public main `ce842e3517231939df8301713f918856051e1133`. Chrome used temporary profiles and loopback demo servers. The Web conversation used a deterministic local provider. Studio used no model. The Settings value was an unapplied draft. The browser captures exclude browser chrome and credentials.
+
+## December 8, 2026 — Studio previews, Call flow and browser MCP Tester
+
+- Replaced the Wiki Studio Pages and Import images. The Team Handbook shows the current search toolbar and its separate reader button. A staged Markdown ZIP shows two proposed pages and the default **Preserve source indexes** policy.
+- Added the Office content picker showing one selected worksheet out of two, the Advanced Call flow diagram with its measurements table, and the MCP Tester's expanded **Sent arguments** and timezone conversion response.
+- Captured in Chrome from a clean archive of `f821606a8fbc8853ab403b3f56bc198568fd3f3f`. Public main `e3383e96c881d56d182bd7ef1b781854a1c90db9` differs only in the package manifest. The loopback demo used isolated data, an OpenAI-compatible test fixture, and the bundled time MCP server. The Studio examples stopped at preview and selection. The guides link each capture to its original image for closer reading.

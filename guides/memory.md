@@ -181,7 +181,7 @@ Models rarely call `memory_write` on their own, so `memoryreflect=true` (the def
 | `background` (default) | Queue a snapshot under `~/.openaf-mini-a/reflection-queue`; console and web sessions consume it once foreground work is idle |
 | `sync` | Reflect before the run returns (can delay completion) |
 
-In background mode, a one-shot CLI run processes at most one older job after printing its output and leaves the current job queued. Failed jobs stay inspectable after three attempts, and malformed files are renamed `.invalid`. The queue keeps up to 256 job files and never evicts pending ones. Use persistent memory channels if reflection must span CLI invocations. `memoryreflect=false` disables both queueing and consumption.
+With stores that can reopen in a later process (for example, `memoryuser=true`), a one-shot CLI run in background mode processes at most one older job after printing its output and leaves the current job queued. Failed jobs stay inspectable after three attempts, and malformed files are renamed `.invalid`. The queue keeps up to 256 job files and never evicts pending ones. For a one-shot run with in-memory stores, use `memoryreflectmode=sync` to reflect during finalization. Inspect queued jobs with `ojob utils/reflectionQueue.yaml details=true`. To process up to ten jobs for file-backed user memory, run `ojob utils/reflectionQueue.yaml action=drain memoryuser=true maxjobs=10` with the original destination settings. Preview cleanup with `action=prune olderdays=30` before adding `apply=true` to archive eligible jobs. `memoryreflect=false` disables both queueing and consumption.
 
 ---
 
@@ -265,4 +265,4 @@ Embeddings do not enable history or skills. History remains scoped to the active
 
 `embeddingmaxcalls=9` bounds each search to eight missing content vectors plus a query vector. Cold searches report partial semantic coverage and progressively fill the cache. Failures preserve lexical results; three consecutive failures trigger a 60-second cooldown. Text eligible for embedding is sent to the configured provider. Vectors are cached at `<conversation>.historyvm/embeddings.db` and `~/.mini-a/cache/skill-embeddings.db`; stop Mini-A before deleting caches to rebuild them.
 
-`/stats`, JSON exports and Advanced Statistics report calls, cache hits, failures, time and provider-reported usage separately from generative tokens. Missing usage is shown as unavailable. Wiki embeddings remain an evaluation facility and are **not enabled in ordinary wiki ingestion/search**; configuring this model does not switch wiki retrieval to vectors.
+`/stats`, JSON exports and Advanced Statistics report calls, cache hits, failures, time and provider-reported usage separately from generative tokens. Missing usage is shown as unavailable. Wiki graph reconciliation can use embeddings to rank candidates when `wikigraphreconcile=hybrid`. Ordinary wiki page search still uses its lexical and graph indexes.
