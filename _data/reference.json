@@ -15,7 +15,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5162,
+      "line": 5361,
       "runtime_default_line": null
     },
     {
@@ -32,7 +32,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5163,
+      "line": 5362,
       "runtime_default_line": null
     },
     {
@@ -48,7 +48,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5280,
+      "line": 5482,
       "runtime_default_line": null
     },
     {
@@ -65,7 +65,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5164,
+      "line": 5363,
       "runtime_default_line": null
     },
     {
@@ -81,7 +81,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5281,
+      "line": 5483,
       "runtime_default_line": null
     },
     {
@@ -97,7 +97,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5282,
+      "line": 5484,
       "runtime_default_line": null
     },
     {
@@ -115,8 +115,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5415,
-      "runtime_default_line": 20750
+      "line": 5634,
+      "runtime_default_line": 21175
     },
     {
       "name": "acceptancereview",
@@ -133,8 +133,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5414,
-      "runtime_default_line": 20749
+      "line": 5633,
+      "runtime_default_line": 21174
     },
     {
       "name": "adaptiverouting",
@@ -151,8 +151,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1241,
-      "runtime_default_line": 20722
+      "line": 1246,
+      "runtime_default_line": 21147
     },
     {
       "name": "advisorbudgetratio",
@@ -169,7 +169,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1162,
+      "line": 1167,
       "runtime_default_line": null
     },
     {
@@ -187,7 +187,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1161,
+      "line": 1166,
       "runtime_default_line": null
     },
     {
@@ -205,7 +205,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1157,
+      "line": 1162,
       "runtime_default_line": null
     },
     {
@@ -223,7 +223,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1156,
+      "line": 1161,
       "runtime_default_line": null
     },
     {
@@ -241,7 +241,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1159,
+      "line": 1164,
       "runtime_default_line": null
     },
     {
@@ -259,7 +259,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1160,
+      "line": 1165,
       "runtime_default_line": null
     },
     {
@@ -277,7 +277,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1158,
+      "line": 1163,
       "runtime_default_line": null
     },
     {
@@ -295,8 +295,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1144,
-      "runtime_default_line": 19023
+      "line": 1149,
+      "runtime_default_line": 19489
     },
     {
       "name": "agentcomms",
@@ -314,7 +314,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4980,
+      "line": 5178,
       "runtime_default_line": null
     },
     {
@@ -332,8 +332,8 @@
       ],
       "alias_for": "agent",
       "source": "USAGE.md",
-      "line": 4981,
-      "runtime_default_line": 19024
+      "line": 5179,
+      "runtime_default_line": 19490
     },
     {
       "name": "apiallow",
@@ -348,7 +348,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5262,
+      "line": 5464,
       "runtime_default_line": null
     },
     {
@@ -364,7 +364,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5263,
+      "line": 5465,
       "runtime_default_line": null
     },
     {
@@ -380,7 +380,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5215,
+      "line": 5414,
       "runtime_default_line": null
     },
     {
@@ -396,7 +396,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5214,
+      "line": 5413,
       "runtime_default_line": null
     },
     {
@@ -414,8 +414,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1467,
-      "runtime_default_line": 18962
+      "line": 1473,
+      "runtime_default_line": 19428
     },
     {
       "name": "autodelegation",
@@ -432,8 +432,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5186,
-      "runtime_default_line": 19007
+      "line": 5385,
+      "runtime_default_line": 19473
     },
     {
       "name": "autodelegationmaxperstep",
@@ -450,8 +450,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5187,
-      "runtime_default_line": 19009
+      "line": 5386,
+      "runtime_default_line": 19475
     },
     {
       "name": "autodelegationthreshold",
@@ -468,8 +468,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5188,
-      "runtime_default_line": 19008
+      "line": 5387,
+      "runtime_default_line": 19474
     },
     {
       "name": "baseline",
@@ -502,7 +502,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5208,
+      "line": 5407,
       "runtime_default_line": null
     },
     {
@@ -520,7 +520,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5064,
+      "line": 5263,
       "runtime_default_line": null
     },
     {
@@ -538,7 +538,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5065,
+      "line": 5264,
       "runtime_default_line": null
     },
     {
@@ -555,7 +555,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5055,
+      "line": 5254,
       "runtime_default_line": null
     },
     {
@@ -573,7 +573,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1032,
+      "line": 1037,
       "runtime_default_line": null
     },
     {
@@ -591,8 +591,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1019,
-      "runtime_default_line": 20661
+      "line": 1024,
+      "runtime_default_line": 21085
     },
     {
       "name": "checkall",
@@ -609,7 +609,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1211,
+      "line": 1216,
       "runtime_default_line": null
     },
     {
@@ -627,8 +627,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1346,
-      "runtime_default_line": 20677
+      "line": 1351,
+      "runtime_default_line": 21102
     },
     {
       "name": "compressgoalchars",
@@ -645,8 +645,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1348,
-      "runtime_default_line": 20679
+      "line": 1353,
+      "runtime_default_line": 21104
     },
     {
       "name": "compressgoaltokens",
@@ -663,8 +663,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1347,
-      "runtime_default_line": 20678
+      "line": 1352,
+      "runtime_default_line": 21103
     },
     {
       "name": "contextguard",
@@ -681,8 +681,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1478,
-      "runtime_default_line": 20673
+      "line": 1484,
+      "runtime_default_line": 21098
     },
     {
       "name": "contextguardbudget",
@@ -699,8 +699,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1479,
-      "runtime_default_line": 20674
+      "line": 1485,
+      "runtime_default_line": 21099
     },
     {
       "name": "contextvirtualization",
@@ -717,8 +717,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5004,
-      "runtime_default_line": 20670
+      "line": 5202,
+      "runtime_default_line": 21094
     },
     {
       "name": "contextvirtualizationshadow",
@@ -735,8 +735,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5005,
-      "runtime_default_line": 20671
+      "line": 5203,
+      "runtime_default_line": 21095
     },
     {
       "name": "contractargs",
@@ -753,7 +753,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5034,
+      "line": 5233,
       "runtime_default_line": null
     },
     {
@@ -771,7 +771,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5035,
+      "line": 5234,
       "runtime_default_line": null
     },
     {
@@ -789,8 +789,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1435,
-      "runtime_default_line": 20666
+      "line": 1441,
+      "runtime_default_line": 21090
     },
     {
       "name": "convertplan",
@@ -807,7 +807,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1192,
+      "line": 1197,
       "runtime_default_line": null
     },
     {
@@ -825,7 +825,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1021,
+      "line": 1026,
       "runtime_default_line": null
     },
     {
@@ -843,8 +843,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1024,
-      "runtime_default_line": 18965
+      "line": 1029,
+      "runtime_default_line": 19431
     },
     {
       "name": "debugdecch",
@@ -861,8 +861,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1026,
-      "runtime_default_line": 18967
+      "line": 1031,
+      "runtime_default_line": 19433
     },
     {
       "name": "debugfile",
@@ -879,7 +879,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1022,
+      "line": 1027,
       "runtime_default_line": null
     },
     {
@@ -897,8 +897,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1025,
-      "runtime_default_line": 18966
+      "line": 1030,
+      "runtime_default_line": 19432
     },
     {
       "name": "debugtrace",
@@ -914,7 +914,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1023,
+      "line": 1028,
       "runtime_default_line": null
     },
     {
@@ -932,8 +932,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1028,
-      "runtime_default_line": 18968
+      "line": 1033,
+      "runtime_default_line": 19434
     },
     {
       "name": "debugvisualch",
@@ -951,8 +951,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1027,
-      "runtime_default_line": 18969
+      "line": 1032,
+      "runtime_default_line": 19435
     },
     {
       "name": "deepresearch",
@@ -969,7 +969,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1079,
+      "line": 1087,
       "runtime_default_line": null
     },
     {
@@ -985,7 +985,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5264,
+      "line": 5466,
       "runtime_default_line": null
     },
     {
@@ -1003,8 +1003,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1106,
-      "runtime_default_line": 19004
+      "line": 1114,
+      "runtime_default_line": 19470
     },
     {
       "name": "delegationmaxdepth",
@@ -1022,8 +1022,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1103,
-      "runtime_default_line": 19001
+      "line": 1111,
+      "runtime_default_line": 19467
     },
     {
       "name": "delegationmaxrepairs",
@@ -1040,8 +1040,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1107,
-      "runtime_default_line": 19006
+      "line": 1115,
+      "runtime_default_line": 19472
     },
     {
       "name": "delegationmaxretries",
@@ -1059,8 +1059,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1108,
-      "runtime_default_line": 19005
+      "line": 1116,
+      "runtime_default_line": 19471
     },
     {
       "name": "delegationstalltimeout",
@@ -1077,8 +1077,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1105,
-      "runtime_default_line": 19003
+      "line": 1113,
+      "runtime_default_line": 19469
     },
     {
       "name": "delegationtimeout",
@@ -1095,8 +1095,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1104,
-      "runtime_default_line": 19002
+      "line": 1112,
+      "runtime_default_line": 19468
     },
     {
       "name": "dream",
@@ -1112,7 +1112,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5174,
+      "line": 5373,
       "runtime_default_line": null
     },
     {
@@ -1129,7 +1129,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1155,
+      "line": 1163,
       "runtime_default_line": null
     },
     {
@@ -1146,7 +1146,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1153,
+      "line": 1161,
       "runtime_default_line": null
     },
     {
@@ -1163,7 +1163,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5175,
+      "line": 5374,
       "runtime_default_line": null
     },
     {
@@ -1180,7 +1180,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1164,
+      "line": 1172,
       "runtime_default_line": null
     },
     {
@@ -1197,7 +1197,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5176,
+      "line": 5375,
       "runtime_default_line": null
     },
     {
@@ -1214,7 +1214,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1159,
+      "line": 1167,
       "runtime_default_line": null
     },
     {
@@ -1231,7 +1231,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1156,
+      "line": 1164,
       "runtime_default_line": null
     },
     {
@@ -1248,7 +1248,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1158,
+      "line": 1166,
       "runtime_default_line": null
     },
     {
@@ -1264,7 +1264,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5177,
+      "line": 5376,
       "runtime_default_line": null
     },
     {
@@ -1281,7 +1281,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1154,
+      "line": 1162,
       "runtime_default_line": null
     },
     {
@@ -1298,7 +1298,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5178,
+      "line": 5377,
       "runtime_default_line": null
     },
     {
@@ -1314,7 +1314,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5179,
+      "line": 5378,
       "runtime_default_line": null
     },
     {
@@ -1330,7 +1330,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5180,
+      "line": 5379,
       "runtime_default_line": null
     },
     {
@@ -1347,7 +1347,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1152,
+      "line": 1160,
       "runtime_default_line": null
     },
     {
@@ -1364,7 +1364,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1157,
+      "line": 1165,
       "runtime_default_line": null
     },
     {
@@ -1381,7 +1381,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1160,
+      "line": 1168,
       "runtime_default_line": null
     },
     {
@@ -1397,7 +1397,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 814,
+      "line": 818,
       "runtime_default_line": null
     },
     {
@@ -1415,8 +1415,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5015,
-      "runtime_default_line": 20760
+      "line": 5214,
+      "runtime_default_line": 21185
     },
     {
       "name": "earlystopthreshold",
@@ -1433,7 +1433,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1017,
+      "line": 1022,
       "runtime_default_line": null
     },
     {
@@ -1449,7 +1449,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5025,
+      "line": 5224,
       "runtime_default_line": null
     },
     {
@@ -1467,7 +1467,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 945,
+      "line": 952,
       "runtime_default_line": null
     },
     {
@@ -1485,7 +1485,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1163,
+      "line": 1168,
       "runtime_default_line": null
     },
     {
@@ -1501,7 +1501,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5242,
+      "line": 5444,
       "runtime_default_line": null
     },
     {
@@ -1517,7 +1517,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5252,
+      "line": 5454,
       "runtime_default_line": null
     },
     {
@@ -1533,7 +1533,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5243,
+      "line": 5445,
       "runtime_default_line": null
     },
     {
@@ -1549,7 +1549,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5244,
+      "line": 5446,
       "runtime_default_line": null
     },
     {
@@ -1565,7 +1565,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5245,
+      "line": 5447,
       "runtime_default_line": null
     },
     {
@@ -1581,7 +1581,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5253,
+      "line": 5455,
       "runtime_default_line": null
     },
     {
@@ -1597,7 +1597,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5246,
+      "line": 5448,
       "runtime_default_line": null
     },
     {
@@ -1615,7 +1615,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1165,
+      "line": 1170,
       "runtime_default_line": null
     },
     {
@@ -1633,7 +1633,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1166,
+      "line": 1171,
       "runtime_default_line": null
     },
     {
@@ -1649,7 +1649,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4979,
+      "line": 5177,
       "runtime_default_line": null
     },
     {
@@ -1667,7 +1667,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5090,
+      "line": 5289,
       "runtime_default_line": null
     },
     {
@@ -1685,7 +1685,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5091,
+      "line": 5290,
       "runtime_default_line": null
     },
     {
@@ -1703,7 +1703,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5092,
+      "line": 5291,
       "runtime_default_line": null
     },
     {
@@ -1719,7 +1719,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5254,
+      "line": 5456,
       "runtime_default_line": null
     },
     {
@@ -1729,7 +1729,7 @@
       "subgroup": "Tools and utilities",
       "type": "array",
       "default": "Unset; no additional fileallow restriction. Other tool and server restrictions still apply.",
-      "description": "Shared built-in file access allowlist. See [configuration and scope](https://github.com/OpenAF/mini-a/blob/ce842e3517231939df8301713f918856051e1133/USAGE.md#built-in-file-access-allowlist).",
+      "description": "Shared built-in file access allowlist. See [configuration and scope](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/USAGE.md#built-in-file-access-allowlist).",
       "applies_to": [
         "Console",
         "Agent job",
@@ -1737,7 +1737,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1343,
+      "line": 1348,
       "runtime_default_line": null
     },
     {
@@ -1755,8 +1755,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1193,
-      "runtime_default_line": 18973
+      "line": 1198,
+      "runtime_default_line": 19439
     },
     {
       "name": "forceupdates",
@@ -1773,8 +1773,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1198,
-      "runtime_default_line": 20698
+      "line": 1203,
+      "runtime_default_line": 21123
     },
     {
       "name": "forkdecide",
@@ -1792,8 +1792,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5189,
-      "runtime_default_line": 19016
+      "line": 5388,
+      "runtime_default_line": 19482
     },
     {
       "name": "forkpolicy",
@@ -1811,8 +1811,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5190,
-      "runtime_default_line": 19015
+      "line": 5389,
+      "runtime_default_line": 19481
     },
     {
       "name": "forkstatemaxbytes",
@@ -1830,8 +1830,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5191,
-      "runtime_default_line": 19014
+      "line": 5390,
+      "runtime_default_line": 19480
     },
     {
       "name": "format",
@@ -1848,7 +1848,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5227,
+      "line": 5429,
       "runtime_default_line": null
     },
     {
@@ -1866,7 +1866,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1010,
+      "line": 1015,
       "runtime_default_line": null
     },
     {
@@ -1884,7 +1884,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4982,
+      "line": 5180,
       "runtime_default_line": null
     },
     {
@@ -1902,7 +1902,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1164,
+      "line": 1169,
       "runtime_default_line": null
     },
     {
@@ -1920,7 +1920,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 943,
+      "line": 950,
       "runtime_default_line": null
     },
     {
@@ -1938,7 +1938,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1438,
+      "line": 1444,
       "runtime_default_line": null
     },
     {
@@ -1956,7 +1956,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1440,
+      "line": 1446,
       "runtime_default_line": null
     },
     {
@@ -1974,7 +1974,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1439,
+      "line": 1445,
       "runtime_default_line": null
     },
     {
@@ -1992,7 +1992,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4988,
+      "line": 5186,
       "runtime_default_line": null
     },
     {
@@ -2010,7 +2010,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4989,
+      "line": 5187,
       "runtime_default_line": null
     },
     {
@@ -2028,7 +2028,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4990,
+      "line": 5188,
       "runtime_default_line": null
     },
     {
@@ -2046,7 +2046,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4991,
+      "line": 5189,
       "runtime_default_line": null
     },
     {
@@ -2064,7 +2064,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4992,
+      "line": 5190,
       "runtime_default_line": null
     },
     {
@@ -2082,7 +2082,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4993,
+      "line": 5191,
       "runtime_default_line": null
     },
     {
@@ -2100,7 +2100,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4994,
+      "line": 5192,
       "runtime_default_line": null
     },
     {
@@ -2118,7 +2118,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4995,
+      "line": 5193,
       "runtime_default_line": null
     },
     {
@@ -2136,7 +2136,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4996,
+      "line": 5194,
       "runtime_default_line": null
     },
     {
@@ -2154,7 +2154,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4997,
+      "line": 5195,
       "runtime_default_line": null
     },
     {
@@ -2172,8 +2172,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5006,
-      "runtime_default_line": 20667
+      "line": 5205,
+      "runtime_default_line": 21091
     },
     {
       "name": "historyvmmode",
@@ -2190,8 +2190,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5007,
-      "runtime_default_line": 20668
+      "line": 5206,
+      "runtime_default_line": 21092
     },
     {
       "name": "historyvmshadow",
@@ -2208,8 +2208,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5008,
-      "runtime_default_line": 20669
+      "line": 5207,
+      "runtime_default_line": 21093
     },
     {
       "name": "homedir",
@@ -2226,7 +2226,23 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5026,
+      "line": 5225,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestaccesskey",
+      "category": "Evaluation and launchers",
+      "group": "evaluation-and-launchers",
+      "subgroup": "Standalone options",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Optional S3 access key. Also reads MINIA_INGEST_ACCESS_KEY",
+      "applies_to": [
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "mini-a-ingest.yaml",
+      "line": 63,
       "runtime_default_line": null
     },
     {
@@ -2244,7 +2260,75 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5165,
+      "line": 5364,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestargs",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "MCP tool arguments as JSON or SLON.",
+      "applies_to": [
+        "Console",
+        "Agent job",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1179,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestauthorization",
+      "category": "Evaluation and launchers",
+      "group": "evaluation-and-launchers",
+      "subgroup": "Standalone options",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Optional Browse API Authorization header. Also reads MINIA_INGEST_AUTHORIZATION",
+      "applies_to": [
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "mini-a-ingest.yaml",
+      "line": 69,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestbrowsemount",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Browse API mount URI.",
+      "applies_to": [
+        "Console",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1189,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestbrowseprefix",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Directory inside the Browse API mount.",
+      "applies_to": [
+        "Console",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1190,
       "runtime_default_line": null
     },
     {
@@ -2261,7 +2345,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1174,
+      "line": 1194,
       "runtime_default_line": null
     },
     {
@@ -2278,7 +2362,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1176,
+      "line": 1196,
       "runtime_default_line": null
     },
     {
@@ -2295,7 +2379,24 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1177,
+      "line": 1197,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestendpoint",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "AWS S3",
+      "description": "Optional S3 endpoint. Defaults to AWS S3.",
+      "applies_to": [
+        "Console",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1187,
       "runtime_default_line": null
     },
     {
@@ -2312,7 +2413,24 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1173,
+      "line": 1193,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestexcluderegex",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "JSON or SLON array of regular expressions matching source-relative paths.",
+      "applies_to": [
+        "Console",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1186,
       "runtime_default_line": null
     },
     {
@@ -2329,7 +2447,24 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1182,
+      "line": 1202,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestformat",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Set to asciidoc for a document URL without an AsciiDoc extension.",
+      "applies_to": [
+        "Console",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1192,
       "runtime_default_line": null
     },
     {
@@ -2346,7 +2481,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1172,
+      "line": 1185,
       "runtime_default_line": null
     },
     {
@@ -2364,7 +2499,43 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1181,
+      "line": 1201,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestindexpolicy",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "\"preserve\"",
+      "description": "Index policy: preserve source indexes or manage navigation.",
+      "applies_to": [
+        "Console",
+        "Agent job",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1182,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestlang",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "en",
+      "description": "YouTube caption language (default en).",
+      "applies_to": [
+        "Console",
+        "Agent job",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1177,
       "runtime_default_line": null
     },
     {
@@ -2382,7 +2553,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1170,
+      "line": 1183,
       "runtime_default_line": null
     },
     {
@@ -2399,7 +2570,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1183,
+      "line": 1203,
       "runtime_default_line": null
     },
     {
@@ -2416,7 +2587,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1175,
+      "line": 1195,
       "runtime_default_line": null
     },
     {
@@ -2434,7 +2605,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5166,
+      "line": 5365,
       "runtime_default_line": null
     },
     {
@@ -2452,7 +2623,56 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5167,
+      "line": 5366,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestregion",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Optional S3 source region.",
+      "applies_to": [
+        "Console",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1188,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestreplaceindex",
+      "category": "Evaluation and launchers",
+      "group": "evaluation-and-launchers",
+      "subgroup": "Standalone options",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Comma-separated replacement IDs from a fresh ingestion preview",
+      "applies_to": [
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "mini-a-ingest.yaml",
+      "line": 129,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestsecret",
+      "category": "Evaluation and launchers",
+      "group": "evaluation-and-launchers",
+      "subgroup": "Standalone options",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Optional S3 secret key. Also reads MINIA_INGEST_SECRET",
+      "applies_to": [
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "mini-a-ingest.yaml",
+      "line": 66,
       "runtime_default_line": null
     },
     {
@@ -2469,7 +2689,25 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1171,
+      "line": 1184,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestselection",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "MCP result field paths as JSON or SLON.",
+      "applies_to": [
+        "Console",
+        "Agent job",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1180,
       "runtime_default_line": null
     },
     {
@@ -2479,14 +2717,15 @@
       "subgroup": "Ingestion and absorption",
       "type": "string",
       "default": "Unset; see conditional behavior below.",
-      "description": "Folder, git repository or page URL to ingest into the wiki.",
+      "description": "Path, URL, video ID or configured MCP connection ID to ingest into the wiki.",
       "applies_to": [
         "Console",
+        "Agent job",
         "Ingestion job"
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1168,
+      "line": 1176,
       "runtime_default_line": null
     },
     {
@@ -2504,7 +2743,42 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5168,
+      "line": 5367,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingestsourcelinks",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "JSON or SLON map with browser, prefix and raw source citation settings.",
+      "applies_to": [
+        "Console",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1191,
+      "runtime_default_line": null
+    },
+    {
+      "name": "ingesttool",
+      "category": "Memory and knowledge",
+      "group": "memory-and-knowledge",
+      "subgroup": "Ingestion and absorption",
+      "type": "string",
+      "default": "Unset; see conditional behavior below.",
+      "description": "Tool on the configured MCP connection.",
+      "applies_to": [
+        "Console",
+        "Agent job",
+        "Ingestion job"
+      ],
+      "alias_for": null,
+      "source": "js/session/mini-a-session.js",
+      "line": 1178,
       "runtime_default_line": null
     },
     {
@@ -2514,14 +2788,15 @@
       "subgroup": "Ingestion and absorption",
       "type": "string",
       "default": "auto",
-      "description": "Ingest source type: markdown, repo or url (auto-detected when unset).",
+      "description": "Ingest source type: markdown, repo, url, s3, s3browse, youtube or mcp (auto-detected when unset).",
       "applies_to": [
         "Console",
+        "Agent job",
         "Ingestion job"
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1169,
+      "line": 1181,
       "runtime_default_line": null
     },
     {
@@ -2555,8 +2830,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1344,
-      "runtime_default_line": 20660
+      "line": 1349,
+      "runtime_default_line": 21084
     },
     {
       "name": "lcbudget",
@@ -2573,7 +2848,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1168,
+      "line": 1173,
       "runtime_default_line": null
     },
     {
@@ -2591,7 +2866,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1153,
+      "line": 1158,
       "runtime_default_line": null
     },
     {
@@ -2609,7 +2884,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1167,
+      "line": 1172,
       "runtime_default_line": null
     },
     {
@@ -2627,7 +2902,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1171,
+      "line": 1176,
       "runtime_default_line": null
     },
     {
@@ -2637,7 +2912,7 @@
       "subgroup": "Decisions and advisors",
       "type": "boolean",
       "default": "`false`",
-      "description": "Replace corrective LC JSON retries with a capture-only `submit_reply` MCP tool call on OpenAI-compatible (`type=openai`) and Ollama adapters. Enable with `lcreplytool=true lcjsonretries=1`. OpenAI recovery requests force that tool; Ollama receives only that tool plus explicit instructions. One valid single-action payload returns to the normal dispatcher; missing, malformed, or multiple calls leave recovery unsuccessful. Unsupported adapters keep the text retry. This uses the existing `lcjsonretries` budget and LC token accounting; it requires neither `usetools=true` nor `usejsontool=true`. See [reply recovery details](https://github.com/OpenAF/mini-a/blob/ce842e3517231939df8301713f918856051e1133/docs/REPLY-JSON.md).",
+      "description": "Replace corrective LC JSON retries with a capture-only `submit_reply` MCP tool call on OpenAI-compatible (`type=openai`) and Ollama adapters. Enable with `lcreplytool=true lcjsonretries=1`. OpenAI recovery requests force that tool; Ollama receives only that tool plus explicit instructions. One valid single-action payload returns to the normal dispatcher; missing, malformed, or multiple calls leave recovery unsuccessful. Unsupported adapters keep the text retry. This uses the existing `lcjsonretries` budget and LC token accounting; it requires neither `usetools=true` nor `usejsontool=true`. See [reply recovery details](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/docs/REPLY-JSON.md).",
       "applies_to": [
         "Console",
         "Agent job",
@@ -2645,7 +2920,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1169,
+      "line": 1174,
       "runtime_default_line": null
     },
     {
@@ -2663,8 +2938,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1376,
-      "runtime_default_line": 20665
+      "line": 1382,
+      "runtime_default_line": 21089
     },
     {
       "name": "llmcomplexity",
@@ -2681,8 +2956,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1172,
-      "runtime_default_line": 18956
+      "line": 1177,
+      "runtime_default_line": 19422
     },
     {
       "name": "logpromptheaders",
@@ -2699,7 +2974,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5235,
+      "line": 5437,
       "runtime_default_line": null
     },
     {
@@ -2715,7 +2990,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 815,
+      "line": 819,
       "runtime_default_line": null
     },
     {
@@ -2734,8 +3009,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1102,
-      "runtime_default_line": 19000
+      "line": 1110,
+      "runtime_default_line": 19466
     },
     {
       "name": "maxcontent",
@@ -2752,7 +3027,7 @@
       ],
       "alias_for": "maxcontext",
       "source": "USAGE.md",
-      "line": 1349,
+      "line": 1354,
       "runtime_default_line": null
     },
     {
@@ -2771,8 +3046,27 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1345,
-      "runtime_default_line": 20672
+      "line": 1350,
+      "runtime_default_line": 21096
+    },
+    {
+      "name": "maxcontextdiscovery",
+      "category": "Session",
+      "group": "session",
+      "subgroup": "Context management",
+      "type": "boolean",
+      "default": "false",
+      "description": "Discover the selected model's context limits for display. Mini-A uses discovery for request budgeting when `maxcontext` is zero or omitted. An explicit positive limit takes precedence for request budgeting.",
+      "applies_to": [
+        "Console",
+        "Agent job",
+        "Web startup",
+        "Worker startup"
+      ],
+      "alias_for": null,
+      "source": "USAGE.md",
+      "line": 1355,
+      "runtime_default_line": 21097
     },
     {
       "name": "maxcycles",
@@ -2789,7 +3083,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1080,
+      "line": 1088,
       "runtime_default_line": null
     },
     {
@@ -2807,7 +3101,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5009,
+      "line": 5208,
       "runtime_default_line": null
     },
     {
@@ -2823,7 +3117,7 @@
       ],
       "alias_for": null,
       "source": "mini-a-ingest.yaml",
-      "line": 43,
+      "line": 88,
       "runtime_default_line": null
     },
     {
@@ -2842,8 +3136,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1015,
-      "runtime_default_line": 20656
+      "line": 1020,
+      "runtime_default_line": 21080
     },
     {
       "name": "maxtimeout",
@@ -2858,7 +3152,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5265,
+      "line": 5467,
       "runtime_default_line": null
     },
     {
@@ -2876,8 +3170,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1016,
-      "runtime_default_line": 20657
+      "line": 1021,
+      "runtime_default_line": 21081
     },
     {
       "name": "mcp",
@@ -2890,11 +3184,12 @@
       "applies_to": [
         "Console",
         "Agent job",
-        "Web startup"
+        "Web startup",
+        "Ingestion job"
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1233,
+      "line": 1238,
       "runtime_default_line": null
     },
     {
@@ -2912,7 +3207,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1237,
+      "line": 1242,
       "runtime_default_line": null
     },
     {
@@ -2930,8 +3225,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1239,
-      "runtime_default_line": 18950
+      "line": 1244,
+      "runtime_default_line": 19416
     },
     {
       "name": "mcpprogcall",
@@ -2948,8 +3243,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1247,
-      "runtime_default_line": 19017
+      "line": 1252,
+      "runtime_default_line": 19483
     },
     {
       "name": "mcpprogcallbatchmax",
@@ -2966,8 +3261,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1252,
-      "runtime_default_line": 19022
+      "line": 1257,
+      "runtime_default_line": 19488
     },
     {
       "name": "mcpprogcallmaxbytes",
@@ -2984,8 +3279,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1249,
-      "runtime_default_line": 19019
+      "line": 1254,
+      "runtime_default_line": 19485
     },
     {
       "name": "mcpprogcallport",
@@ -3002,8 +3297,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1248,
-      "runtime_default_line": 19018
+      "line": 1253,
+      "runtime_default_line": 19484
     },
     {
       "name": "mcpprogcallresultttl",
@@ -3020,8 +3315,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1250,
-      "runtime_default_line": 19020
+      "line": 1255,
+      "runtime_default_line": 19486
     },
     {
       "name": "mcpprogcalltools",
@@ -3038,8 +3333,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1251,
-      "runtime_default_line": 19021
+      "line": 1256,
+      "runtime_default_line": 19487
     },
     {
       "name": "mcpproxy",
@@ -3048,7 +3343,7 @@
       "subgroup": "MCP proxy and programmatic calls",
       "type": "boolean",
       "default": "false",
-      "description": "Aggregate all MCP connections (including `mcp=\"...\"` and `useutils=true`) through a single proxy interface that exposes a `proxy-dispatch` tool. This reduces context usage by presenting only one tool to the LLM instead of exposing all tools from all connections individually. The LLM can use `proxy-dispatch` to list, search, and call tools across all downstream MCP connections. For large payloads, `proxy-dispatch` also supports `argumentsFile` (load arguments from JSON file) and `resultToFile=true` (store result in temporary JSON `resultFile`). Prefer this for large input/output when `useutils=true` (recommended) or `useshell=true readwrite=true`. See [docs/MCPPROXY-FEATURE.md](https://github.com/OpenAF/mini-a/blob/ce842e3517231939df8301713f918856051e1133/docs/MCPPROXY-FEATURE.md) for flow diagrams and advanced usage notes.",
+      "description": "Aggregate all MCP connections (including `mcp=\"...\"` and `useutils=true`) through a single proxy interface that exposes a `proxy-dispatch` tool. This reduces context usage by presenting only one tool to the LLM instead of exposing all tools from all connections individually. The LLM can use `proxy-dispatch` to list, search, and call tools across all downstream MCP connections. For large payloads, `proxy-dispatch` also supports `argumentsFile` (load arguments from JSON file) and `resultToFile=true` (store result in temporary JSON `resultFile`). Prefer this for large input/output when `useutils=true` (recommended) or `useshell=true readwrite=true`. See [docs/MCPPROXY-FEATURE.md](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/docs/MCPPROXY-FEATURE.md) for flow diagrams and advanced usage notes.",
       "applies_to": [
         "Console",
         "Agent job",
@@ -3056,8 +3351,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1240,
-      "runtime_default_line": 20716
+      "line": 1245,
+      "runtime_default_line": 21141
     },
     {
       "name": "mcpproxyallow",
@@ -3074,8 +3369,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5081,
-      "runtime_default_line": 20720
+      "line": 5280,
+      "runtime_default_line": 21145
     },
     {
       "name": "mcpproxydeny",
@@ -3092,8 +3387,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5082,
-      "runtime_default_line": 20721
+      "line": 5281,
+      "runtime_default_line": 21146
     },
     {
       "name": "mcpproxynative",
@@ -3110,8 +3405,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5083,
-      "runtime_default_line": 20717
+      "line": 5282,
+      "runtime_default_line": 21142
     },
     {
       "name": "mcpproxythreshold",
@@ -3128,8 +3423,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5084,
-      "runtime_default_line": 20718
+      "line": 5283,
+      "runtime_default_line": 21143
     },
     {
       "name": "mcpproxytoon",
@@ -3146,8 +3441,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1246,
-      "runtime_default_line": 20719
+      "line": 1251,
+      "runtime_default_line": 21144
     },
     {
       "name": "mcptest",
@@ -3156,13 +3451,13 @@
       "subgroup": "MCP connections",
       "type": "boolean",
       "default": "`false`",
-      "description": "Start the MCP test mode instead of the console.",
+      "description": "Start the MCP tester. Supply `onport=<port>` for the browser interface.",
       "applies_to": [
         "Console"
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5074,
+      "line": 5273,
       "runtime_default_line": null
     },
     {
@@ -3178,7 +3473,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5075,
+      "line": 5274,
       "runtime_default_line": null
     },
     {
@@ -3196,8 +3491,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1048,
-      "runtime_default_line": 20740
+      "line": 1053,
+      "runtime_default_line": 21165
     },
     {
       "name": "memorybudget",
@@ -3214,8 +3509,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1054,
-      "runtime_default_line": 20756
+      "line": 1059,
+      "runtime_default_line": 21181
     },
     {
       "name": "memorycandidatedays",
@@ -3232,8 +3527,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1060,
-      "runtime_default_line": 20754
+      "line": 1065,
+      "runtime_default_line": 21179
     },
     {
       "name": "memorych",
@@ -3250,8 +3545,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1039,
-      "runtime_default_line": 20730
+      "line": 1044,
+      "runtime_default_line": 21155
     },
     {
       "name": "memorycompactevery",
@@ -3268,8 +3563,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1046,
-      "runtime_default_line": 20736
+      "line": 1051,
+      "runtime_default_line": 21161
     },
     {
       "name": "memorydedup",
@@ -3286,8 +3581,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1047,
-      "runtime_default_line": 20737
+      "line": 1052,
+      "runtime_default_line": 21162
     },
     {
       "name": "memoryindexttldays",
@@ -3304,8 +3599,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1049,
-      "runtime_default_line": 20741
+      "line": 1054,
+      "runtime_default_line": 21166
     },
     {
       "name": "memoryinject",
@@ -3322,8 +3617,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1052,
-      "runtime_default_line": 20742
+      "line": 1057,
+      "runtime_default_line": 21167
     },
     {
       "name": "memoryman",
@@ -3338,7 +3633,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1175,
+      "line": 1180,
       "runtime_default_line": null
     },
     {
@@ -3356,8 +3651,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1045,
-      "runtime_default_line": 20735
+      "line": 1050,
+      "runtime_default_line": 21160
     },
     {
       "name": "memorymaxpersection",
@@ -3374,8 +3669,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1044,
-      "runtime_default_line": 20734
+      "line": 1049,
+      "runtime_default_line": 21159
     },
     {
       "name": "memorymd",
@@ -3392,8 +3687,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 780,
-      "runtime_default_line": 20746
+      "line": 784,
+      "runtime_default_line": 21171
     },
     {
       "name": "memorypersistevery",
@@ -3410,8 +3705,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1062,
-      "runtime_default_line": 20758
+      "line": 1067,
+      "runtime_default_line": 21183
     },
     {
       "name": "memorypromote",
@@ -3428,8 +3723,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1050,
-      "runtime_default_line": 20738
+      "line": 1055,
+      "runtime_default_line": 21163
     },
     {
       "name": "memoryreflect",
@@ -3446,8 +3741,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1056,
-      "runtime_default_line": 20747
+      "line": 1061,
+      "runtime_default_line": 21172
     },
     {
       "name": "memoryreflectmin",
@@ -3464,8 +3759,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1059,
-      "runtime_default_line": 20753
+      "line": 1064,
+      "runtime_default_line": 21178
     },
     {
       "name": "memoryreflectmode",
@@ -3482,8 +3777,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1057,
-      "runtime_default_line": 20748
+      "line": 1062,
+      "runtime_default_line": 21173
     },
     {
       "name": "memoryreflectmodel",
@@ -3500,8 +3795,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1058,
-      "runtime_default_line": 20752
+      "line": 1063,
+      "runtime_default_line": 21177
     },
     {
       "name": "memoryrelevantcap",
@@ -3518,8 +3813,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1053,
-      "runtime_default_line": 20743
+      "line": 1058,
+      "runtime_default_line": 21168
     },
     {
       "name": "memoryscope",
@@ -3536,8 +3831,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1037,
-      "runtime_default_line": 20728
+      "line": 1042,
+      "runtime_default_line": 21153
     },
     {
       "name": "memorysearchbudget",
@@ -3554,8 +3849,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1055,
-      "runtime_default_line": 20757
+      "line": 1060,
+      "runtime_default_line": 21182
     },
     {
       "name": "memorysessionch",
@@ -3572,8 +3867,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1043,
-      "runtime_default_line": 20731
+      "line": 1048,
+      "runtime_default_line": 21156
     },
     {
       "name": "memorysessionheader",
@@ -3590,7 +3885,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5113,
+      "line": 5312,
       "runtime_default_line": null
     },
     {
@@ -3608,8 +3903,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1038,
-      "runtime_default_line": 20729
+      "line": 1043,
+      "runtime_default_line": 21154
     },
     {
       "name": "memorysessionmaxdays",
@@ -3626,8 +3921,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1061,
-      "runtime_default_line": 20755
+      "line": 1066,
+      "runtime_default_line": 21180
     },
     {
       "name": "memorystaledays",
@@ -3644,8 +3939,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1051,
-      "runtime_default_line": 20739
+      "line": 1056,
+      "runtime_default_line": 21164
     },
     {
       "name": "memoryuser",
@@ -3662,8 +3957,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1041,
-      "runtime_default_line": 20732
+      "line": 1046,
+      "runtime_default_line": 21157
     },
     {
       "name": "memoryusersession",
@@ -3680,8 +3975,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1042,
-      "runtime_default_line": 20733
+      "line": 1047,
+      "runtime_default_line": 21158
     },
     {
       "name": "memorywritemax",
@@ -3698,8 +3993,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5114,
-      "runtime_default_line": 20745
+      "line": 5313,
+      "runtime_default_line": 21170
     },
     {
       "name": "metricsch",
@@ -3716,8 +4011,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1040,
-      "runtime_default_line": 18964
+      "line": 1045,
+      "runtime_default_line": 19430
     },
     {
       "name": "mini-a-docs",
@@ -3734,8 +4029,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1388,
-      "runtime_default_line": 20710
+      "line": 1394,
+      "runtime_default_line": 21135
     },
     {
       "name": "miniadocs",
@@ -3752,7 +4047,7 @@
       ],
       "alias_for": "mini-a-docs",
       "source": "USAGE.md",
-      "line": 1389,
+      "line": 1395,
       "runtime_default_line": null
     },
     {
@@ -3762,14 +4057,14 @@
       "subgroup": "Console and editor",
       "type": "string",
       "default": "Unset; see conditional behavior below.",
-      "description": "Apply a preset or comma-separated list of presets from [`mini-a-modes.yaml`](https://github.com/OpenAF/mini-a/blob/ce842e3517231939df8301713f918856051e1133/mini-a-modes.yaml), `~/.openaf-mini-a_modes.yaml`, or `~/.openaf-mini-a/modes.yaml` to prefill a bundle of related flags",
+      "description": "Apply a preset or comma-separated list of presets from [`mini-a-modes.yaml`](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/mini-a-modes.yaml), `~/.openaf-mini-a_modes.yaml`, or `~/.openaf-mini-a/modes.yaml` to prefill a bundle of related flags",
       "applies_to": [
         "Console",
         "Agent job"
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1143,
+      "line": 1148,
       "runtime_default_line": null
     },
     {
@@ -3789,8 +4084,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1066,
-      "runtime_default_line": 18926
+      "line": 1074,
+      "runtime_default_line": 19392
     },
     {
       "name": "modeldec",
@@ -3799,7 +4094,7 @@
       "subgroup": "Model selection",
       "type": "string",
       "default": "Unset.",
-      "description": "Override `OAF_DECIDE_MODEL` with a SLON/JSON configuration for this run. Select interactively with `/model dec`; `/models` displays the decision slot. See [Decisions](https://github.com/OpenAF/mini-a/blob/ce842e3517231939df8301713f918856051e1133/docs/DECISIONS.md).",
+      "description": "Override `OAF_DECIDE_MODEL` with a SLON/JSON configuration for this run. Select interactively with `/model dec`; `/models` displays the decision slot. See [Decisions](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/docs/DECISIONS.md).",
       "applies_to": [
         "Console",
         "Agent job",
@@ -3807,8 +4102,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1147,
-      "runtime_default_line": 18930
+      "line": 1152,
+      "runtime_default_line": 19396
     },
     {
       "name": "modellc",
@@ -3825,8 +4120,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1149,
-      "runtime_default_line": 18927
+      "line": 1154,
+      "runtime_default_line": 19393
     },
     {
       "name": "modellock",
@@ -3843,7 +4138,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1154,
+      "line": 1159,
       "runtime_default_line": null
     },
     {
@@ -3859,7 +4154,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5294,
+      "line": 5496,
       "runtime_default_line": null
     },
     {
@@ -3877,7 +4172,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1155,
+      "line": 1160,
       "runtime_default_line": null
     },
     {
@@ -3895,8 +4190,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1151,
-      "runtime_default_line": 18928
+      "line": 1156,
+      "runtime_default_line": 19394
     },
     {
       "name": "modelvisual",
@@ -3914,8 +4209,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1150,
-      "runtime_default_line": 18929
+      "line": 1155,
+      "runtime_default_line": 19395
     },
     {
       "name": "noagentsmd",
@@ -3932,8 +4227,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1475,
-      "runtime_default_line": 20701
+      "line": 1481,
+      "runtime_default_line": 21126
     },
     {
       "name": "noisytools",
@@ -3950,8 +4245,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5192,
-      "runtime_default_line": 19010
+      "line": 5391,
+      "runtime_default_line": 19476
     },
     {
       "name": "nologtrunc",
@@ -3966,7 +4261,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1030,
+      "line": 1035,
       "runtime_default_line": null
     },
     {
@@ -3984,8 +4279,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1472,
-      "runtime_default_line": 20700
+      "line": 1478,
+      "runtime_default_line": 21125
     },
     {
       "name": "officeparts",
@@ -4000,7 +4295,7 @@
       ],
       "alias_for": null,
       "source": "mini-a-ingest.yaml",
-      "line": 39,
+      "line": 84,
       "runtime_default_line": null
     },
     {
@@ -4018,7 +4313,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5209,
+      "line": 5408,
       "runtime_default_line": null
     },
     {
@@ -4036,7 +4331,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5049,
+      "line": 5248,
       "runtime_default_line": null
     },
     {
@@ -4054,7 +4349,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5417,
+      "line": 5636,
       "runtime_default_line": null
     },
     {
@@ -4071,7 +4366,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 763,
+      "line": 767,
       "runtime_default_line": null
     },
     {
@@ -4088,7 +4383,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 765,
+      "line": 769,
       "runtime_default_line": null
     },
     {
@@ -4105,7 +4400,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 769,
+      "line": 773,
       "runtime_default_line": null
     },
     {
@@ -4122,7 +4417,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 772,
+      "line": 776,
       "runtime_default_line": null
     },
     {
@@ -4139,7 +4434,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 770,
+      "line": 774,
       "runtime_default_line": null
     },
     {
@@ -4156,7 +4451,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 768,
+      "line": 772,
       "runtime_default_line": null
     },
     {
@@ -4173,7 +4468,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 771,
+      "line": 775,
       "runtime_default_line": null
     },
     {
@@ -4191,8 +4486,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1461,
-      "runtime_default_line": 20663
+      "line": 1467,
+      "runtime_default_line": 21087
     },
     {
       "name": "outfileall",
@@ -4209,8 +4504,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1462,
-      "runtime_default_line": 20664
+      "line": 1468,
+      "runtime_default_line": 21088
     },
     {
       "name": "output",
@@ -4224,8 +4519,8 @@
         "Evaluation test job"
       ],
       "alias_for": null,
-      "source": "mini-a-eval.yaml",
-      "line": 31,
+      "source": "js/session/mini-a-session.js",
+      "line": 3652,
       "runtime_default_line": null
     },
     {
@@ -4243,8 +4538,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1463,
-      "runtime_default_line": 20695
+      "line": 1469,
+      "runtime_default_line": 21120
     },
     {
       "name": "path",
@@ -4259,7 +4554,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5210,
+      "line": 5409,
       "runtime_default_line": null
     },
     {
@@ -4277,7 +4572,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1084,
+      "line": 1092,
       "runtime_default_line": null
     },
     {
@@ -4295,7 +4590,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1189,
+      "line": 1194,
       "runtime_default_line": null
     },
     {
@@ -4313,8 +4608,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1187,
-      "runtime_default_line": 20693
+      "line": 1192,
+      "runtime_default_line": 21118
     },
     {
       "name": "planformat",
@@ -4331,8 +4626,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1188,
-      "runtime_default_line": 20694
+      "line": 1193,
+      "runtime_default_line": 21119
     },
     {
       "name": "planlog",
@@ -4349,8 +4644,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1199,
-      "runtime_default_line": 20699
+      "line": 1204,
+      "runtime_default_line": 21124
     },
     {
       "name": "planmode",
@@ -4367,7 +4662,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1186,
+      "line": 1191,
       "runtime_default_line": null
     },
     {
@@ -4385,7 +4680,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1194,
+      "line": 1199,
       "runtime_default_line": null
     },
     {
@@ -4401,7 +4696,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1191,
+      "line": 1211,
       "runtime_default_line": null
     },
     {
@@ -4417,7 +4712,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1200,
+      "line": 1220,
       "runtime_default_line": null
     },
     {
@@ -4433,7 +4728,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1199,
+      "line": 1219,
       "runtime_default_line": null
     },
     {
@@ -4449,7 +4744,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1197,
+      "line": 1217,
       "runtime_default_line": null
     },
     {
@@ -4465,7 +4760,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1201,
+      "line": 1221,
       "runtime_default_line": null
     },
     {
@@ -4481,7 +4776,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1193,
+      "line": 1213,
       "runtime_default_line": null
     },
     {
@@ -4497,7 +4792,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1192,
+      "line": 1212,
       "runtime_default_line": null
     },
     {
@@ -4513,7 +4808,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1195,
+      "line": 1215,
       "runtime_default_line": null
     },
     {
@@ -4529,7 +4824,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1190,
+      "line": 1210,
       "runtime_default_line": null
     },
     {
@@ -4546,7 +4841,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5093,
+      "line": 5292,
       "runtime_default_line": null
     },
     {
@@ -4562,7 +4857,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1194,
+      "line": 1214,
       "runtime_default_line": null
     },
     {
@@ -4578,7 +4873,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1198,
+      "line": 1218,
       "runtime_default_line": null
     },
     {
@@ -4595,7 +4890,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5094,
+      "line": 5293,
       "runtime_default_line": null
     },
     {
@@ -4612,7 +4907,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5095,
+      "line": 5294,
       "runtime_default_line": null
     },
     {
@@ -4628,7 +4923,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1196,
+      "line": 1216,
       "runtime_default_line": null
     },
     {
@@ -4646,7 +4941,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5066,
+      "line": 5265,
       "runtime_default_line": null
     },
     {
@@ -4664,7 +4959,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5067,
+      "line": 5266,
       "runtime_default_line": null
     },
     {
@@ -4682,8 +4977,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1033,
-      "runtime_default_line": 18921
+      "line": 1038,
+      "runtime_default_line": 19387
     },
     {
       "name": "proxyargrepair",
@@ -4700,8 +4995,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5416,
-      "runtime_default_line": 20751
+      "line": 5635,
+      "runtime_default_line": 21176
     },
     {
       "name": "raw",
@@ -4718,7 +5013,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1029,
+      "line": 1034,
       "runtime_default_line": null
     },
     {
@@ -4736,8 +5031,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1481,
-      "runtime_default_line": 20676
+      "line": 1487,
+      "runtime_default_line": 21101
     },
     {
       "name": "readwrite",
@@ -4754,7 +5049,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1210,
+      "line": 1215,
       "runtime_default_line": null
     },
     {
@@ -4771,7 +5066,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1436,
+      "line": 1442,
       "runtime_default_line": null
     },
     {
@@ -4789,7 +5084,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1191,
+      "line": 1196,
       "runtime_default_line": null
     },
     {
@@ -4807,8 +5102,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5016,
-      "runtime_default_line": 20762
+      "line": 5215,
+      "runtime_default_line": 21187
     },
     {
       "name": "reusecontract",
@@ -4825,7 +5120,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5036,
+      "line": 5235,
       "runtime_default_line": null
     },
     {
@@ -4843,8 +5138,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1243,
-      "runtime_default_line": 20724
+      "line": 1248,
+      "runtime_default_line": 21149
     },
     {
       "name": "routerdeny",
@@ -4861,8 +5156,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1244,
-      "runtime_default_line": 20725
+      "line": 1249,
+      "runtime_default_line": 21150
     },
     {
       "name": "routerorder",
@@ -4879,8 +5174,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1242,
-      "runtime_default_line": 20723
+      "line": 1247,
+      "runtime_default_line": 21148
     },
     {
       "name": "routerproxythreshold",
@@ -4897,8 +5192,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1245,
-      "runtime_default_line": 20726
+      "line": 1250,
+      "runtime_default_line": 21151
     },
     {
       "name": "rpm",
@@ -4915,8 +5210,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1484,
-      "runtime_default_line": 20654
+      "line": 1490,
+      "runtime_default_line": 21078
     },
     {
       "name": "rtm",
@@ -4933,7 +5228,7 @@
       ],
       "alias_for": "rpm",
       "source": "USAGE.md",
-      "line": 1486,
+      "line": 1492,
       "runtime_default_line": null
     },
     {
@@ -4951,8 +5246,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1350,
-      "runtime_default_line": 20680
+      "line": 1356,
+      "runtime_default_line": 21105
     },
     {
       "name": "runid",
@@ -4969,8 +5264,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5017,
-      "runtime_default_line": 20761
+      "line": 5216,
+      "runtime_default_line": 21186
     },
     {
       "name": "runmaxtimems",
@@ -4988,8 +5283,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 999,
-      "runtime_default_line": 20659
+      "line": 1006,
+      "runtime_default_line": 21083
     },
     {
       "name": "runmaxtokens",
@@ -5007,8 +5302,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 998,
-      "runtime_default_line": 20658
+      "line": 1005,
+      "runtime_default_line": 21082
     },
     {
       "name": "runroot",
@@ -5025,8 +5320,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5018,
-      "runtime_default_line": 20764
+      "line": 5217,
+      "runtime_default_line": 21189
     },
     {
       "name": "runstatus",
@@ -5042,8 +5337,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5019,
-      "runtime_default_line": 20763
+      "line": 5218,
+      "runtime_default_line": 21188
     },
     {
       "name": "s3artifactbundle",
@@ -5060,7 +5355,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1100,
+      "line": 1105,
       "runtime_default_line": null
     },
     {
@@ -5078,8 +5373,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1206,
-      "runtime_default_line": 20684
+      "line": 1211,
+      "runtime_default_line": 21109
     },
     {
       "name": "sandboxprofile",
@@ -5096,8 +5391,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1205,
-      "runtime_default_line": 20683
+      "line": 1210,
+      "runtime_default_line": 21108
     },
     {
       "name": "savecontract",
@@ -5114,7 +5409,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5037,
+      "line": 5236,
       "runtime_default_line": null
     },
     {
@@ -5132,8 +5427,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1195,
-      "runtime_default_line": 18974
+      "line": 1200,
+      "runtime_default_line": 19440
     },
     {
       "name": "scenario",
@@ -5148,7 +5443,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5255,
+      "line": 5457,
       "runtime_default_line": null
     },
     {
@@ -5164,7 +5459,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5256,
+      "line": 5458,
       "runtime_default_line": null
     },
     {
@@ -5182,7 +5477,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1174,
+      "line": 1179,
       "runtime_default_line": null
     },
     {
@@ -5200,7 +5495,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1238,
+      "line": 1243,
       "runtime_default_line": null
     },
     {
@@ -5218,8 +5513,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1203,
-      "runtime_default_line": 20681
+      "line": 1208,
+      "runtime_default_line": 21106
     },
     {
       "name": "shellallow",
@@ -5236,8 +5531,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1212,
-      "runtime_default_line": 20685
+      "line": 1217,
+      "runtime_default_line": 21110
     },
     {
       "name": "shellallowpipes",
@@ -5254,7 +5549,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1213,
+      "line": 1218,
       "runtime_default_line": null
     },
     {
@@ -5272,8 +5567,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1214,
-      "runtime_default_line": 20686
+      "line": 1219,
+      "runtime_default_line": 21111
     },
     {
       "name": "shellbatch",
@@ -5290,7 +5585,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1215,
+      "line": 1220,
       "runtime_default_line": null
     },
     {
@@ -5308,8 +5603,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1216,
-      "runtime_default_line": 20687
+      "line": 1221,
+      "runtime_default_line": 21112
     },
     {
       "name": "shellguardask",
@@ -5326,8 +5621,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1217,
-      "runtime_default_line": 20688
+      "line": 1222,
+      "runtime_default_line": 21113
     },
     {
       "name": "shellguarddeny",
@@ -5344,8 +5639,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1218,
-      "runtime_default_line": 20689
+      "line": 1223,
+      "runtime_default_line": 21114
     },
     {
       "name": "shellguardtimeout",
@@ -5362,8 +5657,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1219,
-      "runtime_default_line": 20690
+      "line": 1224,
+      "runtime_default_line": 21115
     },
     {
       "name": "shellmaxbytes",
@@ -5380,8 +5675,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1209,
-      "runtime_default_line": 20692
+      "line": 1214,
+      "runtime_default_line": 21117
     },
     {
       "name": "shellprefix",
@@ -5398,7 +5693,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1207,
+      "line": 1212,
       "runtime_default_line": null
     },
     {
@@ -5416,8 +5711,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1208,
-      "runtime_default_line": 20691
+      "line": 1213,
+      "runtime_default_line": 21116
     },
     {
       "name": "shellworker",
@@ -5432,7 +5727,7 @@
       ],
       "alias_for": null,
       "source": "mini-a-worker.yaml",
-      "line": 101,
+      "line": 105,
       "runtime_default_line": null
     },
     {
@@ -5450,7 +5745,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5193,
+      "line": 5392,
       "runtime_default_line": null
     },
     {
@@ -5468,7 +5763,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5228,
+      "line": 5430,
       "runtime_default_line": null
     },
     {
@@ -5485,7 +5780,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5027,
+      "line": 5226,
       "runtime_default_line": null
     },
     {
@@ -5503,7 +5798,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1031,
+      "line": 1036,
       "runtime_default_line": null
     },
     {
@@ -5521,8 +5816,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5096,
-      "runtime_default_line": 20708
+      "line": 5295,
+      "runtime_default_line": 21133
     },
     {
       "name": "skillmanifestchars",
@@ -5539,8 +5834,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5097,
-      "runtime_default_line": 20709
+      "line": 5296,
+      "runtime_default_line": 21134
     },
     {
       "name": "skillmaxautoload",
@@ -5557,8 +5852,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5098,
-      "runtime_default_line": 20707
+      "line": 5297,
+      "runtime_default_line": 21132
     },
     {
       "name": "skillsautolimit",
@@ -5575,7 +5870,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5099,
+      "line": 5298,
       "runtime_default_line": null
     },
     {
@@ -5593,7 +5888,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5100,
+      "line": 5299,
       "runtime_default_line": null
     },
     {
@@ -5611,7 +5906,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 944,
+      "line": 951,
       "runtime_default_line": null
     },
     {
@@ -5629,7 +5924,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5101,
+      "line": 5300,
       "runtime_default_line": null
     },
     {
@@ -5647,7 +5942,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5102,
+      "line": 5301,
       "runtime_default_line": null
     },
     {
@@ -5665,7 +5960,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5103,
+      "line": 5302,
       "runtime_default_line": null
     },
     {
@@ -5683,7 +5978,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5104,
+      "line": 5303,
       "runtime_default_line": null
     },
     {
@@ -5701,7 +5996,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5105,
+      "line": 5304,
       "runtime_default_line": null
     },
     {
@@ -5718,7 +6013,7 @@
       ],
       "alias_for": "outerloopinstructions",
       "source": "USAGE.md",
-      "line": 5056,
+      "line": 5255,
       "runtime_default_line": null
     },
     {
@@ -5736,7 +6031,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5211,
+      "line": 5410,
       "runtime_default_line": null
     },
     {
@@ -5746,7 +6041,7 @@
       "subgroup": "Goals and prompts",
       "type": "object|string",
       "default": "Unset; see conditional behavior below.",
-      "description": "Initial structured state (JSON/SLON) injected before the first step and persisted across turns",
+      "description": "Initial structured state injected before the first step and persisted across turns. Use a JSON object for a command-line string.",
       "applies_to": [
         "Console",
         "Agent job",
@@ -5754,7 +6049,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1442,
+      "line": 1448,
       "runtime_default_line": null
     },
     {
@@ -5764,7 +6059,7 @@
       "subgroup": "Delegation and subtasks",
       "type": "string",
       "default": "unset",
-      "description": "Inline subtasks definition (JSON/SLON) for startup delegation.",
+      "description": "Pipe-separated goals for startup delegation. Structured task definitions go in `subtasksfile`.",
       "applies_to": [
         "Console",
         "Agent job",
@@ -5772,8 +6067,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5194,
-      "runtime_default_line": 19011
+      "line": 5393,
+      "runtime_default_line": 19477
     },
     {
       "name": "subtasksfile",
@@ -5790,8 +6085,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5195,
-      "runtime_default_line": 19012
+      "line": 5394,
+      "runtime_default_line": 19478
     },
     {
       "name": "subtaskssequential",
@@ -5808,8 +6103,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5196,
-      "runtime_default_line": 19013
+      "line": 5395,
+      "runtime_default_line": 19479
     },
     {
       "name": "suite",
@@ -5842,8 +6137,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1034,
-      "runtime_default_line": 18922
+      "line": 1039,
+      "runtime_default_line": 19388
     },
     {
       "name": "taskfile",
@@ -5859,7 +6154,7 @@
       ],
       "alias_for": "outerloopinstructions",
       "source": "USAGE.md",
-      "line": 5057,
+      "line": 5256,
       "runtime_default_line": null
     },
     {
@@ -5875,7 +6170,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5266,
+      "line": 5468,
       "runtime_default_line": null
     },
     {
@@ -5893,8 +6188,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1063,
-      "runtime_default_line": 18960
+      "line": 1068,
+      "runtime_default_line": 19426
     },
     {
       "name": "toolargrepair",
@@ -5911,8 +6206,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1064,
-      "runtime_default_line": 18961
+      "line": 1069,
+      "runtime_default_line": 19427
     },
     {
       "name": "toolcachettl",
@@ -5929,8 +6224,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1253,
-      "runtime_default_line": 18949
+      "line": 1258,
+      "runtime_default_line": 19415
     },
     {
       "name": "toolfallback",
@@ -5947,8 +6242,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5068,
-      "runtime_default_line": 20715
+      "line": 5267,
+      "runtime_default_line": 21140
     },
     {
       "name": "toollog",
@@ -5965,8 +6260,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1468,
-      "runtime_default_line": 18963
+      "line": 1474,
+      "runtime_default_line": 19429
     },
     {
       "name": "toolresultmaxinline",
@@ -5983,8 +6278,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1480,
-      "runtime_default_line": 20675
+      "line": 1486,
+      "runtime_default_line": 21100
     },
     {
       "name": "tpm",
@@ -6001,8 +6296,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1485,
-      "runtime_default_line": 20655
+      "line": 1491,
+      "runtime_default_line": 21079
     },
     {
       "name": "trackchanges",
@@ -6018,7 +6313,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5058,
+      "line": 5257,
       "runtime_default_line": null
     },
     {
@@ -6036,8 +6331,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1196,
-      "runtime_default_line": 20696
+      "line": 1201,
+      "runtime_default_line": 21121
     },
     {
       "name": "updateinterval",
@@ -6054,8 +6349,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1197,
-      "runtime_default_line": 20697
+      "line": 1202,
+      "runtime_default_line": 21122
     },
     {
       "name": "usea2a",
@@ -6072,7 +6367,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1093,
+      "line": 1101,
       "runtime_default_line": null
     },
     {
@@ -6090,7 +6385,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1358,
+      "line": 1364,
       "runtime_default_line": null
     },
     {
@@ -6108,7 +6403,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5229,
+      "line": 5431,
       "runtime_default_line": null
     },
     {
@@ -6126,7 +6421,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 4998,
+      "line": 5196,
       "runtime_default_line": null
     },
     {
@@ -6144,7 +6439,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1355,
+      "line": 1361,
       "runtime_default_line": null
     },
     {
@@ -6162,8 +6457,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5043,
-      "runtime_default_line": 18955
+      "line": 5242,
+      "runtime_default_line": 19421
     },
     {
       "name": "usedelegation",
@@ -6180,8 +6475,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1091,
-      "runtime_default_line": 18995
+      "line": 1099,
+      "runtime_default_line": 19461
     },
     {
       "name": "usediagrams",
@@ -6198,7 +6493,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1353,
+      "line": 1359,
       "runtime_default_line": null
     },
     {
@@ -6214,7 +6509,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5028,
+      "line": 5227,
       "runtime_default_line": null
     },
     {
@@ -6232,7 +6527,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1437,
+      "line": 1443,
       "runtime_default_line": null
     },
     {
@@ -6250,8 +6545,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5418,
-      "runtime_default_line": 20712
+      "line": 5637,
+      "runtime_default_line": 21137
     },
     {
       "name": "usejsontool",
@@ -6268,8 +6563,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1236,
-      "runtime_default_line": 20713
+      "line": 1241,
+      "runtime_default_line": 21138
     },
     {
       "name": "usemaps",
@@ -6286,7 +6581,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1364,
+      "line": 1370,
       "runtime_default_line": null
     },
     {
@@ -6304,8 +6599,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1365,
-      "runtime_default_line": 20711
+      "line": 1371,
+      "runtime_default_line": 21136
     },
     {
       "name": "usememory",
@@ -6323,8 +6618,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1036,
-      "runtime_default_line": 20727
+      "line": 1041,
+      "runtime_default_line": 21152
     },
     {
       "name": "usememorywrite",
@@ -6341,8 +6636,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5115,
-      "runtime_default_line": 20744
+      "line": 5314,
+      "runtime_default_line": 21169
     },
     {
       "name": "usemermaid",
@@ -6359,7 +6654,7 @@
       ],
       "alias_for": "usediagrams",
       "source": "USAGE.md",
-      "line": 1354,
+      "line": 1360,
       "runtime_default_line": null
     },
     {
@@ -6377,7 +6672,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1035,
+      "line": 1040,
       "runtime_default_line": null
     },
     {
@@ -6395,8 +6690,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1204,
-      "runtime_default_line": 20682
+      "line": 1209,
+      "runtime_default_line": 21107
     },
     {
       "name": "useshell",
@@ -6413,7 +6708,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1202,
+      "line": 1207,
       "runtime_default_line": null
     },
     {
@@ -6431,8 +6726,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5106,
-      "runtime_default_line": 20705
+      "line": 5305,
+      "runtime_default_line": 21130
     },
     {
       "name": "useskillswiki",
@@ -6449,7 +6744,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5107,
+      "line": 5306,
       "runtime_default_line": null
     },
     {
@@ -6467,8 +6762,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1384,
-      "runtime_default_line": 20706
+      "line": 1390,
+      "runtime_default_line": 21131
     },
     {
       "name": "usestream",
@@ -6485,7 +6780,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1366,
+      "line": 1372,
       "runtime_default_line": null
     },
     {
@@ -6503,7 +6798,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1356,
+      "line": 1362,
       "runtime_default_line": null
     },
     {
@@ -6521,7 +6816,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1234,
+      "line": 1239,
       "runtime_default_line": null
     },
     {
@@ -6539,8 +6834,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1235,
-      "runtime_default_line": 20714
+      "line": 1240,
+      "runtime_default_line": 21139
     },
     {
       "name": "useutils",
@@ -6557,7 +6852,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1377,
+      "line": 1383,
       "runtime_default_line": null
     },
     {
@@ -6575,7 +6870,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1357,
+      "line": 1363,
       "runtime_default_line": null
     },
     {
@@ -6593,7 +6888,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1073,
+      "line": 1078,
       "runtime_default_line": null
     },
     {
@@ -6611,7 +6906,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1115,
+      "line": 1120,
       "runtime_default_line": null
     },
     {
@@ -6629,8 +6924,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1386,
-      "runtime_default_line": 20703
+      "line": 1392,
+      "runtime_default_line": 21128
     },
     {
       "name": "utilsdeny",
@@ -6647,8 +6942,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1387,
-      "runtime_default_line": 20704
+      "line": 1393,
+      "runtime_default_line": 21129
     },
     {
       "name": "utilsroot",
@@ -6665,8 +6960,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1385,
-      "runtime_default_line": 20702
+      "line": 1391,
+      "runtime_default_line": 21127
     },
     {
       "name": "valgoal",
@@ -6683,7 +6978,7 @@
       ],
       "alias_for": "validationgoal",
       "source": "js/session/mini-a-session.js",
-      "line": 1082,
+      "line": 1090,
       "runtime_default_line": null
     },
     {
@@ -6701,7 +6996,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1190,
+      "line": 1195,
       "runtime_default_line": null
     },
     {
@@ -6719,7 +7014,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1081,
+      "line": 1089,
       "runtime_default_line": null
     },
     {
@@ -6737,7 +7032,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1083,
+      "line": 1091,
       "runtime_default_line": null
     },
     {
@@ -6755,8 +7050,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1085,
-      "runtime_default_line": 20759
+      "line": 1093,
+      "runtime_default_line": 21184
     },
     {
       "name": "verbose",
@@ -6773,7 +7068,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1020,
+      "line": 1025,
       "runtime_default_line": null
     },
     {
@@ -6791,7 +7086,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5236,
+      "line": 5438,
       "runtime_default_line": null
     },
     {
@@ -6807,7 +7102,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1140,
+      "line": 1148,
       "runtime_default_line": null
     },
     {
@@ -6824,7 +7119,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5212,
+      "line": 5411,
       "runtime_default_line": null
     },
     {
@@ -6841,7 +7136,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5216,
+      "line": 5415,
       "runtime_default_line": null
     },
     {
@@ -6857,7 +7152,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5213,
+      "line": 5412,
       "runtime_default_line": null
     },
     {
@@ -6867,14 +7162,14 @@
       "subgroup": "Web interface",
       "type": "boolean",
       "default": "`false`",
-      "description": "Enable iframe context at `?embed=1`; see [embedding](https://github.com/OpenAF/mini-a/blob/ce842e3517231939df8301713f918856051e1133/docs/WEB-EMBED.md).",
+      "description": "Enable iframe context at `?embed=1`; see [embedding](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/docs/WEB-EMBED.md).",
       "applies_to": [
         "Console",
         "Web startup"
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5217,
+      "line": 5416,
       "runtime_default_line": null
     },
     {
@@ -6891,7 +7186,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5220,
+      "line": 5419,
       "runtime_default_line": null
     },
     {
@@ -6908,7 +7203,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5219,
+      "line": 5418,
       "runtime_default_line": null
     },
     {
@@ -6925,7 +7220,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5218,
+      "line": 5417,
       "runtime_default_line": null
     },
     {
@@ -6942,7 +7237,58 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5221,
+      "line": 5420,
+      "runtime_default_line": null
+    },
+    {
+      "name": "webhandofforigins",
+      "category": "Evaluation and launchers",
+      "group": "evaluation-and-launchers",
+      "subgroup": "Standalone options",
+      "type": "string/array",
+      "default": "unset",
+      "description": "Exact origins allowed to POST `/handoff`; required with `webhandoffsecret`.",
+      "applies_to": [
+        "Console",
+        "Web startup"
+      ],
+      "alias_for": null,
+      "source": "USAGE.md",
+      "line": 5422,
+      "runtime_default_line": null
+    },
+    {
+      "name": "webhandoffsecret",
+      "category": "Evaluation and launchers",
+      "group": "evaluation-and-launchers",
+      "subgroup": "Standalone options",
+      "type": "string",
+      "default": "unset",
+      "description": "Shared HMAC secret (16+ characters) that enables signed cross-site goal drafts at `POST /handoff`.",
+      "applies_to": [
+        "Console",
+        "Web startup"
+      ],
+      "alias_for": null,
+      "source": "USAGE.md",
+      "line": 5421,
+      "runtime_default_line": null
+    },
+    {
+      "name": "webhandoffttl",
+      "category": "Evaluation and launchers",
+      "group": "evaluation-and-launchers",
+      "subgroup": "Standalone options",
+      "type": "number",
+      "default": "`300`",
+      "description": "Maximum signed handoff age in seconds (30-3600).",
+      "applies_to": [
+        "Console",
+        "Web startup"
+      ],
+      "alias_for": null,
+      "source": "USAGE.md",
+      "line": 5423,
       "runtime_default_line": null
     },
     {
@@ -6958,7 +7304,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5274,
+      "line": 5476,
       "runtime_default_line": null
     },
     {
@@ -6978,7 +7324,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1074,
+      "line": 1079,
       "runtime_default_line": null
     },
     {
@@ -6996,7 +7342,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1080,
+      "line": 1085,
       "runtime_default_line": null
     },
     {
@@ -7014,7 +7360,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1102,
+      "line": 1107,
       "runtime_default_line": null
     },
     {
@@ -7032,7 +7378,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1075,
+      "line": 1080,
       "runtime_default_line": null
     },
     {
@@ -7050,7 +7396,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1077,
+      "line": 1082,
       "runtime_default_line": null
     },
     {
@@ -7066,7 +7412,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5420,
+      "line": 5639,
       "runtime_default_line": null
     },
     {
@@ -7083,7 +7429,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5288,
+      "line": 5490,
       "runtime_default_line": null
     },
     {
@@ -7101,7 +7447,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5129,
+      "line": 5328,
       "runtime_default_line": null
     },
     {
@@ -7119,7 +7465,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5130,
+      "line": 5329,
       "runtime_default_line": null
     },
     {
@@ -7137,7 +7483,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1122,
+      "line": 1127,
       "runtime_default_line": null
     },
     {
@@ -7155,7 +7501,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1117,
+      "line": 1122,
       "runtime_default_line": null
     },
     {
@@ -7173,7 +7519,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5121,
+      "line": 5320,
       "runtime_default_line": null
     },
     {
@@ -7191,7 +7537,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5122,
+      "line": 5321,
       "runtime_default_line": null
     },
     {
@@ -7209,7 +7555,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5123,
+      "line": 5322,
       "runtime_default_line": null
     },
     {
@@ -7227,7 +7573,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5124,
+      "line": 5323,
       "runtime_default_line": null
     },
     {
@@ -7245,7 +7591,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5125,
+      "line": 5324,
       "runtime_default_line": null
     },
     {
@@ -7263,7 +7609,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5126,
+      "line": 5325,
       "runtime_default_line": null
     },
     {
@@ -7281,7 +7627,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 915,
+      "line": 922,
       "runtime_default_line": null
     },
     {
@@ -7299,7 +7645,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 916,
+      "line": 923,
       "runtime_default_line": null
     },
     {
@@ -7317,7 +7663,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1126,
+      "line": 1131,
       "runtime_default_line": null
     },
     {
@@ -7335,7 +7681,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1124,
+      "line": 1129,
       "runtime_default_line": null
     },
     {
@@ -7353,7 +7699,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5131,
+      "line": 5330,
       "runtime_default_line": null
     },
     {
@@ -7371,7 +7717,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1125,
+      "line": 1130,
       "runtime_default_line": null
     },
     {
@@ -7389,7 +7735,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 936,
+      "line": 943,
       "runtime_default_line": null
     },
     {
@@ -7407,7 +7753,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1120,
+      "line": 1125,
       "runtime_default_line": null
     },
     {
@@ -7425,7 +7771,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5128,
+      "line": 5327,
       "runtime_default_line": null
     },
     {
@@ -7443,7 +7789,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1119,
+      "line": 1124,
       "runtime_default_line": null
     },
     {
@@ -7461,7 +7807,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5127,
+      "line": 5326,
       "runtime_default_line": null
     },
     {
@@ -7479,7 +7825,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 906,
+      "line": 913,
       "runtime_default_line": null
     },
     {
@@ -7497,7 +7843,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 907,
+      "line": 914,
       "runtime_default_line": null
     },
     {
@@ -7515,7 +7861,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 910,
+      "line": 917,
       "runtime_default_line": null
     },
     {
@@ -7533,7 +7879,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 908,
+      "line": 915,
       "runtime_default_line": null
     },
     {
@@ -7551,7 +7897,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 914,
+      "line": 921,
       "runtime_default_line": null
     },
     {
@@ -7569,7 +7915,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 909,
+      "line": 916,
       "runtime_default_line": null
     },
     {
@@ -7587,7 +7933,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 912,
+      "line": 919,
       "runtime_default_line": null
     },
     {
@@ -7605,7 +7951,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 913,
+      "line": 920,
       "runtime_default_line": null
     },
     {
@@ -7623,7 +7969,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 911,
+      "line": 918,
       "runtime_default_line": null
     },
     {
@@ -7641,7 +7987,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1123,
+      "line": 1128,
       "runtime_default_line": null
     },
     {
@@ -7659,7 +8005,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1118,
+      "line": 1123,
       "runtime_default_line": null
     },
     {
@@ -7669,7 +8015,7 @@
       "subgroup": "Wiki graph",
       "type": "boolean",
       "default": "`false`",
-      "description": "Enable semantic extraction during `graph op=build`. Inside a dream pass (`dream=true`), `dreamwikimode=apply`/`plan` default this to `true` whenever `usewikigraph=true` instead of leaving it opt-in — pass `wikigraphsemantic=false` explicitly to keep those two modes structural-only. See [Wiki dream internals](https://github.com/OpenAF/mini-a/blob/ce842e3517231939df8301713f918856051e1133/USAGE.md#wiki-dream-internals).",
+      "description": "Enable semantic extraction during `graph op=build`. Inside a dream pass (`dream=true`), `dreamwikimode=apply`/`plan` default this to `true` whenever `usewikigraph=true` instead of leaving it opt-in — pass `wikigraphsemantic=false` explicitly to keep those two modes structural-only. See [Wiki dream internals](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/USAGE.md#wiki-dream-internals).",
       "applies_to": [
         "Console",
         "Agent job",
@@ -7677,7 +8023,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1116,
+      "line": 1121,
       "runtime_default_line": null
     },
     {
@@ -7695,7 +8041,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 892,
+      "line": 899,
       "runtime_default_line": null
     },
     {
@@ -7713,7 +8059,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5155,
+      "line": 5354,
       "runtime_default_line": null
     },
     {
@@ -7729,7 +8075,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5419,
+      "line": 5638,
       "runtime_default_line": null
     },
     {
@@ -7747,7 +8093,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1084,
+      "line": 1089,
       "runtime_default_line": null
     },
     {
@@ -7765,7 +8111,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1085,
+      "line": 1090,
       "runtime_default_line": null
     },
     {
@@ -7784,7 +8130,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5146,
+      "line": 5345,
       "runtime_default_line": null
     },
     {
@@ -7803,7 +8149,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5149,
+      "line": 5348,
       "runtime_default_line": null
     },
     {
@@ -7813,7 +8159,7 @@
       "subgroup": "Wiki retrieval and maintenance",
       "type": "SLON/JSON",
       "default": "`{ language: \"english\" }`",
-      "description": "Lucene lexical configuration. It defaults to `{ language: \"english\" }`; choose another supported Lucene language and add explicit synonym rules (for example `{ language: \"portuguese\", synonyms: [[\"carro\", \"automovel\"]] }`). To keep a larger dictionary outside command-line configuration, set `synonymsFile` (for example `{ synonymsFile: \"synonyms.txt\" }`); relative paths resolve from a filesystem wiki root, while other backends require an absolute path. The file may be a SLON/JSON array of rules or plain text with one comma-separated rule per line; blank lines and lines beginning with `#` are ignored. File rules are added to any inline `synonyms`. `shingles`, `ngrams`, `queryExpansion`, and `pseudoRelevanceFeedback` are disabled unless explicitly enabled. The matching configuration is recorded in `.mini-a-wiki-lucene/mini-a-lexical.json`; run writable `/wiki reindex` after changing it. Read-only or hydrated legacy indexes continue ordinary Lucene retrieval and log one publisher-reindex warning.",
+      "description": "Lucene lexical configuration. It defaults to `{ language: \"english\" }`; choose another supported Lucene language and add explicit synonym rules. See [JSON and SLON examples](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/USAGE.md#wiki-and-ingestion). To keep a larger dictionary outside command-line configuration, set `synonymsFile` (for example `{ synonymsFile: \"synonyms.txt\" }`); relative paths resolve from a filesystem wiki root, while other backends require an absolute path. The file may be a SLON/JSON array of rules or plain text with one comma-separated rule per line; blank lines and lines beginning with `#` are ignored. File rules are added to any inline `synonyms`. `shingles`, `ngrams`, `queryExpansion`, and `pseudoRelevanceFeedback` are disabled unless explicitly enabled. The matching configuration is recorded in `.mini-a-wiki-lucene/mini-a-lexical.json`; run writable `/wiki reindex` after changing it. Read-only or hydrated legacy indexes continue ordinary Lucene retrieval and log one publisher-reindex warning.",
       "applies_to": [
         "Console",
         "Agent job",
@@ -7821,7 +8167,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1086,
+      "line": 1091,
       "runtime_default_line": null
     },
     {
@@ -7839,7 +8185,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5137,
+      "line": 5336,
       "runtime_default_line": null
     },
     {
@@ -7857,7 +8203,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1110,
+      "line": 1115,
       "runtime_default_line": null
     },
     {
@@ -7876,7 +8222,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5147,
+      "line": 5346,
       "runtime_default_line": null
     },
     {
@@ -7892,7 +8238,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5156,
+      "line": 5355,
       "runtime_default_line": null
     },
     {
@@ -7911,7 +8257,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5148,
+      "line": 5347,
       "runtime_default_line": null
     },
     {
@@ -7929,7 +8275,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1104,
+      "line": 1109,
       "runtime_default_line": null
     },
     {
@@ -7947,7 +8293,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1121,
+      "line": 1126,
       "runtime_default_line": null
     },
     {
@@ -7957,7 +8303,7 @@
       "subgroup": "Wiki storage and access",
       "type": "SLON/JSON",
       "default": "Unset; see conditional behavior below.",
-      "description": "Read-only wiki mounts. Array of `{name, backend, root|bucket|prefix|url|accessKey|secret|region}`. An `fs` root may be a local directory or a local `.zip`/`.okt` archive; archives expose their entry root and are always read-only. Each mount's pages appear under `@<name>/path.md` in search, read, browse, and tree. Example: `wikimounts=\"[{name: 'reference', backend: 'fs', root: '/shared/reference.okt'}]\"`.",
+      "description": "Read-only wiki mounts. Array of `{name, backend, root|bucket|prefix|url|accessKey|secret|region}`. An `fs` root may be a local directory or a local `.zip`/`.okt` archive; archives expose their entry root and are always read-only. Each mount's pages appear under `@<name>/path.md` in search, read, browse, and tree. See [JSON and SLON mount examples](https://github.com/OpenAF/mini-a/blob/b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a/USAGE.md#wiki-and-ingestion).",
       "applies_to": [
         "Console",
         "Agent job",
@@ -7965,7 +8311,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1112,
+      "line": 1117,
       "runtime_default_line": null
     },
     {
@@ -7983,7 +8329,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1113,
+      "line": 1118,
       "runtime_default_line": null
     },
     {
@@ -8001,7 +8347,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1114,
+      "line": 1119,
       "runtime_default_line": null
     },
     {
@@ -8019,7 +8365,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1078,
+      "line": 1083,
       "runtime_default_line": null
     },
     {
@@ -8035,7 +8381,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5421,
+      "line": 5640,
       "runtime_default_line": null
     },
     {
@@ -8053,7 +8399,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1082,
+      "line": 1087,
       "runtime_default_line": null
     },
     {
@@ -8072,7 +8418,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1087,
+      "line": 1092,
       "runtime_default_line": null
     },
     {
@@ -8091,7 +8437,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5138,
+      "line": 5337,
       "runtime_default_line": null
     },
     {
@@ -8111,7 +8457,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1076,
+      "line": 1081,
       "runtime_default_line": null
     },
     {
@@ -8129,7 +8475,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1099,
+      "line": 1104,
       "runtime_default_line": null
     },
     {
@@ -8147,7 +8493,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1081,
+      "line": 1086,
       "runtime_default_line": null
     },
     {
@@ -8165,7 +8511,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1096,
+      "line": 1101,
       "runtime_default_line": null
     },
     {
@@ -8183,7 +8529,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1097,
+      "line": 1102,
       "runtime_default_line": null
     },
     {
@@ -8201,7 +8547,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1095,
+      "line": 1100,
       "runtime_default_line": null
     },
     {
@@ -8217,7 +8563,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5139,
+      "line": 5338,
       "runtime_default_line": null
     },
     {
@@ -8236,7 +8582,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5140,
+      "line": 5339,
       "runtime_default_line": null
     },
     {
@@ -8254,7 +8600,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1079,
+      "line": 1084,
       "runtime_default_line": null
     },
     {
@@ -8272,7 +8618,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1083,
+      "line": 1088,
       "runtime_default_line": null
     },
     {
@@ -8288,7 +8634,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5267,
+      "line": 5469,
       "runtime_default_line": null
     },
     {
@@ -8306,8 +8652,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1096,
-      "runtime_default_line": 18999
+      "line": 1104,
+      "runtime_default_line": 19465
     },
     {
       "name": "workermode",
@@ -8322,7 +8668,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5202,
+      "line": 5401,
       "runtime_default_line": null
     },
     {
@@ -8338,7 +8684,7 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 5268,
+      "line": 5470,
       "runtime_default_line": null
     },
     {
@@ -8356,8 +8702,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1094,
-      "runtime_default_line": 18997
+      "line": 1102,
+      "runtime_default_line": 19463
     },
     {
       "name": "workerreginterval",
@@ -8375,7 +8721,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1100,
+      "line": 1108,
       "runtime_default_line": null
     },
     {
@@ -8394,8 +8740,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1095,
-      "runtime_default_line": 18998
+      "line": 1103,
+      "runtime_default_line": 19464
     },
     {
       "name": "workerregurl",
@@ -8413,7 +8759,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1097,
+      "line": 1105,
       "runtime_default_line": null
     },
     {
@@ -8431,8 +8777,8 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1092,
-      "runtime_default_line": 18996
+      "line": 1100,
+      "runtime_default_line": 19462
     },
     {
       "name": "workerskills",
@@ -8450,7 +8796,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1098,
+      "line": 1106,
       "runtime_default_line": null
     },
     {
@@ -8466,7 +8812,7 @@
       ],
       "alias_for": null,
       "source": "mini-a-worker.yaml",
-      "line": 109,
+      "line": 113,
       "runtime_default_line": null
     },
     {
@@ -8485,7 +8831,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1099,
+      "line": 1107,
       "runtime_default_line": null
     },
     {
@@ -8504,7 +8850,7 @@
       ],
       "alias_for": null,
       "source": "js/session/mini-a-session.js",
-      "line": 1101,
+      "line": 1109,
       "runtime_default_line": null
     },
     {
@@ -8522,8 +8868,8 @@
       ],
       "alias_for": null,
       "source": "USAGE.md",
-      "line": 1018,
-      "runtime_default_line": 20662
+      "line": 1023,
+      "runtime_default_line": 21086
     }
   ],
   "commands": [
@@ -8576,8 +8922,8 @@
       "description": "Clear the console screen"
     },
     {
-      "syntax": "/context",
-      "description": "Visualize conversation/context size"
+      "syntax": "/context [details|analyze|vm]",
+      "description": "Show request usage, history breakdown or virtual memory"
     },
     {
       "syntax": "/compact [n]",
@@ -8641,7 +8987,7 @@
     },
     {
       "syntax": "/ingest <source> [section]",
-      "description": "Ingest docs into the wiki; flags: dryrun, force, independent. No source: recovery choices."
+      "description": "Ingest docs into the wiki; flags: indexpolicy=preserve|manage, dryrun, force, replaceindex=<preview-id>, independent. No source: recovery choices."
     },
     {
       "syntax": "/delegate <goal>",
@@ -8791,6 +9137,7 @@
         "usedecide": true,
         "contextguard": false,
         "contextvirtualization": true,
+        "maxcontextdiscovery": true,
         "useasciiviz": true,
         "shellguardask": "high",
         "mcp": [
@@ -8817,6 +9164,7 @@
         "useattach": true,
         "historyvm": true,
         "contextvirtualization": true,
+        "maxcontextdiscovery": true,
         "contextguard": false,
         "orchestration": "auto",
         "mcpproxy": true,
@@ -8866,6 +9214,7 @@
         "mcpproxytoon": true,
         "historyvm": true,
         "contextvirtualization": true,
+        "maxcontextdiscovery": true,
         "usestream": true,
         "usedelegation": true,
         "autodelegation": true,
@@ -9020,6 +9369,81 @@
       ]
     },
     {
+      "name": "reflectionQueue",
+      "source": "utils/reflectionQueue.yaml",
+      "description": "Audit, drain or archive Mini-A background reflection jobs.\nAudit: ojob utils/reflectionQueue.yaml details=true\nDrain: ojob utils/reflectionQueue.yaml action=drain memoryuser=true maxjobs=10\nPreview archive: ojob utils/reflectionQueue.yaml action=prune olderdays=30\nArchive: repeat the preview command with apply=true.\nUse the original channel definitions, memoryscope and memorymd for destination matching.\n",
+      "options": [
+        {
+          "name": "action",
+          "desc": "audit (default), drain or prune"
+        },
+        {
+          "name": "homedir",
+          "desc": "Mini-A data directory containing reflection-queue (default ~/.openaf-mini-a)"
+        },
+        {
+          "name": "details",
+          "desc": "Include per-job metadata in the audit or drain result"
+        },
+        {
+          "name": "memoryuser",
+          "desc": "Use the standard global and session channel definitions"
+        },
+        {
+          "name": "memoryusersession",
+          "desc": "Use the standard session channel definition"
+        },
+        {
+          "name": "memorych",
+          "desc": "Original global memory channel definition or file path"
+        },
+        {
+          "name": "memorysessionch",
+          "desc": "Original session memory channel definition or file path"
+        },
+        {
+          "name": "memoryscope",
+          "desc": "Original memory scope (session, global or both)"
+        },
+        {
+          "name": "memorymd",
+          "desc": "Original global memory record format flag"
+        },
+        {
+          "name": "memoryreflectmodel",
+          "desc": "Reflection model definition or stored reference"
+        },
+        {
+          "name": "modellc",
+          "desc": "Low-cost fallback model definition or stored reference"
+        },
+        {
+          "name": "model",
+          "desc": "Main fallback model definition or stored reference"
+        },
+        {
+          "name": "libs",
+          "desc": "Optional provider registration libraries for drain"
+        },
+        {
+          "name": "maxjobs",
+          "desc": "Maximum work attempts per drain, including retries (default 10)"
+        },
+        {
+          "name": "olderdays",
+          "desc": "Days since the last update of completed or failed jobs (default 30)"
+        },
+        {
+          "name": "ids",
+          "desc": "Comma-separated job IDs to select explicitly, including pending jobs"
+        },
+        {
+          "name": "apply",
+          "desc": "Archive the selected jobs under reflection-queue/archive instead of previewing"
+        }
+      ]
+    },
+    {
       "name": "wikiCompact",
       "source": "utils/wikiCompact.yaml",
       "description": "Compact a local Retrieval V2 wiki without a model.\nPreview: ojob utils/wikiCompact.yaml dir=/path/to/wiki\nApply after stopping other wiki processes:\n  ojob utils/wikiCompact.yaml dir=/path/to/wiki apply=true offline=true\nUse the publisher's wikilexical and wikiretrievalconfig settings.\nRetains fallback dependencies, source pages, graph and ingestion state.\n",
@@ -9132,7 +9556,7 @@
     {
       "name": "wikiHydrate",
       "source": "utils/wikiHydrate.yaml",
-      "description": "Hydrate a local Mini-A wiki from a source folder, then compact its serving index.\nStop other readers and writers of the wiki first: compaction rebuilds the\nserving index offline and reclaims unreachable artifacts.\n\nojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs\nojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs prune=true\nojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs dream=true\nojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs semantic=true mode=ollama\n\nDefaults: mode=poweruser, ingestmode=auto, ingestlayout=source, usewikigraph=true,\nwikiretrievalv2=true, wikitelemetry=true, wikimaxprompttokens=200000 and\nwikilexical from OAF_MINI_A_WIKI_LEXICAL (else English with ngrams and shingles).\nOAF_MINI_A_WIKI_RETRIEVAL_CONFIG supplies wikiretrievalconfig. Any other mini-a-ingest\nor Mini-A wiki argument (ingestinclude, ingestexclude, model, ...) is passed through.\n",
+      "description": "Hydrate a local Mini-A wiki from an ingestion source, then compact its serving index.\nStop other readers and writers of the wiki first: compaction rebuilds the\nserving index offline and reclaims unreachable artifacts.\n\nojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs\nojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs prune=true\nojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs dream=true\nojob utils/wikiHydrate.yaml wikiroot=okts/docs source=./docs semantic=true mode=ollama\n\nDefaults: mode=poweruser, ingestmode=auto, ingestlayout=source, usewikigraph=true,\nwikiretrievalv2=true, wikitelemetry=true, wikimaxprompttokens=200000 and\nwikilexical from OAF_MINI_A_WIKI_LEXICAL (else English with ngrams and shingles).\nOAF_MINI_A_WIKI_RETRIEVAL_CONFIG supplies wikiretrievalconfig. Any other mini-a-ingest\nor Mini-A wiki argument (ingestinclude, ingestexclude, model, ...) is passed through.\n",
       "options": [
         {
           "name": "wikiroot",
@@ -9141,7 +9565,7 @@
         },
         {
           "name": "source",
-          "desc": "Folder to ingest (a git repository or page URL also works)",
+          "desc": "Folder, repository, URL, video ID or configured MCP connection ID",
           "mandatory": true
         },
         {
@@ -9318,11 +9742,11 @@
     },
     "OAF_MINI_A_LIBS": {
       "source": "js/core/mini-a-launcher.js",
-      "line": 162
+      "line": 163
     },
     "OAF_MINI_A_MODE": {
       "source": "js/core/mini-a-launcher.js",
-      "line": 175
+      "line": 176
     },
     "OAF_MINI_A_NOJSONPROMPT": {
       "source": "js/core/mini-a.js",
@@ -9338,23 +9762,23 @@
     },
     "OAF_MINI_A_WIKI_LEXICAL": {
       "source": "js/core/mini-a.js",
-      "line": 10217
+      "line": 10477
     },
     "OAF_MODEL": {
       "source": "js/core/mini-a.js",
-      "line": 19497
+      "line": 19918
     },
     "OAF_VISUAL_MODEL": {
       "source": "js/core/mini-a.js",
-      "line": 19509
+      "line": 19930
     },
     "OAF_VAL_MODEL": {
       "source": "js/core/mini-a.js",
-      "line": 19564
+      "line": 19985
     },
     "OAF_REFLECT_MODEL": {
       "source": "js/core/mini-a.js",
-      "line": 19587
+      "line": 20008
     },
     "OAF_EMBED_MODEL": {
       "source": "js/memory/mini-a-embeddings.js",
@@ -9362,15 +9786,39 @@
     },
     "OAF_MINI_A_CON_HIST_SIZE": {
       "source": "js/session/mini-a-session.js",
-      "line": 619
+      "line": 623
     },
     "EDITOR": {
       "source": "js/session/mini-a-session.js",
-      "line": 4419
+      "line": 4607
     },
-    "STUDIO_TOKEN": {
-      "source": "js/studio/wiki-studio-config.js",
-      "line": 53
+    "MINIA_STUDIO_SOURCE_SECRET": {
+      "source": "js/studio/wiki-studio-sources.js",
+      "line": 352
+    },
+    "MINI_A_STUDIO_USAGE_HOME": {
+      "source": "js/studio/wiki-studio-usage.js",
+      "line": 153
+    },
+    "MINI_A_STUDIO_USAGE_RUN": {
+      "source": "js/studio/wiki-studio-usage.js",
+      "line": 153
+    },
+    "MINIA_STUDIO_SOURCE_ORIGINS": {
+      "source": "js/wiki/mini-a-ingest-outbound.js",
+      "line": 242
+    },
+    "MINIA_INGEST_ACCESS_KEY": {
+      "source": "js/wiki/mini-a-ingest.js",
+      "line": 154
+    },
+    "MINIA_INGEST_SECRET": {
+      "source": "js/wiki/mini-a-ingest.js",
+      "line": 155
+    },
+    "MINIA_INGEST_AUTHORIZATION": {
+      "source": "js/wiki/mini-a-ingest.js",
+      "line": 156
     },
     "OJOB_MCP_AUDIT": {
       "source": "js/wiki/mini-a-mcp-wiki.js",
@@ -9380,21 +9828,29 @@
       "source": "js/wiki/mini-a-mcp-wiki.js",
       "line": 751
     },
+    "STUDIO_OFFICE_RENDER_IMAGE": {
+      "source": "js/wiki/mini-a-office-parts.js",
+      "line": 45
+    },
     "OAF_MINI_A_WIKI_RETRIEVAL_V2": {
       "source": "js/wiki/mini-a-wiki.js",
-      "line": 2515
+      "line": 2536
     },
     "OAF_MINI_A_WIKI_RETRIEVAL_CONFIG": {
       "source": "js/wiki/mini-a-wiki.js",
-      "line": 2518
+      "line": 2539
     },
     "OAF_MINI_A_WIKI_SOURCE_URL": {
       "source": "js/wiki/mini-a-wiki.js",
-      "line": 2530
+      "line": 2551
+    },
+    "OAF_MINI_A_WIKI_SOURCE_LINKS": {
+      "source": "js/wiki/mini-a-wiki.js",
+      "line": 2556
     },
     "OAF_MINI_A_WIKI_SECRET": {
       "source": "js/wiki/mini-a-wiki.js",
-      "line": 3499
+      "line": 3540
     }
   },
   "excluded": {
@@ -9403,25 +9859,26 @@
     "wikilintmaxpairs": "Normalized/forwarded but never consumed by current lint implementation."
   },
   "source_hashes": {
-    "js/session/mini-a-session.js": "de0d678f5810096b1e53d38f1d54a971ae0b0a987b7c685d169e1fad9e5b4bc5",
-    "js/core/mini-a.js": "0df1cee7c7c9a7caaf4b39d00f69f81f70eedbdfb674916a6ee2232d984c95c6",
-    "USAGE.md": "a68b187755f2f6f2ffef9957b381001e30f5aa624ba2f15da273e496b1bd7776",
-    "mini-a-modes.yaml": "ca1c181d305c7c4496d4693ba485c0f49f4d6e5769438b6e785a0a33cb5aa920",
-    "tests/fixtures/parameterCoverage.json": "fdd8c9203e8d324f2f45dda3c33029d50da13923c320b27cdac65cbab3108455",
-    "mini-a.yaml": "f660da382cc2bfcaddc963fcbd9c703627e287ca4514ae6083e5b7c18135ea26",
-    "mini-a-web.yaml": "fadf9d1120b2f9e4d03df747576957480626cad338930365635968a2089b9c45",
-    "mini-a-worker.yaml": "1c195f1f8ab9e8ff7dbcf07f64a6a4c15c6f6d6e8298cc50ab9a5d07c4ca015e",
-    "mini-a-ingest.yaml": "7141fee8ed02a77ab127a46cfaffed93e12d81ad5125ab230ddfd099904abe3d",
+    "js/session/mini-a-session.js": "51e998bbd4ef62adab38b3bef3d3d040fb610b2c049b7d501d9cdbe6dfef15b2",
+    "js/core/mini-a.js": "5db4d2ab722644cc9694ebb05a7b184aaaff393d46f05284a042e403e7980dff",
+    "USAGE.md": "0816e879055dc54355d13b65cfeb465eee5a33e14290b3dc76a983e38931c357",
+    "mini-a-modes.yaml": "f3621c2872283de50c168ff139dae9905b875e1ee23b981d462d45f0b73ca511",
+    "tests/fixtures/parameterCoverage.json": "c2b076968944160c4d2b16c5db56e3fa598f4e0f8a31e423907ca96066d76788",
+    "mini-a.yaml": "ee5c399ea1f4a3d395da965f11a223bf8e9a0dacc9761e356b830326cea6d2ea",
+    "mini-a-web.yaml": "ee3605f0d96854c48f12086df0ec377420bd36960b038ea822e961e74965677c",
+    "mini-a-worker.yaml": "04f22d135b5f754aa36afe9f6f8847083433bb0e3866d5940747e23257c1164d",
+    "mini-a-ingest.yaml": "e13ef0f41c1526a4282f744c405ff740fbe510e4ac05ca0c73782714023864fb",
     "mini-a-absorb.yaml": "07044e33d1b07c72642d2ac3524a55fb53fd96201c819f8dfd5e05703f419ebf",
     "mini-a-eval.yaml": "29a099f7d58f2abe957c75845a2b903a69aadc7903c452e30d56246e57ca6a91",
     "utils/graphStats.yaml": "d748d419e1e699f71162257f4da8d8435cc5877f984cb8d756bfa8b67ba10861",
     "utils/indexStats.yaml": "e531b4683417b1d4b9d71c277b74ee701ad4cd0fd2491fb922491741d173cb68",
+    "utils/reflectionQueue.yaml": "cb939b5483466f021403d13e08fb78112424e1f6beb388b9f0f5c392ea45754a",
     "utils/wikiCompact.yaml": "e3b20de8c8b0ed348d3b3df016e6b223c10f304da513a3503e07fd75723d7676",
     "utils/wikiDream.yaml": "a8abc2a65ed511e3a6afa59fced4c3639da1fdc5c32b851c4e80c77f12ed1c6f",
     "utils/wikiGraph.yaml": "a6ee4220f369d13b409e4885ad96159d4b60b10f5ac78e96c5a375f315cedcc4",
-    "utils/wikiHydrate.yaml": "32a0e5e3ca0eb372801805d393cfec5130938350c8747e6697899b1e2b8784fd",
+    "utils/wikiHydrate.yaml": "70e4ad9c92d796ed87bd0f6a92049b04d5c465e7ec0e3734bac40e45b4bd7e98",
     "utils/wikiOps.yaml": "c3dbf2d56de0680772a4d63e9a1bd393ab4d0882b5edb4aca3113c352c6d8723",
-    "utils/wikiQuery.yaml": "011b09510e6e203f6e72462e7d264d36bacf7b3c9db84b73cc897aaa2ddf0f99",
+    "utils/wikiQuery.yaml": "dc1e9fc723adcc6b5d106bdf7c92a9009704a8f7733b16163489e2412c20ec6a",
     "mini-a-con.js": "15e9caa3953b69bf44a193f85e4a01a921af4fae56b5466f742ded60140f1ecb",
     "mini-a-dreams.js": "d0216961bb38d59c8988778ca8389d53a32c459b80b6379d8ced654ecdd2a291",
     "mini-a-mcptest.js": "ab490c6c6f713207434ee0eb4e160346c467fc0a9bfc2c818776dfe6cad84a92",
@@ -9432,31 +9889,32 @@
     "js/artifacts/mini-a-artifact-policy.js": "f1016f53df92b38fa9f543f4539ffd4aed554a886a18dc70f4100fe7fb6524cc",
     "js/artifacts/mini-a-artifact-worker.js": "19ab5143c320a6ee5e0b99fa80d091dc3df5c63aadd471bf6134df01597a5873",
     "js/core/mini-a-capabilities.js": "d8feb07e361b2789b816d546661c7029107bba8006594710d88795527f0af6b2",
-    "js/core/mini-a-common.js": "81cb51a961aa91ef0f1db3c52eb397e2c9993e3c6bf5f28c124efb4746c62deb",
-    "js/core/mini-a-decision.js": "b0bf2db67a16949efac7ca50ea74837e512e9e34bbbb83188141045a87205118",
+    "js/core/mini-a-common.js": "ee59f6a0ebff9958179033a97f911673032552d01f29073185d1104a6e84d546",
+    "js/core/mini-a-decision.js": "5be53ea21778547c7459f50d632fc69d7451898e0765973f38348e680b925394",
     "js/core/mini-a-eval.js": "b74f9924237209b7c4efa02ad95d7472cb33c1b1669701b647241e417f090578",
     "js/core/mini-a-fork-policy.js": "4f3cb8ea9f99ee81c13550281d00b07a56f7861b271a5188f8ccb58e91fd6dd6",
-    "js/core/mini-a-launcher.js": "50a01da0d0ac41cd86b74a8d4ddbe0739d40543020efc66b41a79aed331bc9cb",
+    "js/core/mini-a-launcher.js": "0809b3ec8081666fbe77a9ff565e0329349da3b8666f1bb73f528c7a267d8659",
     "js/core/mini-a-mcp-features.js": "f1ad98af8663a1091a8bbf54380b8a35e6fb6c8fe5b2170d0f11834cef9dfccf",
     "js/core/mini-a-mcp-helpers.js": "e470c2099403f7e6a81ee1332617205ff223c33d2dba187a96b746077432f383",
     "js/core/mini-a-orchestration.js": "62afbc2a52f9925d8aa74b24e203ba420fc30536bd61b051134351f35c652f0d",
     "js/core/mini-a-policy.js": "9e462e46f2b9ad82d16fcc357cc5afdbe9b76e4de5f1192e30c424893225bbf9",
     "js/core/mini-a-progcall.js": "81bdc3fc3d2f13057383d728f40a5f58d06acfe2d77e0e705e790a452db9226b",
-    "js/core/mini-a-response.js": "55531f2b077ce4b136098086eb9c17672572a43c9b187997ea14eb3458be5998",
+    "js/core/mini-a-response.js": "6c8e637cc1cf87c532c5774860c12313fbdae258414d54adad2031bbf0c05250",
     "js/core/mini-a-router.js": "7213678675d68435c715cd42bb8cdcdbfbddad8cfe074452c0df2968f6dc5fb1",
     "js/core/mini-a-sandbox.js": "973aad77666da61e02cebfe08f7d215b7f5acb5ff664aa3420fd7cc731935cbc",
-    "js/core/mini-a-subtask.js": "5b84e95b0383943fcba6a8b3271ce83c8b07995aefed5e589c496a7175e5cf03",
-    "js/core/mini-a-supervised.js": "85a2f63896e8afa0d1755ca4a5cb525cd39ea4d59314f0cdf8dae42761b1bce6",
+    "js/core/mini-a-subtask.js": "279dcead7026406b18b7145e09c44e501f587e4bcf06007beccdb413017a7235",
+    "js/core/mini-a-supervised.js": "605634b9944dd5ce2acd2bfd5b36d1c50182a72325a1fecd8d9a08d89929a8e4",
     "js/core/mini-a-tool-selection.js": "882af316d0aa806acae487b51b3dad31a1ecbb81be229b6013e2ec8a1c7fb556",
     "js/core/mini-a-utils.js": "39bdfbc46db6b7e5f2eb10abee4740c3fc02c694552e7421695641a67b97a1d7",
-    "js/memory/mini-a-dreams.js": "31d63679f50cf20392b1bc934fb7b7aa7879fb2d728e58271e2614082715c590",
+    "js/memory/mini-a-dreams.js": "1632aeb2fee5d15b196a7257e92f7bc5768880e67698cbea5876aafb1f4f0765",
     "js/memory/mini-a-embeddings.js": "aa50da070a264feb0ddf65b8594c5c38528e146141df5f1077bcbcc581e81d70",
-    "js/memory/mini-a-history-vm.js": "b201d4e3e3fb20f8d3c8ed81d42c91f46bf69c8c7693f4bef15c9c08ad0a5224",
+    "js/memory/mini-a-history-vm.js": "1a20ceaf648ef6887b7327ef347faee9152cb543672d7625bd2f804c00553b7b",
     "js/memory/mini-a-memory.js": "ddcad7e07a995dfdb77eb35908d912a4722ce101e73a2653692cde1d2854e68f",
-    "js/memory/mini-a-reflection-queue.js": "5e55bdfd6593fe58df1ff83fe95c5df8c1389dad1b27b0a69159662cf01b9e57",
+    "js/memory/mini-a-reflection-queue.js": "101f46757c7ab12790bc2e64e0b2d7a564d60abb9448b1ced8e4821d79dbced9",
     "js/mini-a-paths.js": "e9a3d16cfa2c6172a55e757f76ecdf727f274c129ca3221455c0593e5dcd4d09",
     "js/session/mini-a-con.js": "9b684e811cd9fa9957dece8d5164a62cf46787070e534e53549903468e2e6831",
-    "js/session/mini-a-mcptest.js": "feb23c8df614f62ef4ee756622f21f0760ea2ee38c5b9935dac175d45dc02472",
+    "js/session/mini-a-mcp-client.js": "8a1006db05ac9a481774851e1ada971af95638ef6d84176c9d2aa9e96a4a3716",
+    "js/session/mini-a-mcptest.js": "4f91b79f888bce62db6760264f6d415904167fe65c5d099b099a22e4e5665264",
     "js/session/mini-a-memoryman.js": "9d8613798c4f252d6eaff1043768e4ce074e52f8b6de627cf3dfbff6d873fe01",
     "js/session/mini-a-modelman.js": "706f278052ff7262fd4477c759aecb1b744eb3999bc1523ac17057c38afacb79",
     "js/session/mini-a-wikiman.js": "2ae947667e8814b333b205a17aab0902af84463952e9aec1bd62a4c65b9463cb",
@@ -9466,24 +9924,30 @@
     "js/skills/mini-a-plugins.js": "dc0981f0f14a07c5f0b25dbca21ea8be26f276bcd6aae4844dfd5cf4be9fa371",
     "js/skills/mini-a-skill-runtime.js": "245cbf6e950fc758ae286a0bab1ab6955901355e3c7cd6b169d8deac5d00d6ba",
     "js/skills/mini-a-skills.js": "279e83db7ea2e8a3d604cd941c0ba1d39f5ad38c1fdbd01fb0d98b636a42934c",
-    "js/studio/wiki-studio-api.js": "13eacffcbdf6293b9475549c2b9d2154a2610fe4b14eb0910e38f394954b5f6f",
-    "js/studio/wiki-studio-backups.js": "e67ba827196c262ffac9d8336d153cc2bfe8a73eec315cb34a1883dc66225776",
+    "js/studio/wiki-studio-api.js": "28f4f9572c1e1125fa5aa6c1bfa2a4cf0d8f38826e09e81e904860bea5dbd117",
+    "js/studio/wiki-studio-backups.js": "b9dae2fbb1b589c4ee2e7ac24367d7ce564d87e16a619288251d688bff56a847",
     "js/studio/wiki-studio-bootstrap.js": "47ca3e5706a3be1e3acb08f338b340795600cbdb9cc553c4f5c8aed556081fc6",
-    "js/studio/wiki-studio-common.js": "6e3a55d508df7bbfba9d3189565a175f6bbff8697089a8b88d772b42d4f5f10b",
-    "js/studio/wiki-studio-config.js": "b8d52688ad98c7a4220c3c3be67c3638cd7baef9089f2b25b3b626533cbaba25",
-    "js/studio/wiki-studio-graph.js": "f4df09a540f7e2128d25456d8f3d561d3c6ef3b0cc141ebbe08407e332c233a6",
-    "js/studio/wiki-studio-ingestion.js": "0063def743a7eb07e80e1c968860a2498b979c4009619ab1079718dd3e90ad82",
-    "js/studio/wiki-studio-jobs.js": "52c949729865a24332df2da891f13f0af84f93803800440e232a25b2167f35e9",
-    "js/studio/wiki-studio-mcp.js": "86eb068bf19b9f1b3df5878bbf69f3e081279a0812655f71c3d9a68e7870caeb",
-    "js/studio/wiki-studio-operations.js": "08ca2b6595535615abfdd4030efa1552a4b298589cf168ec34ebff7de2f2b632",
-    "js/studio/wiki-studio-outbound.js": "1fe44516a80e99ab9df780835d3db4294ee600dc6316bfa5c251cf8952f6810a",
-    "js/studio/wiki-studio-pages.js": "c90f4ee2a08b2c1890bb3c01e354ce27f73840831a6108d3f0b2905585cdd7a3",
+    "js/studio/wiki-studio-collections.js": "4b5a4ba58b675569f3086a90db7deca62d7da99a74639be8f924fec241c0d5f2",
+    "js/studio/wiki-studio-common.js": "dc53fdd648b901702701f8214967b94c9605ef1c9316367b8f434cf8e39ff163",
+    "js/studio/wiki-studio-config.js": "3f85c32fb4368380c55e843f6a6a9079a8c3235d9055be122e0e303930c34a61",
+    "js/studio/wiki-studio-graph.js": "90f42585ccb1e67eb69201380f0971dcd3117b27674b271dd1901b278243231f",
+    "js/studio/wiki-studio-ingestion.js": "cb60afb846df8f66f101f4f35343438c02c63a821f95a045c8515221fd584257",
+    "js/studio/wiki-studio-jobs.js": "6784b776f1ce9297a7e4d7d663639ac99e02b4112cc8b7edf06c8a62164810fa",
+    "js/studio/wiki-studio-mcp.js": "ebfd96306b62720b75d7488e203bb8a9fbd470a5d649a8aa47f2fe9a06843b8a",
+    "js/studio/wiki-studio-operations.js": "17c1eb7e2d8a32d65385cddf7561ac8851f217f27ed1bd18ed7200f3f7749ddc",
+    "js/studio/wiki-studio-outbound.js": "93a39205822731e6853249636e3ebd2a3aa7aff39178085b0016ae603afa460a",
+    "js/studio/wiki-studio-pages.js": "cb5aeaae08e38d405f93fc26cb37330d372c6f086c6a7d5f8795637a600e95c4",
     "js/studio/wiki-studio-registry.js": "be980b39520567036fd9d69345668da9b9c17043d01e82345f25552d90457e84",
-    "js/studio/wiki-studio-sources.js": "68cfb25d0afd499a28e6792dde78b2b6d602853f54a8d1af82438475fb540f95",
-    "js/web/mini-a-advanced.js": "618b072d89b5d15491113bf6a4532bb2a3221ccb28d93a288be622cd49ed52d4",
-    "js/web/mini-a-web-artifacts.js": "70ad2b311fb0716dadb0283ae41517c3ad8af2ea5185040d79fef45ca92508eb",
+    "js/studio/wiki-studio-sources.js": "3ad64d7c79aa6dfa5107ed9aedeb9ea9bc46e8eb15f3c370b01d2db80daa0862",
+    "js/studio/wiki-studio-usage.js": "57f2d7d6fb8522bf33f7a8498305da0f16dcad198b5742a1ddd5a0c5a088ca2c",
+    "js/web/mini-a-advanced.js": "e35dbc3aeb45cf9911a3ebc31564a63f4dbd9a9362fe8a38e62f7fd97a20ac24",
+    "js/web/mini-a-call-flow.js": "7130e30c407a0d9e5d99c5ae5223996f7f0c5fc3128045101ecc29f437691395",
+    "js/web/mini-a-mcp-context.js": "e7bd91ca5eebfcf037a6f2c892ffdebe46450ca2e531503a14ae9dfb43a9d291",
+    "js/web/mini-a-mcptest-web.js": "0f28ae28ba1a86ab8ca0374c0409de7564691e7fa97ee385843dc9bc7326fc8e",
+    "js/web/mini-a-web-artifacts.js": "640e4481f94732c794ed0390c0f5a1ff1c45e12077265507a1ab19b15ff68365",
     "js/web/mini-a-web-attachments.js": "12db59f980d24c9d18b4beb9ecb4f6f17d669bb992a87684efb4e6c78f35d51e",
     "js/web/mini-a-web-embed.js": "7474bd198abc2bfc02d065c2c6eddbfae00a71bab79fd3c22d47cc79b5cc1414",
+    "js/web/mini-a-web-handoff.js": "0b0c808b602eaaeee9890200953d9330de6442306de702822e2b1e9ad8d6148d",
     "js/web/mini-a-web-session.js": "bbde5538148222d979bc83143f445d6a30d576e940044a95c5aa686648f93616",
     "js/wiki/mini-a-absorb.js": "df5a7b7318452e71261e94f154591a0c599555cad14480f5c0947dae08a26777",
     "js/wiki/mini-a-graph-connectivity.js": "b0ac4b4fdeb308750433e2801fd3129accf13e1b1d788b79f9080c0ee44164b1",
@@ -9491,17 +9955,24 @@
     "js/wiki/mini-a-graph-reconcile.js": "debfdc45c1435871f8c5ed7e4d1d529ccbbb78c4e0b5b3677cdad3b9724bdcd7",
     "js/wiki/mini-a-graph-upgrade.js": "36c53cf49080daa6ceb114c812c8866490d045de758b4ad68395403a4041fef6",
     "js/wiki/mini-a-graph.js": "e5f1ab00b4a951d3e501f66c041428379e705cb91905c4a725f52be469eb2103",
-    "js/wiki/mini-a-ingest.js": "14b4981bf53df983a73deae655a8f4ddc056228b00cfb5bfb09e155e7a6d1bf7",
-    "js/wiki/mini-a-mcp-wiki.js": "7d0cfbb97f52e59d75aa4e1a874a9d7ab5f8e6cfca5ea3c42ca3acc62f4a8c4c",
-    "js/wiki/mini-a-office-parts.js": "b9cbb8fe50fa53fc130b62dc62c75ef7174331b33d3c8f6a2d5041465a2ec35a",
+    "js/wiki/mini-a-ingest-adapter.js": "01319341865e56382165cc6f6c8540cb18c6d1019f8c8fc2d0f0e33126bf3604",
+    "js/wiki/mini-a-ingest-asciidoc.js": "935c55afdd7fb6836e2aff00ad2507769a06cb3bb93c05a8b6091a795cd0f64a",
+    "js/wiki/mini-a-ingest-documents.js": "5659cc5a18e012b7beffe379a86c0b17b2df55a9cea9938c94df9066f4d990ac",
+    "js/wiki/mini-a-ingest-mcp.js": "efba0e82bff4b306f41dd5b40ecfcc624821c9759bca7155fee8740c83aa4c8e",
+    "js/wiki/mini-a-ingest-outbound.js": "8238f74fd88f5674d79dd23df7d3534485b66f95b324c938f4b425b7d9aa4ec7",
+    "js/wiki/mini-a-ingest-sources.js": "50c3f0f8e83288c5ad5b6945c2909c539c3384d0a497bcf9a22c44934096a28b",
+    "js/wiki/mini-a-ingest.js": "15fd7cecc9be790430da2d60e0eec198c75725b5251df7dacc2d98a10f57c249",
+    "js/wiki/mini-a-mcp-wiki.js": "b3626f04a63d370f428c8244601bc24af5cdc91923f5af396d79d3db4e46b16c",
+    "js/wiki/mini-a-office-parts.js": "a2e50daec7a3d602529d266014b70c47121213a238ed8b53093c0da7c2d0922a",
+    "js/wiki/mini-a-source-links.js": "f8975717492d382c365f938fc8ae5da3f3728445240b4d2da5f101d318bd9f6b",
     "js/wiki/mini-a-wiki-embeddings.js": "815384a2139aaa21093f7e144e2bf7cc07576beb5a68030c3cfd92106a4acb1c",
     "js/wiki/mini-a-wiki-export.js": "5262991b5819e1f2561cb4d3e67d4ab8229f5988ad713676ca2c44586c8049c8",
-    "js/wiki/mini-a-wiki-folders.js": "4d064346366abe3216fece65ebffcea56bbfe9ff42d77135d66e1631f16fc86c",
+    "js/wiki/mini-a-wiki-folders.js": "a59afee3bbf839450b144c23a264467c7076bd73d34b2fe50f666f181c70b6ff",
     "js/wiki/mini-a-wiki-knowledge.js": "c77a7c2a2932e48b59e59c6358d7b4e9f4abab04bfb1a78aceafd032f80b93b8",
     "js/wiki/mini-a-wiki-maintenance.js": "6578eb3839bc967ca1262e1386af33656473dae07f51ef6fa2d3263e373ff22b",
-    "js/wiki/mini-a-wiki-retrieval.js": "95fc7f59bfb805c78b4e550b42aad6532e2914b7663846896375abc9893b9c10",
-    "js/wiki/mini-a-wiki.js": "321296bfefbd6a52f71c1859e56ad2528ebf93ef7eede8424537e7935665f71a",
-    "js/wiki/mini-a-wikiops.js": "b855a1486322481834fc0adbaa763dc30f30cbcbf8cfc67c21bde97760e1cd07",
+    "js/wiki/mini-a-wiki-retrieval.js": "4a19fcac827b7a8a3789051bab01de660e79c5c6d192cfa6cc904987877b937c",
+    "js/wiki/mini-a-wiki.js": "3ec1b6cdc2ba4ce3fb97868d0802611369c3e365f0601848215bbe8796d3cd22",
+    "js/wiki/mini-a-wikiops.js": "37ff2d3b47b4621dfe0b4f714879c3f1f17e6364625319e82e0d2e4435e2c101",
     "mcps/mcp-a2a.yaml": "e608181bb413a9d31603fc961a4528b68791a21d1fd94e74f22cd6a2bb6c4d25",
     "mcps/mcp-aws-athena.yaml": "d4c26747c8a96254d55a4dd05cdeae3571ee81bbb1e4e96c084545541dfe41f5",
     "mcps/mcp-ch.yaml": "ea47191384e72e5d177a338919dfb2374bb3bcdbc24c28a95a31dbc370e970a7",
@@ -9535,23 +10006,23 @@
     "mcps/mcp-web.yaml": "665829f00b0e640017ee4280e52eb6d492b5c4803d6f5d167d24fd3a474765e1",
     "mcps/mcp-wiki-ops.yaml": "d818a50920d0ebd4b0e074bbae9dceeff87db959e61b162cc8718c9c4cc13d23",
     "mcps/mcp-wiki-safe.yaml": "007e61777302cc4755bec0b4099b5943187a0da6ebe1a65041214dcb8531bc50",
-    "mcps/mcp-wiki.yaml": "2d5bf18e272c0cea9bfae56998a744f6cbccc910d15f25db668cd8b942c81348",
+    "mcps/mcp-wiki.yaml": "8795b647923a144d5f506a69f955f06d211b30273a920ab37959e7c2e6b3c38a",
     "mcps/mcp-workiq.yaml": "0217cd6989ee37b302e881afc04de81639b78a1f364b9bad97f90e4a04ce6388",
-    "docs/ABSORB.md": "ccfb4288a2c71777afc1f03e7b803775133b60f136d20bd7965b829711dcc807",
-    "docs/AGENT-PLUGINS.md": "695966f3e8cea983c7fa2539fdcbd05c57dcd1b6a8575c16b741540b32ab9e0d",
+    "docs/ABSORB.md": "c38af3c07521791d528e6959466c6d830dd6603d7a3c7cdfb277c69e1a4c863d",
+    "docs/AGENT-PLUGINS.md": "5c71a59b28c37d4bb1dc16be9404de20060a8749292d78c5cc080f9c95c50629",
     "docs/GRAPH-BUILDS.md": "6953f28422c3ef84e26ffacb763b870df1ffa4aaa3766d34787487bd59307876",
     "docs/SUPERVISED.md": "5e872eb51b2cbd44c0acdee67cf5a78549db4a1c2b34abf10486c6fb37721b51",
-    "docs/VIRTUAL-SKILLS.md": "fde5bbeab08c42f182f6959522006d2d0e7220f522adedac7470d4b855374928",
-    "docs/WEB-EMBED.md": "aaeb5b4ebb430fc5bf8c9a40a3d308b6f46e081a9b113c6ecd2e2789c974bb1d",
+    "docs/VIRTUAL-SKILLS.md": "bb0faf3457f260033c87e322cb022e852768df518982df38e2ffb1c3d3c4b92b",
+    "docs/WEB-EMBED.md": "e9242359025d3cd7f2da07b8446777040a2db3b6a0591dda694a36ec9c247534",
     "docs/WIKI-CONTAINERS.md": "9a7c2ecc58f521a65111492e9b6cf54136c1ea81421f3932806a80ab3a5fd6d2",
     "docs/WIKI-GRAPH-V2.md": "f3cfc983692272473c70fcc12718dfd30c550304828fb61dc805d50250389198",
-    "docs/WIKI-STUDIO.md": "fcfec8600488626d0c0dfb298d9a0f120ca383383ee4bef4da90af31bbddc224",
-    "docs/WIKI.md": "180472d1d83b0686e3b17ddfb4035abba434fa95712448828e5e63755325e65f",
-    "docs/WORKERS-QUICKSTART.md": "99f78fb4626e3ce32aa4a41af391f20f210ac141cb886dc760c57df1fd043278",
+    "docs/WIKI-STUDIO.md": "09bf7ff4b89f55e0240538a60e99e6cf0d79323c076d36bea15bb2efffba8581",
+    "docs/WIKI.md": "6b113579a15ac9c3c884907e29dc0a15d25b3454c048d7029a7241d40033414c",
+    "docs/WORKERS-QUICKSTART.md": "77fb7dde7ef83dc7fe725797605a7e0b2ea9ddb39c49ad41da72f4df90517be3",
     "examples/agent-template.agent.md": "dba97c0b128e5a0eea4f9e53a65f3107ce6a08343d1f6e5cc658cd5d6308aede",
     "examples/mcp-report-preview.yaml": "63d83f7c6a1093d8dbd90333ab846b6761ee6686710df2c7c6da7121b0cfad73",
     "examples/wiki-mcp-starter/README.md": "50da3c6765cf7d2e89842766627c46121da014c2667e9215caac155c895f1987",
-    "mini-a-wiki-studio.yaml": "d9b72aed0787165d0435ea4e19f91c6b466a86183e54c2ccbd506d70c51a1686"
+    "mini-a-wiki-studio.yaml": "c53a609fccfe602fcf0d505324e05b583a49836392b22b2621afe9c9d730c600"
   },
-  "revision": "ce842e3517231939df8301713f918856051e1133"
+  "revision": "b3eb5b6ce5d4c637de8b31e7b1b35067ae80724a"
 }

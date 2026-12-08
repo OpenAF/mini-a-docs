@@ -502,13 +502,13 @@ Combine one primary MCP server with zero or more additional MCP servers and repu
 ```bash
 ojob mcps/mcp-pass.yaml onport=9091 \
   mainmcp="(type: remote, url: 'http://localhost:8080/mcp')" \
-  othermcps="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-random.yaml')]"
+  othermcps="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-random.yaml')]"
 ```
 
 ```bash
 ojob mcps/mcp-pass.yaml onport=9091 uri=/mcp usesse=true \
   mainmcp="(type: remote, url: 'http://localhost:8080/mcp')" \
-  othermcps="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-random.yaml')]" \
+  othermcps="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-random.yaml')]" \
   useprefix="core-,time-,rand-" \
   excludeTool="rand-pick"
 ```
@@ -835,7 +835,7 @@ mini-a supports loading multiple MCP servers simultaneously by passing an array 
 
 ```bash
 # Load multiple MCP servers
-mini-a mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-math.yaml'), (cmd: 'ojob mcps/mcp-web.yaml')]"
+mini-a mcp="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-math.yaml') | (cmd: 'ojob mcps/mcp-web.yaml')]"
 ```
 
 When using three or more MCP servers, enable **proxy mode** for better performance. The proxy aggregates all tool definitions into a single interface, reducing overhead.
@@ -844,21 +844,21 @@ If you need to republish several MCP servers as one standalone MCP endpoint for 
 
 ```bash
 # With proxy (recommended for 3+ MCPs)
-mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-math.yaml'), (cmd: 'ojob mcps/mcp-web.yaml')]"
+mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-math.yaml') | (cmd: 'ojob mcps/mcp-web.yaml')]"
 ```
 
 ```bash
 # Republish multiple MCPs as one MCP endpoint for another client
 ojob mcps/mcp-pass.yaml onport=9091 \
   mainmcp="(cmd: 'ojob mcps/mcp-web.yaml')" \
-  othermcps="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-random.yaml')]"
+  othermcps="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-random.yaml')]"
 ```
 
 You can also combine STDIO and HTTP servers in a single session:
 
 ```bash
 # Mix local and remote MCP servers
-mini-a mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-math.yaml'), (type: remote, url: 'http://remote-mcp:8080/mcp')]"
+mini-a mcp="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-math.yaml') | (type: remote, url: 'http://remote-mcp:8080/mcp')]"
 ```
 
 ---
@@ -901,7 +901,7 @@ docker run -d --rm --name mcp-gateway \
   openaf/mini-a \
   onport=9091 uri=/mcp \
   mainmcp="(type: remote, url: 'http://internal-mcp:8080/mcp')" \
-  othermcps="[(cmd: 'ojob mini-a/mcps/mcp-time.yaml'), (cmd: 'ojob mini-a/mcps/mcp-random.yaml')]" \
+  othermcps="[(cmd: 'ojob mini-a/mcps/mcp-time.yaml') | (cmd: 'ojob mini-a/mcps/mcp-random.yaml')]" \
   useprefix="core-,time-,rand-"
 ```
 
@@ -920,7 +920,7 @@ docker run -d --rm --name mcp-gateway-toon \
   openaf/mini-a \
   onport=9091 uri=/mcp \
   mainmcp="(cmd: 'ojob mini-a/mcps/mcp-web.yaml')" \
-  othermcps="[(cmd: 'ojob mini-a/mcps/mcp-time.yaml'), (cmd: 'ojob mini-a/mcps/mcp-math.yaml')]"
+  othermcps="[(cmd: 'ojob mini-a/mcps/mcp-time.yaml') | (cmd: 'ojob mini-a/mcps/mcp-math.yaml')]"
 ```
 
 Notes:
@@ -962,7 +962,7 @@ spec:
         - onport=9091
         - uri=/mcp
         - "mainmcp=(cmd: 'ojob mini-a/mcps/mcp-web.yaml')"
-        - "othermcps=[(cmd: 'ojob mini-a/mcps/mcp-time.yaml'), (cmd: 'ojob mini-a/mcps/mcp-math.yaml')]"
+        - "othermcps=[(cmd: 'ojob mini-a/mcps/mcp-time.yaml') | (cmd: 'ojob mini-a/mcps/mcp-math.yaml')]"
         ports:
         - containerPort: 9091
         readinessProbe:

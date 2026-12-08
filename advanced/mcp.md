@@ -16,7 +16,7 @@ An **MCP proxy** gives the agent one dispatch interface in front of several serv
 
 ```bash
 mini-a usetools=true mcpproxy=true \
-  mcp="[(type: ojob, options: (job: mcps/mcp-time.yaml)), (type: ojob, options: (job: mcps/mcp-math.yaml))]" \
+  mcp="[(type: ojob, options: (job: mcps/mcp-time.yaml)) | (type: ojob, options: (job: mcps/mcp-math.yaml))]" \
   goal="Use tools to report the UTC time and calculate 12 times 7."
 ```
 
@@ -36,7 +36,7 @@ mini-a's MCP (Model Context Protocol) support goes well beyond basic server conn
 When connecting to multiple MCP servers, their tool schemas can add prompt overhead. Enable proxy mode to present one dispatch interface to the model:
 
 ```bash
-mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-web.yaml'), (cmd: 'ojob mcps/mcp-db.yaml jdbc=jdbc:h2:./data user=sa pass=sa')]"
+mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-web.yaml') | (cmd: 'ojob mcps/mcp-db.yaml jdbc=jdbc:h2:./data user=sa pass=sa')]"
 ```
 
 The proxy consolidates tool listings from all servers into a single interface. The downstream connections remain active; the reduction is in the tool definitions presented to the model.
@@ -64,7 +64,7 @@ mini-a mcp="(type: remote, url: 'http://remote-server:3000/mcp')"
 This is useful for centralized tool servers shared across teams, or for connecting to MCP servers running in cloud environments. Multiple remote endpoints can be combined:
 
 ```bash
-mini-a mcp="[(type: remote, url: 'http://tools1:3000/mcp'), (type: remote, url: 'http://tools2:3001/mcp')]"
+mini-a mcp="[(type: remote, url: 'http://tools1:3000/mcp') | (type: remote, url: 'http://tools2:3001/mcp')]"
 ```
 
 ### Dynamic MCPs
@@ -103,7 +103,7 @@ While `mcpproxy=true` aggregates MCPs *inside* a running mini-a session, `mcp-pa
 ```bash
 ojob mcps/mcp-pass.yaml onport=9091 uri=/mcp \
   mainmcp="(type: remote, url: 'http://internal-mcp:8080/mcp')" \
-  othermcps="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-random.yaml')]" \
+  othermcps="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-random.yaml')]" \
   useprefix="core-,time-,rand-" excludeTool="rand-pick"
 ```
 

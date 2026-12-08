@@ -11,6 +11,17 @@ toc: false
 
 ## Recent Updates
 
+### December 8, 2026 — Wiki imports, browser diagnostics and context limits
+
+This update covers Mini-A main from `ce842e3` through `b3eb5b6`.
+
+- Copy equivalent JSON and SLON arguments for structured options. [Configuration examples]({{ '/configuration/#structured-arguments' | relative_url }}).
+- Browse registered wikis in a read-only tab, compare folders, consolidate selected pages and choose Office content before import. [Wiki Studio]({{ '/guides/wiki-studio/' | relative_url }}).
+- Import S3 folders, Browse API listings, captions and MCP results, and decide who maintains each folder index. [Wiki imports]({{ '/guides/wiki/#import-captions-tool-results-and-remote-folders' | relative_url }}).
+- Send test requests from the browser and inspect timing, token estimates and call sequences. [MCP tester]({{ '/guides/tools/#test-an-mcp-server-in-the-browser' | relative_url }}) and [web call flow]({{ '/guides/web/#inspect-a-conversations-call-flow' | relative_url }}).
+- Discover model context limits, inspect reported usage and maintain queued reflection jobs. [Context chart]({{ '/advanced/context/#read-the-context-chart' | relative_url }}) and [memory reflection]({{ '/guides/memory/#end-of-run-reflection' | relative_url }}).
+- Open a prefilled goal from a trusted external application using a signed form. [Goal handoff]({{ '/guides/automation/#open-a-goal-draft-from-another-site' | relative_url }}).
+
 ### November 28, 2026 — Wiki imports, graph upgrades and MCP workflows
 
 This update covers Mini-A main from `21bd5bb` through `ce842e3`.

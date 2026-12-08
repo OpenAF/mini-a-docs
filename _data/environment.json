@@ -90,5 +90,37 @@
   {
     "name": "MINIA_ARTIFACT_LIBS",
     "description": "Trusted validator library paths inside the immutable /openaf artifact-worker runtime."
+  },
+  {
+    "name": "MCPTEST_TOKEN",
+    "description": "Stable access token for the browser MCP tester. Supply at least 32 characters."
+  },
+  {
+    "name": "MINIA_INGEST_ACCESS_KEY",
+    "description": "Optional direct S3 source access key. Supply together with MINIA_INGEST_SECRET."
+  },
+  {
+    "name": "MINIA_INGEST_SECRET",
+    "description": "Secret associated with MINIA_INGEST_ACCESS_KEY."
+  },
+  {
+    "name": "MINIA_INGEST_AUTHORIZATION",
+    "description": "Authorization header for an authenticated Browse API ingestion source."
+  },
+  {
+    "name": "MINIA_STUDIO_SOURCE_SECRET",
+    "description": "Server secret used to retain source credentials in Studio’s encrypted store between updates."
+  },
+  {
+    "name": "MINIA_STUDIO_SOURCE_ORIGINS",
+    "description": "Comma-separated trusted origins for private source endpoints, including ports where applicable."
+  },
+  {
+    "name": "STUDIO_OFFICE_RENDER_IMAGE",
+    "description": "Local container image with LibreOffice Writer for selecting rendered DOCX page ranges in Studio."
+  },
+  {
+    "name": "OAF_MINI_A_WIKI_SOURCE_LINKS",
+    "description": "JSON or SLON map of source mapping IDs to browser or artifact links on the serving wiki MCP process."
   }
 ]

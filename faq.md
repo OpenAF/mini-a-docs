@@ -130,7 +130,7 @@ Yes. Any server implementing the MCP protocol (STDIO or HTTP) can be used with m
 There's no hard limit, but using 3+ MCPs is best with proxy mode to reduce overhead:
 
 ```bash
-mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-web.yaml'), (cmd: 'ojob mcps/mcp-db.yaml jdbc=jdbc:h2:./data user=sa pass=sa')]"
+mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-web.yaml') | (cmd: 'ojob mcps/mcp-db.yaml jdbc=jdbc:h2:./data user=sa pass=sa')]"
 ```
 
 ## Security

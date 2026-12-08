@@ -11,6 +11,20 @@ search_exclude: true
 ---
 
 
+## Structured arguments
+
+Quote the whole argument so the shell passes it as one value. JSON separates array entries with commas. SLON separates them with `|` and wraps each map in parentheses. These commands connect the same two MCP servers:
+
+```bash
+# JSON
+mini-a mcptest=true mcp='[{"cmd":"ojob mcps/mcp-time.yaml"},{"cmd":"ojob mcps/mcp-math.yaml"}]'
+
+# SLON
+mini-a mcptest=true mcp='[(cmd: "ojob mcps/mcp-time.yaml") | (cmd: "ojob mcps/mcp-math.yaml")]'
+```
+
+For a CLI `state=` string, use a JSON object. The source guide includes paired examples for models, channels, workers, wiki mounts and import filters. [JSON and SLON parameter examples](https://github.com/OpenAF/mini-a/blob/{{ site.data.reference.revision }}/USAGE.md#json-and-slon-parameter-examples).
+
 <div class="doc-cards">
 <div class="doc-card"><h2><a href="{{ '/reference/models-and-execution/' | relative_url }}">Models And Execution</a></h2></div>
 <div class="doc-card"><h2><a href="{{ '/reference/session/' | relative_url }}">Session</a></h2></div>

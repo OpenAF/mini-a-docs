@@ -141,3 +141,9 @@ Current runtime status takes precedence over historical/child diagnostics. Deleg
 ```
 
 Each prompt checkpoint and final-answer checkpoint uploads the conversation and a versioned canonical VM snapshot in the existing S3 JSON object. A session opened on a new host, or after local cache loss, restores the journal and rebuilds derived indexes before the VM starts, and older objects without a snapshot fall back to legacy import. Failed uploads keep the local checkpoint and retry at the next one; newer valid local state wins over an older matching S3 snapshot. Explicit history deletion removes the remote object and local sidecar even with `historykeep=true`. This supports one active writer per conversation and sequential movement between hosts, not concurrent distributed writers, and full snapshots increase storage and transfer size. If the local journal cannot be written, Mini-A keeps content inline and reports degraded persistence; a degraded VM is never uploaded as a valid snapshot.
+
+## Read the context chart
+
+Use `/context` or the Advanced **Context** chart for the latest request’s reported token usage. The chart estimates how input divides among instructions, messages, tools and other input. Use `/context details` for the tool breakdown or `/context analyze` for a separate model-assisted estimate.
+
+Enable `maxcontextdiscovery=true` to look up model limits and show remaining capacity when known. A positive `maxcontext` sets the request budget. With zero or no explicit limit, discovery can supply a per-model budget. Discovery works independently of History VM. With History VM enabled, `/context vm` shows the budget source and next-request estimate.

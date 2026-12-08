@@ -95,7 +95,7 @@ mini-a mcp="(cmd: 'ojob mcps/mcp-web.yaml')" goal='Search the web for the latest
 Combine several MCP servers in a single session using the MCP proxy:
 
 ```bash
-mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml'), (cmd: 'ojob mcps/mcp-web.yaml'), (cmd: 'ojob mcps/mcp-math.yaml')]" goal='What is the current time in UTC and calculate how many hours until midnight?'
+mini-a mcpproxy=true mcp="[(cmd: 'ojob mcps/mcp-time.yaml') | (cmd: 'ojob mcps/mcp-web.yaml') | (cmd: 'ojob mcps/mcp-math.yaml')]" goal='What is the current time in UTC and calculate how many hours until midnight?'
 ```
 
 <div id="player-s12" style="border-radius:8px; overflow:hidden; border:1px solid rgba(160,174,192,0.3);"></div>
