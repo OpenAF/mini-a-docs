@@ -15,8 +15,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 HELP_FILES = ["mini-a.yaml", "mini-a-web.yaml", "mini-a-worker.yaml",
-              "mini-a-ingest.yaml", "mini-a-absorb.yaml", "mini-a-eval.yaml"]
-LABELS = ["Agent job", "Web startup", "Worker startup", "Ingestion job", "Absorption job", "Evaluation test job"]
+              "mini-a-ingest.yaml", "mini-a-absorb.yaml", "mini-a-eval.yaml",
+              "mini-a-wiki-studio.yaml"]
+LABELS = ["Agent job", "Web startup", "Worker startup", "Ingestion job", "Absorption job", "Evaluation test job", "Wiki Studio startup"]
 
 
 def slug(text):

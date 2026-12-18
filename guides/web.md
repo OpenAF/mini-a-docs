@@ -153,7 +153,7 @@ Progress/errors name the file. If any file fails processing, no goal runs from p
 
 **Statistics** renders `/stats` Summary, Detailed, Tools, Memory and Wiki with Chart.js charts and expandable values tables. **Refresh** updates them. Some counters are shared across server sessions; these are not billing guarantees.
 
-**Debug** shows a chronological sequence/kind/summary table with category filters. Select a row to fetch its full disk-backed record; **Load more** preserves selection and **Refresh** reloads the category. Inspection stays in Debug without adding Live activity entries. Credential redaction remains active. The previous goal's temporary trace is removed on session expiry or when its next goal starts.
+**Debug** shows a chronological sequence/kind/summary table with category filters. Select a row to fetch its full disk-backed record; **Load more** preserves selection and **Refresh** reloads the category. Inspection stays in Debug without adding Live activity entries. Credential redaction remains active. The latest goal or direct decision replaces the previous trace. Session shutdown removes the temporary file.
 
 **Subtasks** displays live cards with status counts, filters, duration and expandable details/results, preserving open sections on refresh. Inspection works while the parent is busy; delegate/cancel commands wait for the parent operation to finish. **Command history (saved snapshots)** is separate from live task status.
 
@@ -161,6 +161,12 @@ Progress/errors name the file. If any file fails processing, no goal runs from p
   <img src="{{ '/assets/images/screenshots/s26-advanced-statistics.png' | relative_url }}" alt="Advanced Statistics showing sample model usage charts" loading="lazy" style="border-radius:8px; border:1px solid rgba(160,174,192,0.3);">
   <figcaption>Demo: Summary charts from the isolated demo server. Some counters are shared across server sessions; these are sample usage figures.</figcaption>
 </figure>
+
+### Inspect a decision
+
+After running a [direct decision]({{ '/advanced/models/#direct-decisions-with-decide' | relative_url }}), open **Debug → LLM prompts** to check the shared state and questions. Compare them with the structured answers under **LLM responses**. Trace capture defaults to on. Set `debugtrace=false` to disable it.
+
+For goals that call tools, **MCP and tool calls** and **MCP and tool answers** identify the model role when available. In the console, use `/debug calls` to filter the trace.
 
 ### History and workflow panes
 {: #history-and-workflow-panes }

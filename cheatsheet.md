@@ -59,6 +59,9 @@ mini-a wikiman=true wikiroot=./wiki
 # Model-free auto-maintenance preview
 mini-a dream=true dreammode=wiki dreamwikimode=auto usewiki=true wikiroot=./wiki dryrun=true
 
+# Maintain search and graph data while protecting existing Markdown
+mini-a dream=true dreammode=wiki dreamwikipolicy=preserve wikiroot=./wiki wikiaccess=rw
+
 # Wiki lifecycle: hydrate -> sleep (dream) -> query
 mini-a wikihydrate=true wikiroot=./mywiki source=./docs dryrun=true
 mini-a wikihydrate=true wikiroot=./mywiki source=./docs
@@ -91,7 +94,8 @@ See [Advanced web, attachments and local history]({{ '/guides/web/#web-interface
 | `/skills open\|read\|related\|compose <ref>` | Inspect, read a section of, or relate a library skill |
 | `/compact [n]` | Compact older history, keep up to latest `n` exchanges (default 6) |
 | `/summarize [n]` | Summarize older history, keep up to latest `n` exchanges (default 6) |
-| `/context` | Show token/context breakdown |
+| `/context [details]` | Show token usage and detailed sizing estimates |
+| `/debug calls` | Inspect calls in the latest trace |
 | `/context vm` | Show History VM object state and token-delta diagnostics |
 | `/last [md]` | Reprint last final answer (`md` for raw markdown) |
 | `/save <path>` | Save last final answer to a file |
@@ -133,7 +137,9 @@ See [Advanced web, attachments and local history]({{ '/guides/web/#web-interface
 | `readwrite` | `false` | Allow file writes |
 | `chatbotmode` | `false` | Chat-only mode |
 | `maxsteps` | `15` | Max agent steps |
-| `maxcontext` | `0` | Max context tokens; `0` leaves proactive compaction off (set e.g. `50000` for long sessions) |
+| `maxcontext` | `0` | Explicit token budget. Zero allows discovered capacity |
+| `maxcontextdiscovery` | `true` | Look up model limits for display and request budgeting |
+| `adaptivecontext` | `true` | Size tool results, reader pages and step history for available space |
 | `maxcontent` | - | Alias for `maxcontext` |
 | `contextguard` | `false` | Context and tool-output guardrails when `maxcontext` is unset |
 | `deepresearch` | `false` | Enable iterative research/validation cycles |
@@ -187,7 +193,8 @@ See [Advanced web, attachments and local history]({{ '/guides/web/#web-interface
 | `usevectors` | `false` | Enable vector bundle (`usesvg=true` + `usediagrams=true`) |
 | `mcp` | - | MCP servers to load |
 | `mcpproxy` | `false` | MCP proxy mode |
-| `mcpproxythreshold` | `0` | Proxy auto-spill byte threshold (`0` disables); large results written to temp file |
+| `mcptestmaxresultmib` | `6` | Browser tester capture limit in MiB (0 for unlimited) |
+| `mcpproxythreshold` | automatic | Proxy auto-spill byte threshold (`0` disables); large results written to temp file |
 | `mcpproxytoon` | `false` | TOON serialization for spilled proxy results |
 | `mcpproxyallow` | - | Comma-separated allowlist of downstream tool names exposed through proxy-dispatch |
 | `mcpproxydeny` | - | Comma-separated denylist of downstream tool names hidden from proxy-dispatch (applied after `mcpproxyallow`) |

@@ -187,6 +187,10 @@ mini-a mcptest=true onport=8888 mcp="(cmd: 'ojob mcps/mcp-time.yaml')"
 
 Choose the connection, open a tool under **Requests**, fill in its arguments and select **Send**. Expand **Optional arguments** to include values such as zero or false. **Sent arguments** shows what reached the server. You can also enter an HTTP MCP URL in the browser. Local jobs and commands come from the launch configuration.
 
+The tester captures up to **6 MiB** of UTF-8 JSON per response. If a response was omitted, restart with `mcptestmaxresultmib=32` and resend it. Use `0` for unlimited capture during testing.
+
+For tool responses of 1 MiB or more, the tester streams the captured JSON from a temporary file. Use **Tree** to inspect JSON returned as text or **Raw → Show more** to expand the source. **Download result** saves the entire captured body in the chosen format even before expansion. Download it before the next operation or closing the session. Conversion and token analysis have separate limits.
+
 Open **Flow** to follow a request or **History → Stats** for tool coverage, outcomes and time to first reply. **Tokens** estimates the size of the original result and compares alternative encodings. To connect manually, launch with `openbrowser=false` and enter the printed access token.
 
 <figure>

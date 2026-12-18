@@ -104,6 +104,12 @@ mini-a discovers skills from `~/.openaf-mini-a/skills/` in several formats. When
 
 Single-file skills (`~/.openaf-mini-a/skills/<name>.md`) are also supported.
 
+#### Read local references
+
+Local reference reads default to 4,000 characters per call. Check the remaining shared budget in the result. If the requested guidance is already active, Mini-A returns a short notice without spending more of that budget.
+
+If a section is missing, check the document and retry with one of the returned headings. A failed supporting read leaves earlier guidance active. Skip any procedure whose required instructions are still missing.
+
 #### YAML Skill Format
 {: #yaml-skill-format }
 

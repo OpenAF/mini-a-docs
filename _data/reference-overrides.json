@@ -82,5 +82,40 @@
   "llmcomplexity": {
     "default": "Unset; configured decision-model refinement remains available unless false",
     "description": "Refine medium complexity with the configured decision model. Set false to disable this; true also enables the legacy low-cost-model fallback when decision refinement is unavailable."
+  },
+  "onport": {
+    "default": "8888 for Web, 8080 for Worker, 8890 for Wiki Studio",
+    "description": "HTTP listener port for the selected launcher."
+  },
+  "openbrowser": {
+    "type": "boolean"
+  },
+  "studiohome": {
+    "default": "`~/.openaf-mini-a/wiki-studio`"
+  },
+  "studiohost": {
+    "default": "`127.0.0.1`"
+  },
+  "shellmaxbytes": {
+    "default": "8000 characters",
+    "description": "Keep the head and tail of long shell output. With the default limit, adaptive sizing, known capacity and a result reader, Mini-A also saves the full output for retrieval."
+  },
+  "toolresultmaxinline": {
+    "default": "Automatic with adaptive sizing. Fixed sizing with contextguard uses 4096 bytes."
+  },
+  "studiomaxbackupinternalbytes": {
+    "type": "number"
+  },
+  "studiomaxbatchbytes": {
+    "type": "number"
+  },
+  "studiomaxofficesourcebytes": {
+    "type": "number"
+  },
+  "studiomaxsourcebytes": {
+    "type": "number"
+  },
+  "studiomaxstagebytes": {
+    "type": "number"
   }
 }

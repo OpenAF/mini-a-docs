@@ -11,6 +11,8 @@ A preset supplies a group of options. Use `mode=shell,utils` to combine them: la
 
 Start with the smallest preset that serves your task. `shellrw` and power-user presets enable broader capabilities than the basic first-run setup.
 
+Some presets include `_mcpproxyfallback`, an internal 51,200-byte threshold used when adaptive sizing is off or model capacity is unknown. To override it, set [`mcpproxythreshold`]({{ '/reference/tools-and-permissions/#param-mcpproxythreshold' | relative_url }}). An explicit zero disables automatic proxy spills.
+
 {% for entry in site.data.reference.modes %}
 {% assign name = entry[0] %}{% assign mode = entry[1] %}
 ## `{{ name }}`

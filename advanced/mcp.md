@@ -76,6 +76,10 @@ Enable dynamic tool selection to narrow the tools exposed from configured MCP co
 mini-a usetools=true mcpdynamic=true
 ```
 
+With a decision model configured and enabled, Mini-A scores candidates against the goal first. If ranking fails or finds no relevant tools, keyword matching and the LC or main model can still select tools. In proxy mode, both `mcpdynamic` and `capabilityselection` consider downstream tools. The executor sees names, connection aliases and compact input schemas and can call a match through `proxy-dispatch`.
+
+Leave `mcpproxythreshold` unset for automatic sizing, set a positive byte threshold to save larger results to disk, or use `0` to disable automatic proxy spills. With an active threshold, `mcpproxytoon=true` uses TOON for the size check, preview and saved object or array. Programmatic calls use the bridge’s `mcpprogcallmaxbytes` limit.
+
 The configured connections still initialize and list their tools. Selection reduces the catalog presented to the model; it does not discover arbitrary new servers or defer all networking. Valid empty selections and dispatch fallbacks follow the rules below.
 
 ### Session preparation and lazy loading
@@ -130,7 +134,7 @@ Cache identity includes root session, client/catalog generation, tool and argume
 
 Automatic transient retries require explicit read-only/idempotent declarations, or initialization failure before dispatch. A potentially mutating call that loses its response reports `outcome: "unknown"`, `retryable: false`; inspect remote state before repeating it. The proxy applies these rules to the resolved downstream tool, with its outer dispatch uncached and single-attempt.
 
-Dynamic selection (`usetools=true mcpdynamic=true`) accepts a valid empty model selection as no task-specific tools needed. Invalid/failed selection continues through fallback stages. Configured transport/coordination tools such as `proxy-dispatch`, `execution-task` and `subtask-status` remain available for follow-up work.
+Dynamic selection (`usetools=true mcpdynamic=true`) accepts a valid empty final selector response as no task-specific tools needed. Invalid/failed selection continues through fallback stages. Configured transport/coordination tools such as `proxy-dispatch`, `execution-task` and `subtask-status` remain available for follow-up work.
 
 ## Tasks, input requests and skills
 

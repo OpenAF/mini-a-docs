@@ -11,6 +11,15 @@ toc: false
 
 ## Recent Updates
 
+### December 18, 2026 — Adaptive context, wiki maintenance and tool results
+
+This update covers Mini-A main from `b3eb5b6` through `d9c7443`.
+
+- See how much room each tool result gets and retrieve details from large responses. [Adaptive context]({{ '/advanced/context/#adaptive-context' | relative_url }}) and [MCP tester downloads]({{ '/guides/tools/#test-an-mcp-server-in-the-browser' | relative_url }}).
+- Maintain a wiki’s search index and graph while [preserving existing pages]({{ '/advanced/wiki-maintenance/#preserve-existing-pages' | relative_url }}). [Wiki Studio]({{ '/guides/wiki-studio/#build-graphs-and-test-retrieval' | relative_url }}) can export large graphs in the background.
+- Rank tools behind a proxy with a [decision model]({{ '/advanced/mcp/#dynamic-mcps' | relative_url }}), [try a decision form]({{ '/advanced/models/#direct-decisions-with-decide' | relative_url }}) and [inspect the trace]({{ '/guides/web/#inspect-a-decision' | relative_url }}).
+- Check the remaining [skill reading budget]({{ '/guides/skills/#read-local-references' | relative_url }}) or run Mini-A in a [Docker Sandbox]({{ '/guides/docker/#run-in-a-docker-sandbox' | relative_url }}).
+
 ### December 8, 2026 — Wiki imports, browser diagnostics and context limits
 
 This update covers Mini-A main from `ce842e3` through `b3eb5b6`.

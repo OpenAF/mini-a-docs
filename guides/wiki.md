@@ -367,7 +367,7 @@ In Studio, choose **S3 bucket** or **oJob Browse API** under **Add source**. Fro
 
 Use `ingestsourcelinks` to map ingested files to their reader-facing browser URL. Unrestricted wiki MCP results can then cite the original file through `sourceUrl`. To change the browser mapping after import, set `OAF_MINI_A_WIKI_SOURCE_LINKS` on the serving MCP process, keyed by the import’s `source_mapping_id`.
 
-For AsciiDoc collections, install the Asciidoc and mdconvert oPacks. Upload the folder or ZIP with relative paths intact so includes resolve. Changes to included files trigger reprocessing of their parent document. A missing required include or a cycle leaves the previous wiki page available.
+For AsciiDoc collections, install the Asciidoc oPack and Tika version 20261217 or newer. For a URL without a file extension, set `ingestformat=asciidoc` or choose **AsciiDoc** in Studio. Upload the folder or ZIP with relative paths intact so includes resolve. Changes to included files trigger reprocessing of their parent document. A missing required include or a cycle leaves the previous wiki page available.
 
 ### Keep authored folder indexes
 

@@ -195,6 +195,10 @@ With explicit `useutils=true usedecide=true`, the bounded `decide` utility accep
 
 Questions are `boolean`, `choice` or ordinal `score` (levels start at zero). A request can hold at most 32 questions and 48 KiB, and must carry its own evidence: files, images, provider options and model overrides are rejected. Type `/cancel` at a prompt to abort, or `"""` to begin and end multiline input. The session `modeldec` overrides `OAF_DECIDE_MODEL`, and an explicit `usedecide=false` blocks the command. Each call uses a fresh client with no retries, honors session `rpm`/`tpm`, attaches `debugdecch` and appears once in `/stats`. `/last` and the agent conversation are unchanged.
 
+In Advanced, open **Decisions → Examples → Support triage** to try all three question types. Enter shared evidence, give each question a unique name and order score levels from lowest to highest. **Preview JSON**, **Copy JSON** and **Download JSON** validate the form without calling a model. Save the request before reloading, resetting or switching conversations, which discards the draft.
+
+Choose **Run** for the form or expand **JSON / SLON and step-by-step input** and choose **Run structured request** for a separate request. Compare the selected answers, probabilities and expected scores. Provider confidence appears separately. Open **Full response** to download the result or [inspect the trace]({{ '/guides/web/#inspect-a-decision' | relative_url }}).
+
 ### Low-Cost Tool Calling (`usetoolslc`)
 {: #low-cost-tool-calling-usetoolslc }
 

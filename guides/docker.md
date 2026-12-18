@@ -24,6 +24,27 @@ Open the authenticated URL printed by the container. The host port is bound to l
 For an interactive terminal, add `-it` and omit the Web startup options. See [Web authentication and storage]({{ '/guides/web/' | relative_url }}) before exposing the service to other users.
 
 
+## Run in a Docker Sandbox
+
+To run the whole agent inside a temporary sandbox, install Docker Sandboxes and sign in with `sbx login`. The network policy needs to allow Docker Hub and your provider. From the host, choose a project directory whose contents, including hidden files, Mini-A may read.
+
+```bash
+sbx run --rm --name "mini-a-$(date +%s)" shell "${PWD}:ro"
+```
+
+Inside the sandbox, set `OAF_MODEL` for your provider. This Bash example prompts for an OpenAI key and passes the model configuration to the container.
+
+```bash
+read -rsp 'OpenAI API key: ' api_key
+echo
+export OAF_MODEL="(type: openai, model: gpt-5-mini, key: '$api_key')"
+unset api_key
+docker run --rm -it -e OAF_MODEL -v "${PWD}:/work:ro" -w /work \
+  openaf/mini-a useshell=true goal="Summarize the top-level files in /work."
+```
+
+For the interactive console, end the command at `openaf/mini-a`. The key is visible to processes with access to the model environment. Both mounts are read-only. To allow host edits, start a new session without either `:ro` suffix. Exiting the sandbox removes its cached images. Changes to a writable host directory persist.
+
 ## Docker Support
 {: #docker-support }
 

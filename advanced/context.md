@@ -38,7 +38,7 @@ mini-a includes several **built-in optimizations** that reduce token consumption
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| `maxcontext` | Approximate context budget (tokens). Deduplicates at 60% and summarizes at 80% of the budget; `0` leaves proactive compaction off (provider overflow recovery still applies) | `0` |
+| `maxcontext` | Approximate context budget (tokens). Deduplicates at 60% and summarizes at 80% of the budget; `0` allows a discovered request budget | `0` |
 | `contextguard` | Guardrails for large tool output when `maxcontext` is unset | `false` |
 
 ```bash
@@ -58,7 +58,7 @@ Optimizing mini-a for speed, cost, and reliability across long-running or high-v
 ### Context Management
 {: #context-management }
 
-The `maxcontext` parameter sets an approximate context budget (in tokens). It defaults to `0`, which leaves proactive compaction off: Mini-A then relies on provider overflow recovery, or on `contextguard=true`, so set it explicitly for long-running sessions. When the conversation approaches the limit, mini-a compacts the context by removing duplicate observations (at 60% of the budget) and then summarizing older turns (at 80%):
+A positive `maxcontext` sets the request budget in tokens. With the default `0`, Mini-A can use the model’s discovered capacity. To set a budget explicitly, start a session like this.
 
 ```bash
 mini-a maxcontext=40000
@@ -142,8 +142,18 @@ Current runtime status takes precedence over historical/child diagnostics. Deleg
 
 Each prompt checkpoint and final-answer checkpoint uploads the conversation and a versioned canonical VM snapshot in the existing S3 JSON object. A session opened on a new host, or after local cache loss, restores the journal and rebuilds derived indexes before the VM starts, and older objects without a snapshot fall back to legacy import. Failed uploads keep the local checkpoint and retry at the next one; newer valid local state wins over an older matching S3 snapshot. Explicit history deletion removes the remote object and local sidecar even with `historykeep=true`. This supports one active writer per conversation and sequential movement between hosts, not concurrent distributed writers, and full snapshots increase storage and transfer size. If the local journal cannot be written, Mini-A keeps content inline and reports degraded persistence; a degraded VM is never uploaded as a valid snapshot.
 
+## Adaptive context
+
+With `adaptivecontext=true` (the default), Mini-A estimates the pending request, reserves space for the reply and shares the available input space across parallel results. It adjusts tool output, result pages and step history for the model receiving the request. Explicit limits take precedence. Check **Context** in Advanced or run `/context details` to see the estimates and where the limits came from.
+
+- To skip model lookups and supply a known limit, use `mini-a maxcontextdiscovery=false maxcontext=40000`.
+- For fixed sizing, use `adaptivecontext=false`. Mini-A also uses fixed defaults when capacity is unknown. With fixed sizing and `contextguard=true`, inline results and reader pages default to 4,096 bytes. Set `toolresultmaxinline` to change that limit.
+- When a result is saved to a file, check its size and preview first. Use `result_grep` to locate a match or `result_slice` to read a range. With proxy-only access, use `proxy-dispatch` with `action="readresult"`.
+
+Shell output uses a separate 8,000-character default. Long output shows the beginning and end. With that default, known capacity and a result reader enabled, adaptive sessions also save the full output.
+
 ## Read the context chart
 
 Use `/context` or the Advanced **Context** chart for the latest request’s reported token usage. The chart estimates how input divides among instructions, messages, tools and other input. Use `/context details` for the tool breakdown or `/context analyze` for a separate model-assisted estimate.
 
-Enable `maxcontextdiscovery=true` to look up model limits and show remaining capacity when known. A positive `maxcontext` sets the request budget. With zero or no explicit limit, discovery can supply a per-model budget. Discovery works independently of History VM. With History VM enabled, `/context vm` shows the budget source and next-request estimate.
+Mini-A looks up model limits by default (`maxcontextdiscovery=true`) and shows remaining capacity when known. A positive `maxcontext` sets the request budget. With zero or no explicit limit, discovery can supply a per-model budget. Discovery works independently of History VM. With History VM enabled, `/context vm` shows the budget source and next-request estimate.

@@ -191,7 +191,7 @@ mini-a usedelegation=true subtasksfile=scouts.yaml goal="Security audit"
 ### Auto-delegation (Noisy Tools)
 {: #auto-delegation-noisy-tools }
 
-Auto-delegation automatically intercepts tool results that are too large or verbose for the parent's context window, replacing the raw observation with a focused summary produced by a sub-agent.
+Auto-delegation asks a sub-agent to summarize large or noisy tool results. With execution review enabled, the summary must pass its own check. If it fails or is still pending when the foreground wait ends, the parent keeps the original output and can finish independently.
 
 Enable with `autodelegation=true` (also requires `usedelegation=true`):
 

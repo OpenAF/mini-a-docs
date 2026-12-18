@@ -20,6 +20,8 @@ ojob /path/to/mini-a/mini-a-wiki-studio.yaml \
   studioallowroots='["/private/tmp/studio-demo/wikis"]'
 ```
 
+See [Wiki Studio startup options]({{ '/reference/evaluation-and-launchers/#param-studioallowroots' | relative_url }}) for allowed directories, upload limits and listener settings.
+
 Open `http://127.0.0.1:8890`. Studio prints a process-scoped access token at startup. A trusted `STUDIO_TOKEN` environment variable with at least 32 high-entropy characters gives a stable token. Keep it out of arguments and bookmarks. Use `openbrowser=false` to disable automatic browser opening. The browser keeps authentication in memory; reloading requires signing in again.
 
 Studio serves one operator and binds to `127.0.0.1` by default. Each registered wiki needs its own local directory beneath an allowed root, outside Studio state and other registered wikis. Use the canonical path, such as `/private/tmp` on macOS.
@@ -57,6 +59,8 @@ The source library retains revisions for later incremental updates. **Ad-hoc imp
   <figcaption>Review the proposed pages before you import. In this example, Studio preserves the supplied folder index and its links.</figcaption>
 </figure>
 
+For HTML pages imported by URL, Studio uses the Tika oPack (20261217 or newer) when available and falls back to basic text conversion. Plain text and Markdown pass through unchanged.
+
 ### Import a large Office document
 
 Upload Word, Excel or PowerPoint files up to **128 MiB per file** by default. Other files, including PDF and RTF, default to **8 MiB each**. The default batch limit is **256 MiB**, and a ZIP upload has its own **20 MiB** archive limit. Office, RTF and PDF extraction uses the Tika oPack on the Studio server. Scanned PDFs need a separate OCR step.
@@ -87,9 +91,13 @@ Open Graph from the Pages toolbar to inspect relationships or download offline H
 
 Choose a document node in **Pages → Graph** and select **Open page** to read its evidence. **Build or update graph** reveals the build controls. For a graph-wide change, preview the upgrade and inspect meaningful connectivity before starting the [resumable upgrade]({{ '/advanced/wiki-maintenance/#reconcile-and-upgrade-a-graph' | relative_url }}).
 
+For a graph too large to embed, choose **Generate in background** and continue browsing. Return to Graph and choose **Open graph** for the interactive viewer or **Download HTML** for a standalone copy. The browser computes the layout on opening. Studio reuses matching exports and keeps up to three recent exports of each kind per wiki. If either the snapshot or output exceeds 64 MiB, use `ojob utils/wikiGraph.yaml` from the Mini-A checkout.
+
 **Overview → Open wiki test in new tab** starts a separate Mini-A Web conversation with the selected wiki read-only. It requires `OAF_MODEL`. **Enable Advanced view** opts in to trusted console controls for that test.
 
 ## Organize and recover safely
+
+In **Maintenance → Dream tasks**, select **Preserve existing pages** for this visit. **Save as wiki default** also applies the [Dream write policy]({{ '/advanced/wiki-maintenance/#preserve-existing-pages' | relative_url }}) to future console and CLI runs. Queued jobs keep the policy selected when they were submitted.
 
 Mark pages or folders, then move or delete the selection after reviewing its preview. Recursive folder operations include attachments, nested and empty directories. Moves reject existing destinations and update links and ownership. Deletion requires an explicit confirmation and leaves incoming links for lint to report. See [folder transactions]({{ '/advanced/wiki-maintenance/#folder-transactions-and-recovery' | relative_url }}).
 

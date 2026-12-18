@@ -59,6 +59,21 @@ Seven wiki dream execution modes control exactly how maintenance is applied:
 
 Use `dryrun=true`, `dreamwikidryrun=true`, or the `plan` mode to preview what would change without writing anything back. Memory dreams back up their pre-dream channel state to a sibling namespace before writing; keep normal storage backups for the primary wiki.
 
+### Preserve existing pages
+
+On a local filesystem wiki, choose `dreamwikipolicy=preserve` to refresh search and graph data while keeping existing Markdown intact. Preview and then apply from a wiki session with `wikiaccess=rw`.
+
+```text
+/dream wiki plan preserve
+/dream wiki apply preserve
+```
+
+For a standalone run, use `mini-a dream=true dreammode=wiki dreamwikimode=apply dreamwikipolicy=preserve wikiroot=./wiki wikiaccess=rw`. A run setting overrides the saved wiki preference. Without either, Dream uses `manage`, the policy described below. Use `/dream wiki apply manage` for one conventional pass.
+
+Under `preserve`, repair only reports problems. Apply, auto and reorg skip source refresh, journal replay, repair agents and structural edits. Dream can create missing navigation indexes and update those it created under this policy while their contents still match its saved record. It leaves edited indexes, imported landing pages and older catalogs alone. Graph builds can still use a model.
+
+This policy applies only to Dream. Imports, manual edits and recovery have their own write controls. Read-only access still blocks writes.
+
 ### Automatic wiki maintenance
 {: #automatic-wiki-maintenance }
 
